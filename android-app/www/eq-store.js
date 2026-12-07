@@ -9,6 +9,7 @@
     var CART_KEY = 'eq-demo-cart';
 
     function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+    function ic(name, size) { return window.EQIcons ? EQIcons.svg(name, size) : ''; }
     function money(n) { return 'R' + Number(n).toLocaleString('en-ZA', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ /g, ','); }
 
     function normalize(p) {
@@ -55,6 +56,7 @@
         var list = products.map(normalize);
         list.forEach(function (p) { catalogue[p.id] = p; });
         container.innerHTML = list.map(cardHTML).join('');
+        if (window.EQMotion) EQMotion.scan(container);
         container.onclick = function (e) {
             var btn = e.target.closest('[data-action]');
             if (!btn) return;
@@ -66,7 +68,8 @@
         return list;
     }
 
-    async function addProduct(p, btn, opts) {
+    async function addProduct(p, btn, opts, flyFrom) {
+        if (window.EQMotion) EQMotion.flyToCart(flyFrom || (btn && btn.closest('.eq-card')));
         if (!p.isDemo && opts.onAddReal) { return opts.onAddReal(p.raw, btn); }
         var c = readCart();
         var line = c.find(function (i) { return i.id === p.id; });
@@ -123,7 +126,7 @@
         var body = document.getElementById('eqCartBody'), foot = document.getElementById('eqCartFoot');
         var items = readCart().filter(function (i) { return catalogue[i.id]; });
         if (!items.length) {
-            body.innerHTML = '<div class="eq-empty"><div class="eq-empty-ic">🛍️</div><b>Your cart is empty</b><p>Add something from a local store — a driver brings it in minutes.</p></div>';
+            body.innerHTML = '<div class="eq-empty"><div class="eq-empty-ic">' + ic('bag', 40) + '</div><b>Your cart is empty</b><p>Add something from a local store — a driver brings it in minutes.</p></div>';
             foot.innerHTML = '';
             return;
         }
@@ -142,7 +145,7 @@
                 '<div><span>EkoQuick platform fee</span><span>' + money(PLATFORM_FEE) + '</span></div>' +
                 '<div class="eq-total"><span>Total</span><span>' + money(total) + '</span></div>' +
             '</div>' +
-            '<p class="eq-note">⚡ Same price as in store. A driver is assigned the second you pay.</p>' +
+            '<p class="eq-note">' + ic('bolt', 15) + ' Same price as in store. A driver is assigned the second you pay.</p>' +
             '<button type="button" class="eq-cta" id="eqCheckout">Pay &amp; send driver →</button>' +
             '<p class="eq-demo-flag">Demo store — no payment is taken.</p>';
     }
@@ -168,7 +171,7 @@
                 '<button type="button" class="eq-cta" id="eqQvAdd">Add to cart</button>' +
             '</div>';
         document.getElementById('eqModal').hidden = false; document.body.classList.add('eq-overlay-open');
-        document.getElementById('eqQvAdd').onclick = function () { closeModal(); addProduct(p, null, opts || {}); };
+        document.getElementById('eqQvAdd').onclick = function () { var img = card.querySelector('.eq-qv-media img'); if (window.EQMotion) EQMotion.flyToCart(img); closeModal(); addProduct(p, null, opts || {}, 'none'); };
     }
 
     function arrivalTime(min) { var d = new Date(Date.now() + min * 60000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
@@ -187,9 +190,9 @@
             '<div class="eq-track-head"><span class="eq-live"><i></i>Live</span><h2 id="eqTrackTitle">Payment received</h2><p id="eqTrackSub">Finding the nearest driver…</p></div>' +
             '<div class="eq-track-map">' +
                 '<svg viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true"><path d="M30 150 C 110 150, 120 60, 200 70 S 320 40, 370 30" fill="none" stroke="#D1FADF" stroke-width="10" stroke-linecap="round"/><path id="eqRoute" d="M30 150 C 110 150, 120 60, 200 70 S 320 40, 370 30" fill="none" stroke="#12B76A" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 999"/></svg>' +
-                '<span class="eq-pin eq-pin-a">🏬</span><span class="eq-pin eq-pin-b">📍</span><span class="eq-rider" id="eqRider">🛵</span>' +
+                '<span class="eq-pin eq-pin-a">' + ic('store', 18) + '</span><span class="eq-pin eq-pin-b">' + ic('home', 18) + '</span><span class="eq-rider" id="eqRider">' + ic('scooter', 20) + '</span>' +
             '</div>' +
-            '<ol class="eq-steps" id="eqSteps"><li class="on">Paid</li><li>Driver assigned</li><li>Picked up</li><li>On the way</li><li>Delivered</li></ol>' +
+            '<ol class="eq-steps" id="eqSteps">' + ['Paid', 'Driver assigned', 'Picked up', 'On the way', 'Delivered'].map(function (l, i) { return '<li' + (i ? '' : ' class="on"') + '><i class="eq-step-dot"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>' + l + '</li>'; }).join('') + '</ol>' +
             '<div class="eq-driver"><div class="eq-avatar">S</div><div><b>Sipho M.</b><span>Bike · ★ 4.9 · 1,284 deliveries</span></div><div class="eq-count"><b id="eqCount">' + eta + '</b><span>min</span></div></div>' +
             '<p class="eq-demo-flag">Demo tracking — the real app follows your driver on Google Maps.</p>';
         document.getElementById('eqModal').hidden = false; document.body.classList.add('eq-overlay-open');
@@ -203,7 +206,7 @@
             ['Sipho is on the way to ' + first.supplier, 'Driver assigned in 4 seconds'],
             ['Picked up at ' + first.supplier, 'Your order is in the box'],
             ['On the way to you', 'Riding through Durban now'],
-            ['Delivered 🎉', 'Enjoy! Rate your driver in the app.'],
+            ['Delivered', 'Enjoy! Rate your driver in the app.'],
         ];
         function setStage(s) {
             stage = s;
@@ -223,7 +226,11 @@
             rider.style.top = (pt.y / 180 * box.height) + 'px';
             route.setAttribute('stroke-dasharray', (len * prog) + ' 999');
             document.getElementById('eqCount').textContent = Math.max(0, Math.round(eta * (1 - prog)));
-            if (t >= ticks) { setStage(4); clearInterval(window.__eqTrackTimer); writeCart([]); }
+            if (t >= ticks) {
+                setStage(4); clearInterval(window.__eqTrackTimer); writeCart([]);
+                card.classList.add('delivered');
+                if (window.EQMotion) { var r = rider.getBoundingClientRect(); EQMotion.burst(r.left + r.width / 2, r.top + r.height / 2, { count: 22, spread: 70 }); }
+            }
         }, 250);
     }
 
@@ -232,7 +239,7 @@
     function toast(text, actionLabel, action) {
         ensureShell();
         var el = document.getElementById('eqToast');
-        el.innerHTML = '<span>✓ ' + esc(text) + '</span>' + (actionLabel ? '<button type="button">' + esc(actionLabel) + '</button>' : '');
+        el.innerHTML = '<span>' + ic('check', 16) + ' ' + esc(text) + '</span>' + (actionLabel ? '<button type="button">' + esc(actionLabel) + '</button>' : '');
         el.hidden = false;
         if (action) el.querySelector('button').onclick = function () { el.hidden = true; action(); };
         clearTimeout(toastTimer);

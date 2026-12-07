@@ -1,9 +1,22 @@
 (function () {
+    // Motion preference: follows the device's "reduce motion" setting, but
+    // ?motion=on / ?motion=off overrides it for the rest of the visit.
+    // Adds html.eq-reduce, which every motion style and script checks.
+    var pref = null;
+    try {
+        var q = location.search.match(/[?&]motion=(on|off)\b/);
+        if (q) sessionStorage.setItem('eq-motion', q[1]);
+        pref = sessionStorage.getItem('eq-motion');
+    } catch (e) {}
+    var deviceReduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (pref === 'off' || (deviceReduce && pref !== 'on')) document.documentElement.classList.add('eq-reduce');
+
     var style = document.createElement('style');
     style.textContent =
-        'body{opacity:0;transition:opacity .12s ease;}' +
+        'body{opacity:0;transition:opacity .22s cubic-bezier(.2,.7,.2,1);}' +
         'body.eq-ready{opacity:1;}' +
-        'body.eq-leaving{opacity:0;transition:opacity .08s ease;}';
+        'body.eq-leaving{opacity:0;transition:opacity .12s ease;}' +
+        '.eq-reduce body,.eq-reduce body.eq-leaving{transition:none;}';
     document.head.appendChild(style);
 
     function onLoaded(img, cb) {
@@ -87,7 +100,7 @@
         document.body.classList.add('eq-leaving');
         setTimeout(function () {
             window.location.href = href;
-        }, 80);
+        }, 110);
     });
 
     window.addEventListener('pageshow', function (e) {

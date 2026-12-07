@@ -454,3 +454,36 @@ input:checked + .slider { background: var(--eq-green) !important; }
 /* brand text with a trailing word ("EkoQuick Driver") keeps its space */
 .navbar .brand, a.brand { display: inline-block !important; white-space: nowrap; }
 .navbar .brand::before, a.brand::before { display: inline-block; vertical-align: -0.12em; }
+
+
+/* ---------- Motion polish (site-wide) ---------- */
+/* Logo bolt flashes in once when a page opens */
+nav .logo::before, .navbar .brand::before { animation: eq-bolt-in .8s cubic-bezier(.3,1.7,.5,1) .1s both; }
+@keyframes eq-bolt-in {
+    0% { transform: scale(.3) rotate(-30deg); opacity: 0; }
+    55% { transform: scale(1.25) rotate(8deg); opacity: 1; filter: drop-shadow(0 0 6px rgba(18,183,106,.9)); }
+    100% { transform: none; filter: none; }
+}
+/* Buttons press in when tapped */
+.btn, .eq-cta, .eq-add, .eq-chip, .eq-filter, .eq-cart-btn, .home-estimator-btn, .eq-seg button, .home-estimator-map-btn, button.btn-primary {
+    transition-property: background, color, border-color, box-shadow, transform !important;
+    transition-duration: .15s !important;
+}
+.btn:active, .eq-cta:active, .eq-add:active, .eq-chip:active, .eq-filter:active, .eq-cart-btn:active,
+.home-estimator-btn:active, .eq-seg button:active, .home-estimator-map-btn:active, .eq-quick-cats a:active { transform: scale(.96) !important; }
+.btn-primary:hover, .home-estimator-btn:hover { box-shadow: 0 10px 24px rgba(18,183,106,.32) !important; }
+
+/* Dark green footer gives every page a clear end (auth pages keep their light footer) */
+footer:not(.auth-footer-full) { background: #072A1C !important; border-top: 0 !important; color: rgba(255,255,255,.72); position: relative; overflow: hidden; }
+footer:not(.auth-footer-full)::before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -160px; top: -260px; background: radial-gradient(circle, rgba(18,183,106,.28), transparent 70%); pointer-events: none; }
+footer:not(.auth-footer-full) > * { position: relative; }
+footer:not(.auth-footer-full) .logo { color: #fff !important; }
+footer:not(.auth-footer-full) .footer-brand p { color: rgba(255,255,255,.68) !important; }
+footer:not(.auth-footer-full) .footer-col h4 { color: #fff !important; }
+footer:not(.auth-footer-full) .footer-col a { color: rgba(255,255,255,.68) !important; }
+footer:not(.auth-footer-full) .footer-col a:hover { color: #6EE7B7 !important; }
+footer:not(.auth-footer-full) .footer-bottom { color: rgba(255,255,255,.55) !important; border-top: 1px solid rgba(255,255,255,.12) !important; }
+footer:not(.auth-footer-full) span[style], footer:not(.auth-footer-full) p[style] { color: rgba(255,255,255,.55) !important; }
+footer:not(.auth-footer-full) a[style] { color: #6EE7B7 !important; }
+
+.eq-reduce nav .logo::before, .eq-reduce .navbar .brand::before { animation: none !important; }

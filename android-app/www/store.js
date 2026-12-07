@@ -7,7 +7,7 @@ let allStoreProducts = [];
 let storeMode = 'demo'; // 'live' when real products exist
 const storeState = { q: '', cat: 'All', shop: null, fast: false, cheap: false, top: false, sort: 'popular' };
 
-const CAT_ICONS = { All: '✨', Sneakers: '👟', Fashion: '👕', Tech: '🎧', Beauty: '💄', Home: '🏠', Gifts: '💐', Food: '🥩', Store: '🛍️' };
+const CAT_ICONS = { All: 'sparkle', Sneakers: 'sneaker', Fashion: 'shirt', Tech: 'headphones', Beauty: 'beauty', Home: 'home', Gifts: 'gift', Food: 'food', Store: 'bag' };
 const SHOP_COLORS = ['#12B76A', '#FF6A2B', '#0EA5E9', '#8B5CF6', '#EC4899', '#F59E0B', '#14B8A6', '#6366F1'];
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -70,7 +70,7 @@ function renderChips() {
     if (!row) return;
     const cats = ['All'].concat(Array.from(new Set(allStoreProducts.map(function (p) { return p.category; }))));
     row.innerHTML = cats.map(function (c) {
-        return '<button type="button" class="eq-chip' + (c === storeState.cat ? ' on' : '') + '" data-cat="' + EQStore.esc(c) + '"><span class="eq-chip-ic">' + (CAT_ICONS[c] || '🛍️') + '</span>' + EQStore.esc(c) + '</button>';
+        return '<button type="button" class="eq-chip' + (c === storeState.cat ? ' on' : '') + '" data-cat="' + EQStore.esc(c) + '"><span class="eq-chip-ic">' + (window.EQIcons ? EQIcons.svg(CAT_ICONS[c] || 'bag', 18) : '') + '</span>' + EQStore.esc(c) + '</button>';
     }).join('');
     row.onclick = function (e) {
         const b = e.target.closest('[data-cat]');

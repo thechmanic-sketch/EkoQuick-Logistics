@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="store.css">
     <script src="transitions.js"></script>
     <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="eq-motion.css">
 </head>
 <body>
     <div class="ticker-bar">
@@ -77,9 +78,9 @@
 
             <div class="eq-toolbar">
                 <div class="eq-filters">
-                    <button type="button" class="eq-filter" data-filter="fast">⚡ Under 20 min</button>
+                    <button type="button" class="eq-filter" data-filter="fast"><span data-icon="bolt" data-size="15"></span> Under 20 min</button>
                     <button type="button" class="eq-filter" data-filter="cheap">Under R500</button>
-                    <button type="button" class="eq-filter" data-filter="top">★ Top rated</button>
+                    <button type="button" class="eq-filter" data-filter="top"><span data-icon="star" data-size="14"></span> Top rated</button>
                 </div>
                 <div style="display:flex; align-items:center; gap:12px;">
                     <span class="eq-count" id="productCount"></span>
@@ -98,8 +99,8 @@
             <p class="eq-demo-flag" id="storeDemoFlag" hidden style="margin-top:22px;">Showing demo products while our Durban partner stores list their stock.</p>
 
             <div class="eq-compare" style="margin-top:40px;">
-                <div><b>🧾 Same price as in store</b><p style="margin:6px 0 0; color:var(--eq-muted); font-size:14.5px;">You pay the shop's price, plus a delivery fee by the kilometre and a small platform fee — all shown before you pay.</p></div>
-                <div><b>🛵 A driver, the second you pay</b><p style="margin:6px 0 0; color:var(--eq-muted); font-size:14.5px;">No warehouse in between. The nearest driver collects from the shop and brings it straight to you.</p></div>
+                <div><b><span data-icon="receipt" data-size="18"></span> Same price as in store</b><p style="margin:6px 0 0; color:var(--eq-muted); font-size:14.5px;">You pay the shop's price, plus a delivery fee by the kilometre and a small platform fee — all shown before you pay.</p></div>
+                <div><b><span data-icon="scooter" data-size="18"></span> A driver, the second you pay</b><p style="margin:6px 0 0; color:var(--eq-muted); font-size:14.5px;">No warehouse in between. The nearest driver collects from the shop and brings it straight to you.</p></div>
             </div>
         </div>
     </section>
@@ -116,6 +117,8 @@
     <script src="config.js"></script>
     <script src="google-maps.js"></script>
     <script src="pricing-engine.js"></script>
+    <script src="eq-icons.js"></script>
+    <script src="eq-motion.js"></script>
     <script src="demo-products.js"></script>
     <script src="eq-store.js"></script>
     <script src="store.js"></script>
