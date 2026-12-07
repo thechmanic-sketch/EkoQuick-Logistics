@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <style>html{background:#0B0F16}</style>
+    <style>html{background:#FAFAF7}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekoquick — Driver Dashboard</title>
     <link rel="stylesheet" href="auth.css">
@@ -25,7 +25,7 @@
         input:checked + .slider::before { transform: translateX(20px); }
         .dropdown { position: relative; }
         .bell-btn { position: relative; background: transparent; border: 1px solid var(--line); color: var(--paper); width: 34px; height: 34px; cursor: pointer; }
-        .bell-count { position: absolute; top: -6px; right: -6px; background: var(--orange); color: #1a1a1a; font-size: 10px; font-weight: 700; border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+        .bell-count { position: absolute; top: -6px; right: -6px; background: var(--orange); color: #FFFFFF; font-size: 10px; font-weight: 700; border-radius: 50%; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
         .dropdown-panel { position: absolute; right: 0; top: 40px; width: 280px; max-height: 340px; overflow-y: auto; background: var(--ink-2); border: 1px solid var(--line); z-index: 30; display: none; padding: 10px; }
         .dropdown-panel.open { display: block; }
         .notif-item { font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
@@ -38,6 +38,7 @@
         .perf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
         @media (min-width: 700px) { .perf-grid { grid-template-columns: repeat(4, 1fr); } }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
     <div class="navbar">
@@ -126,7 +127,7 @@
                 <a class="quick-action" href="driver-shift.html">⏱️ Shift</a>
                 <a class="quick-action" href="driver-support.html">🎫 Support</a>
                 <a class="quick-action" href="driver-admin-chat.html">🆘 Need Help</a>
-                <a class="quick-action" href="chat-list.html">💬 Chats <span id="chatUnreadBadge" class="hidden" style="background:var(--orange); color:#1a1a1a; border-radius:8px; padding:0 5px; font-size:10px;"></span></a>
+                <a class="quick-action" href="chat-list.html">💬 Chats <span id="chatUnreadBadge" class="hidden" style="background:var(--orange); color:#FFFFFF; border-radius:8px; padding:0 5px; font-size:10px;"></span></a>
                 <a class="quick-action" href="driver-documents.html">📄 Documents</a>
             </div>
         </div>

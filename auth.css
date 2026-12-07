@@ -42,18 +42,18 @@
 }
 
 :root {
-    --ink: #0B0F16;
-    --ink-2: #141A24;
-    --ink-3: #1D2530;
-    --line: #2C3542;
-    --line-soft: rgba(237, 239, 243, 0.14);
-    --orange: #FF6A2B;
-    --amber: #E8A33D;
-    --green: #1E8E3E;
+    --ink: #FAFAF7;
+    --ink-2: #FFFFFF;
+    --ink-3: #F2F4F1;
+    --line: #E5E7EB;
+    --line-soft: rgba(17, 24, 39, 0.07);
+    --orange: #12B76A;
+    --amber: #FF6A2B;
+    --green: #12B76A;
     --red: #D93025;
-    --paper: #ECEFF3;
-    --muted: #8891A0;
-    --muted-dim: #565F6D;
+    --paper: #111827;
+    --muted: #6B7280;
+    --muted-dim: #9CA3AF;
 
     --blue: var(--orange);
     --gray-100: var(--ink-2);
@@ -62,9 +62,9 @@
     --gray-600: var(--muted);
     --gray-700: var(--paper);
 
-    --font-stencil: 'Big Shoulders Stencil', 'Arial Narrow', sans-serif;
-    --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-stencil: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -117,7 +117,7 @@ body {
     font-size: 22px;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--paper);
 }
 .auth-logo-link .logo span { color: var(--orange); }
 
@@ -205,7 +205,7 @@ body {
 .auth-footer-full {
     padding: 32px 24px 24px;
     border-top: 1px solid var(--line);
-    background: rgba(11, 15, 22, 0.55);
+    background: rgba(255, 255, 255, 0.55);
 }
 
 .footer-grid {
@@ -220,7 +220,7 @@ body {
 }
 
 .footer-brand p {
-    font-family: 'Karla', var(--font-mono);
+    font-family: var(--font-mono);
     color: var(--muted);
     font-size: 13px;
     max-width: 32ch;
@@ -299,11 +299,11 @@ body {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(11,15,22,0.55), rgba(11,15,22,0.88));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.88));
 }
 
 .auth-footer-light {
-    color: rgba(236, 239, 243, 0.7);
+    color: rgba(17, 24, 39, 0.7);
 }
 
 .auth-card {
@@ -377,7 +377,7 @@ h1 {
     letter-spacing: 0.02em;
     font-size: 28px;
     margin: 0 0 6px;
-    color: #fff;
+    color: var(--paper);
 }
 
 .auth-subtitle {
@@ -503,7 +503,7 @@ h1 {
 .btn-blue,
 .btn-orange { background: var(--orange); color: var(--ink); }
 .btn-blue:hover,
-.btn-orange:hover { background: #ff7f47; }
+.btn-orange:hover { background: #0E9F5B; }
 
 .btn-outline-blue { background: transparent; color: var(--orange); border: 1.5px solid var(--orange); }
 .btn-outline-blue:hover { background: rgba(255, 106, 43, 0.08); }
@@ -527,7 +527,7 @@ h1 {
     color: var(--muted-dim);
 }
 .auth-footer.auth-footer-light {
-    color: rgba(236, 239, 243, 0.7);
+    color: rgba(17, 24, 39, 0.7);
     margin-top: 24px;
     line-height: 1.8;
 }
@@ -602,11 +602,11 @@ h1 {
 .msg.error {
     background: rgba(217, 48, 37, 0.1);
     border-color: #D93025;
-    color: #FF8A80;
+    color: #D93025;
 }
 
 .msg.success {
     background: rgba(30, 142, 62, 0.1);
     border-color: #1E8E3E;
-    color: #7FE39B;
+    color: #0E9F5B;
 }

@@ -41,6 +41,6 @@ html, body {
     position: relative;
     z-index: 1;
     font-size: 48px;
-    color: #ffffff;
+    color: var(--paper);
     margin: 0;
 }

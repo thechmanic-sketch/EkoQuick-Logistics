@@ -27,7 +27,7 @@ html.eq-native .content-block .wrap {
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: rgba(18, 24, 38, 0.96);
     backdrop-filter: blur(10px);
-    border-top: 1px solid var(--line, #232A3A);
+    border-top: 1px solid var(--line, #E5E7EB);
     display: flex;
     align-items: stretch;
 }
@@ -62,7 +62,7 @@ html.eq-native .content-block .wrap {
     top: 2px;
     right: calc(50% - 20px);
     background: var(--orange, #FF6A2B);
-    color: #0B0F16;
+    color: #FAFAF7;
     font-family: var(--font-mono, 'IBM Plex Mono', monospace);
     font-size: 9px;
     font-weight: 700;
@@ -100,13 +100,13 @@ html.eq-native .content-block .wrap {
     height: 50px;
     border-radius: 50%;
     background: var(--orange, #FF6A2B);
-    color: #0B0F16;
+    color: #FAFAF7;
     display: none;
     align-items: center;
     justify-content: center;
     font-size: 21px;
     text-decoration: none;
-    box-shadow: 0 8px 18px rgba(255, 106, 43, 0.4), 0 0 0 5px var(--ink, #0B0F16);
+    box-shadow: 0 8px 18px rgba(255, 106, 43, 0.4), 0 0 0 5px var(--ink, #FAFAF7);
 }
 
 html.eq-native .eq-fab.show { display: flex; }

@@ -250,13 +250,13 @@ function renderCharts(jobs) {
     });
 
     const labels = days.map(function (d) { return d.slice(5); });
-    const chartTextColor = '#8891A0';
-    const gridColor = 'rgba(237,239,243,0.08)';
+    const chartTextColor = '#6B7280';
+    const gridColor = 'rgba(17, 24, 39, 0.08)';
 
     if (revenueChart) revenueChart.destroy();
     revenueChart = new Chart(document.getElementById('revenueChart'), {
         type: 'line',
-        data: { labels: labels, datasets: [{ label: 'Revenue', data: days.map(function (d) { return revenueByDay[d]; }), borderColor: '#FF6A2B', backgroundColor: 'rgba(255,106,43,0.15)', fill: true, tension: 0.3, pointRadius: 0 }] },
+        data: { labels: labels, datasets: [{ label: 'Revenue', data: days.map(function (d) { return revenueByDay[d]; }), borderColor: '#12B76A', backgroundColor: 'rgba(18,183,106,0.15)', fill: true, tension: 0.3, pointRadius: 0 }] },
         options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: chartTextColor, maxTicksLimit: 8 }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor }, grid: { color: gridColor } } } },
     });
 
@@ -267,7 +267,7 @@ function renderCharts(jobs) {
             labels: labels,
             datasets: [
                 { label: 'Completed', data: days.map(function (d) { return ordersByDay[d].completed; }), backgroundColor: '#1E8E3E' },
-                { label: 'Pending', data: days.map(function (d) { return ordersByDay[d].pending; }), backgroundColor: '#E8A33D' },
+                { label: 'Pending', data: days.map(function (d) { return ordersByDay[d].pending; }), backgroundColor: '#FF6A2B' },
                 { label: 'Cancelled', data: days.map(function (d) { return ordersByDay[d].cancelled; }), backgroundColor: '#D93025' },
             ],
         },

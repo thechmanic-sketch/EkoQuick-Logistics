@@ -5,42 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekoquick</title>
     <style>
-        html, body { background: #0B0F16; height: 100%; margin: 0; overflow: hidden; }
-        .splash { height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 28px; font-family: 'IBM Plex Mono', ui-monospace, monospace; }
-        .splash .logo { font-size: 26px; font-weight: 700; color: #F1EEE6; letter-spacing: 0.02em; }
-        .splash .logo span { color: #FF6A2B; }
-
+        @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 800; src: url('vendor/fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
+        @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 600; src: url('vendor/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+        html, body { background: #FAFAF7; height: 100%; margin: 0; overflow: hidden; }
+        body { background: radial-gradient(500px 400px at 50% 30%, #ECFDF3, #FAFAF7 70%); }
+        .splash { height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 26px; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+        .splash .logo { display: flex; align-items: center; font-size: 34px; font-weight: 800; color: #111827; letter-spacing: -0.03em; }
+        .splash .logo span { color: #12B76A; }
+        .splash .logo svg { width: 26px; height: 34px; margin-right: 8px; }
         .route-anim { width: 240px; height: 60px; position: relative; }
         .route-line {
-            position: absolute; top: 30px; left: 0; right: 0; height: 2px;
-            background-image: linear-gradient(90deg, #232A3A 60%, transparent 40%);
-            background-size: 14px 2px; background-repeat: repeat-x;
+            position: absolute; top: 30px; left: 0; right: 0; height: 4px; border-radius: 4px;
+            background-image: linear-gradient(90deg, #12B76A 55%, transparent 45%);
+            background-size: 16px 4px; background-repeat: repeat-x; opacity: .45;
         }
-        .route-pin {
-            position: absolute; right: -2px; top: 12px; font-size: 22px;
-        }
-        .route-car {
-            position: absolute; top: 10px; left: 0; font-size: 24px;
-            animation: drive 2.2s cubic-bezier(0.45, 0, 0.55, 1) forwards;
-        }
-        @keyframes drive {
-            0% { left: 0; transform: scaleX(1); }
-            96% { left: calc(100% - 30px); transform: scaleX(1); }
-            100% { left: calc(100% - 30px); transform: scaleX(1); }
-        }
-        .splash .tag { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6478; }
+        .route-pin { position: absolute; right: -2px; top: 10px; font-size: 22px; }
+        .route-car { position: absolute; top: 6px; left: 0; font-size: 28px; transform: scaleX(-1); animation: drive 2.2s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+        @keyframes drive { 0% { left: 0; } 96%, 100% { left: calc(100% - 34px); } }
+        .splash .tag { font-size: 14px; font-weight: 600; color: #6B7280; }
         @media (prefers-reduced-motion: reduce) { .route-car { animation-duration: 0.01s; } }
     </style>
 </head>
 <body>
     <div class="splash">
-        <div class="logo">Eko<span>quick</span></div>
+        <div class="logo"><svg viewBox="0 0 20 26" aria-hidden="true"><path fill="#12B76A" d="M12.5 0 0 15h7.5L5.5 26 20 10h-8z"/></svg>Eko<span>Quick</span></div>
         <div class="route-anim">
             <div class="route-line"></div>
-            <div class="route-car">🚚</div>
+            <div class="route-car">🛵</div>
             <div class="route-pin">📍</div>
         </div>
-        <div class="tag">KwaZulu-Natal</div>
+        <div class="tag">Local stores. Delivered in minutes.</div>
     </div>
 
     <script>

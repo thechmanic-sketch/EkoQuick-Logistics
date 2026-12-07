@@ -469,8 +469,8 @@ function renderAnalytics() {
         if (deliveriesByMonth[m] !== undefined) { deliveriesByMonth[m] += 1; earningsByMonth[m] += driverEarningForJob(j); }
     });
     const labels = months.map(function (m) { return m; });
-    const chartTextColor = '#8891A0';
-    const gridColor = 'rgba(237,239,243,0.08)';
+    const chartTextColor = '#6B7280';
+    const gridColor = 'rgba(17, 24, 39, 0.08)';
 
     if (deliveriesChart) deliveriesChart.destroy();
     if (!delivered.length) {
@@ -478,7 +478,7 @@ function renderAnalytics() {
     } else {
         deliveriesChart = new Chart(document.getElementById('deliveriesChart'), {
             type: 'bar',
-            data: { labels: labels, datasets: [{ label: 'Deliveries per Month', data: months.map(function (m) { return deliveriesByMonth[m]; }), backgroundColor: '#FF6A2B' }] },
+            data: { labels: labels, datasets: [{ label: 'Deliveries per Month', data: months.map(function (m) { return deliveriesByMonth[m]; }), backgroundColor: '#12B76A' }] },
             options: { responsive: true, plugins: { legend: { labels: { color: chartTextColor } } }, scales: { x: { ticks: { color: chartTextColor }, grid: { display: false } }, y: { ticks: { color: chartTextColor }, grid: { color: gridColor } } } },
         });
     }
@@ -511,7 +511,7 @@ function renderAnalytics() {
                     label: 'Average Rating', data: months.map(function (m) {
                         const arr = ratingsByMonth[m];
                         return arr.length ? (arr.reduce(function (s, r) { return s + r; }, 0) / arr.length) : null;
-                    }), borderColor: '#E8A33D', backgroundColor: 'rgba(232,163,61,0.15)', fill: true, tension: 0.3, spanGaps: true,
+                    }), borderColor: '#FF6A2B', backgroundColor: 'rgba(255,106,43,0.15)', fill: true, tension: 0.3, spanGaps: true,
                 }],
             },
             options: { responsive: true, plugins: { legend: { labels: { color: chartTextColor } } }, scales: { x: { ticks: { color: chartTextColor }, grid: { display: false } }, y: { min: 0, max: 5, ticks: { color: chartTextColor }, grid: { color: gridColor } } } },

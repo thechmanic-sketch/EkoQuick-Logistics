@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <style>html{background:#0B0F16}</style>
+    <style>html{background:#FAFAF7}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekoquick — Saved Addresses</title>
     <link rel="stylesheet" href="auth.css">
@@ -15,7 +15,7 @@
     <script src="app-nav.js"></script>
     <style>
         .addr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
-        .addr-card { background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+        .addr-card { background: rgba(17, 24, 39, 0.04); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
         .addr-card .name { font-weight: 600; }
         .addr-card .meta { margin-top: 4px; }
         .default-badge { display:inline-block; background: var(--blue,#3E8BFF); color:#fff; font-size:11px; border-radius:6px; padding:2px 6px; margin-left:6px; }
@@ -25,10 +25,11 @@
         #addrModal .card { max-width: 460px; width: 92%; max-height: 88vh; overflow-y: auto; }
         #miniMap { height: 220px; border-radius: 10px; margin: 8px 0; }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
     <div class="navbar">
-        <a class="brand" style="color:#fff; text-decoration:none;" href="dashboard.html">← Eko<span>quick</span></a>
+        <a class="brand" style="color: var(--paper); text-decoration:none;" href="dashboard.html">← Eko<span>quick</span></a>
     </div>
 
     <div class="page-wrap">

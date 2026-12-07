@@ -42,21 +42,21 @@
 }
 
 :root {
-    --ink: #0B0F16;
-    --ink-2: #141A24;
-    --ink-3: #1D2530;
-    --line: #2C3542;
-    --line-soft: rgba(237, 239, 243, 0.14);
-    --orange: #FF6A2B;
-    --amber: #E8A33D;
-    --paper: #ECEFF3;
-    --muted: #8891A0;
-    --muted-dim: #565F6D;
+    --ink: #FAFAF7;
+    --ink-2: #FFFFFF;
+    --ink-3: #F2F4F1;
+    --line: #E5E7EB;
+    --line-soft: rgba(17, 24, 39, 0.07);
+    --orange: #12B76A;
+    --amber: #FF6A2B;
+    --paper: #111827;
+    --muted: #6B7280;
+    --muted-dim: #9CA3AF;
 
-    --font-stencil: 'Big Shoulders Stencil', 'Arial Narrow', sans-serif;
-    --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-    --font-body: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-stencil: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
 
     --sp-1: 6px;
     --sp-2: 10px;
@@ -116,7 +116,7 @@ a { color: inherit; }
 
 .ticker-track span {
     padding: 0 22px;
-    border-right: 1px solid rgba(11, 15, 22, 0.35);
+    border-right: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 @keyframes ticker {
@@ -144,7 +144,7 @@ a { color: inherit; }
     font-size: 26px;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--paper);
     text-decoration: none;
     display: block;
 }
@@ -201,7 +201,7 @@ a { color: inherit; }
 }
 
 .btn-primary { background: var(--orange); color: var(--ink); }
-.btn-primary:hover { background: #ff7f47; }
+.btn-primary:hover { background: #0E9F5B; }
 
 .btn-ghost { background: transparent; color: var(--paper); border-color: var(--line); }
 .btn-ghost:hover { border-color: var(--muted); }
@@ -300,14 +300,14 @@ a { color: inherit; }
     line-height: 0.88;
     letter-spacing: 0.01em;
     margin: 0;
-    color: #fff;
+    color: var(--paper);
     text-wrap: balance;
 }
 
 .hero h1 .accent { color: var(--orange); }
 
 .hero-sub {
-    font-family: 'Karla', var(--font-body);
+    font-family: var(--font-body);
     font-size: 16px;
     color: var(--muted);
     max-width: 46ch;
@@ -327,7 +327,7 @@ a { color: inherit; }
 .stat-line b {
     display: block;
     font-size: 22px;
-    color: #fff;
+    color: var(--paper);
     font-variant-numeric: tabular-nums;
 }
 .stat-line span {
@@ -401,7 +401,7 @@ a { color: inherit; }
     text-transform: uppercase;
     line-height: 1.5;
     z-index: 2;
-    background: rgba(11, 15, 22, 0.35);
+    background: rgba(255, 255, 255, 0.35);
 }
 .postmark b { display: block; font-size: 13px; margin: 3px 0; }
 
@@ -434,13 +434,13 @@ section { border-top: 1px solid var(--line); }
     font-weight: 700;
     text-transform: uppercase;
     font-size: clamp(26px, 3.4vw, 38px);
-    color: #fff;
+    color: var(--paper);
     margin: 6px 0 0;
     text-wrap: balance;
 }
 
 .sec-note {
-    font-family: 'Karla', var(--font-body);
+    font-family: var(--font-body);
     font-size: 13px;
     color: var(--muted);
     max-width: 34ch;
@@ -479,13 +479,13 @@ section { border-top: 1px solid var(--line); }
     font-family: var(--font-display);
     font-weight: 700;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--paper);
     font-size: 18px;
     width: 260px;
 }
 
 .m-detail {
-    font-family: 'Karla', var(--font-body);
+    font-family: var(--font-body);
     color: var(--muted);
     font-size: 14px;
 }
@@ -531,7 +531,7 @@ section { border-top: 1px solid var(--line); }
     font-family: var(--font-display);
     text-transform: uppercase;
     font-weight: 700;
-    color: #fff;
+    color: var(--paper);
     font-size: 17px;
 }
 
@@ -543,7 +543,7 @@ section { border-top: 1px solid var(--line); }
 
 .tariff .fit {
     color: var(--muted);
-    font-family: 'Karla', var(--font-body);
+    font-family: var(--font-body);
     font-size: 13px;
 }
 
@@ -610,14 +610,14 @@ section { border-top: 1px solid var(--line); }
     font-weight: 800;
     text-transform: uppercase;
     font-size: clamp(30px, 4.4vw, 52px);
-    color: #fff;
+    color: var(--paper);
     max-width: 14ch;
     line-height: 0.95;
     margin: 0;
 }
 
 .cta-band p {
-    font-family: 'Karla', var(--font-body);
+    font-family: var(--font-body);
     color: var(--muted);
     margin-top: var(--sp-2);
     max-width: 40ch;
@@ -638,11 +638,11 @@ section { border-top: 1px solid var(--line); }
     font-weight: 800;
     text-transform: uppercase;
     font-size: clamp(28px, 3.8vw, 44px);
-    color: #fff;
+    color: var(--paper);
     line-height: 1;
     margin: 0;
 }
-.pickup-estimate-band p { font-family: 'Karla', var(--font-body); color: var(--muted); margin-top: var(--sp-2); max-width: 40ch; }
+.pickup-estimate-band p { font-family: var(--font-body); color: var(--muted); margin-top: var(--sp-2); max-width: 40ch; }
 .pickup-estimate-band .stamp-btn { margin-top: var(--sp-4); }
 
 .stamp-btn {
@@ -674,12 +674,12 @@ section { border-top: 1px solid var(--line); }
     font-weight: 800;
     text-transform: uppercase;
     font-size: clamp(32px, 5vw, 56px);
-    color: #fff;
+    color: var(--paper);
     line-height: 1;
     margin: var(--sp-2) 0 var(--sp-3);
 }
 .home-store-lede {
-    font-family: 'Karla', var(--font-body);
+    font-family: var(--font-body);
     color: var(--muted);
     max-width: 60ch;
     margin: 0 auto var(--sp-6);
@@ -694,14 +694,14 @@ section { border-top: 1px solid var(--line); }
 }
 .home-store-card {
     border: 1px solid var(--line);
-    background: var(--ink-2, #121826);
+    background: var(--ink-2, #FFFFFF);
     overflow: hidden;
     display: flex;
     flex-direction: column;
 }
 .home-store-card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--ink); }
 .home-store-card .hsc-body { padding: 12px; }
-.home-store-card .hsc-title { font-weight: 700; font-size: 14px; color: #fff; }
+.home-store-card .hsc-title { font-weight: 700; font-size: 14px; color: var(--paper); }
 .home-store-card .hsc-supplier { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-top: 2px; }
 .home-store-card .hsc-price { color: var(--orange); font-family: var(--font-mono); font-weight: 700; margin-top: 6px; }
 .home-store-skel {
@@ -731,7 +731,7 @@ footer { padding: var(--sp-6) 0 var(--sp-4); }
 }
 
 .footer-brand p {
-    font-family: 'Karla', var(--font-body);
+    font-family: var(--font-body);
     color: var(--muted);
     font-size: 13px;
     max-width: 32ch;

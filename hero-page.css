@@ -16,7 +16,7 @@ body {
 .site-nav-logo {
     font-size: 20px;
     font-weight: 800;
-    color: #fff;
+    color: var(--paper);
 }
 
 .site-nav-logo span {
@@ -38,14 +38,14 @@ body {
 }
 
 .site-nav-links a:hover {
-    color: #fff;
+    color: var(--paper);
 }
 
 .site-nav-cta {
     border: 1px solid var(--orange);
     border-radius: 8px;
     padding: 8px 18px !important;
-    color: #fff !important;
+    color: var(--paper) !important;
     font-weight: 700 !important;
 }
 
@@ -64,14 +64,14 @@ body {
     max-width: 380px;
     background: rgba(10, 12, 18, 0.55);
     backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(17, 24, 39, 0.1);
     border-radius: 16px;
     padding: 32px 28px;
     text-align: center;
 }
 
 .glass-card h1 {
-    color: #fff;
+    color: var(--paper);
     font-size: 24px;
     margin: 0 0 6px;
 }
@@ -86,7 +86,7 @@ body {
 }
 
 .glass-card .role-tile {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(17, 24, 39, 0.05);
     border-color: rgba(255, 255, 255, 0.15);
     color: rgba(255, 255, 255, 0.7);
 }
@@ -95,7 +95,7 @@ body {
 .glass-card .role-tile:hover {
     border-color: var(--orange);
     background: rgba(255, 107, 53, 0.15);
-    color: #fff;
+    color: var(--paper);
 }
 
 .glass-card .auth-divider {
@@ -108,7 +108,7 @@ body {
 }
 
 .glass-card .field {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(17, 24, 39, 0.05);
     border-color: rgba(255, 255, 255, 0.15);
 }
 
@@ -118,7 +118,7 @@ body {
 
 .glass-card .field input {
     background: transparent;
-    color: #fff;
+    color: var(--paper);
 }
 
 .glass-card .field input::placeholder {
@@ -136,13 +136,13 @@ body {
 
 .btn-gradient {
     background: linear-gradient(90deg, var(--orange), #FF3D81);
-    color: #fff !important;
+    color: var(--paper) !important;
     border: none;
 }
 
 .btn-outline-light {
     background: transparent;
-    color: #fff;
+    color: var(--paper);
     border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
@@ -163,7 +163,7 @@ body {
 .footer-brand {
     font-size: 18px;
     font-weight: 800;
-    color: #fff;
+    color: var(--paper);
     margin-bottom: 8px;
 }
 

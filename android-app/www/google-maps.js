@@ -28,7 +28,7 @@ const GoogleMaps = (function () {
         if (document.getElementById('gmapsPopupFix')) return;
         const style = document.createElement('style');
         style.id = 'gmapsPopupFix';
-        style.textContent = '.gm-style-iw, .gm-style-iw * { color: #1a1a1a !important; }';
+        style.textContent = '.gm-style-iw, .gm-style-iw * { color: #111827 !important; }';
         document.head.appendChild(style);
     }
 
@@ -312,6 +312,17 @@ const GoogleMaps = (function () {
             mapTypeControl: false,
             fullscreenControl: false,
             zoomControl: true,
+            // Soft light map matching the EkoQuick theme: green parks, pale roads, muted labels.
+            styles: [
+                { featureType: 'poi', elementType: 'labels', stylers: [{ visibility: 'off' }] },
+                { featureType: 'poi.park', elementType: 'geometry', stylers: [{ color: '#D1FAE5' }] },
+                { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#F5F7F4' }] },
+                { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#FFFFFF' }] },
+                { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#E7F6EE' }] },
+                { featureType: 'road', elementType: 'labels.text.fill', stylers: [{ color: '#6B7280' }] },
+                { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#BFDBFE' }] },
+                { featureType: 'transit', stylers: [{ visibility: 'simplified' }] },
+            ],
         });
     }
 
