@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     wireHomeEstMapPickers();
 
-    PricingEngine.load().then(function () {
+    PricingEngine.load({ allowFallback: true }).then(function () {
         const vehicles = PricingEngine.getConfig().vehicles;
         const vehicleSelect = document.getElementById('homeEstVehicle');
         vehicleSelect.innerHTML = vehicles.map(function (v) {

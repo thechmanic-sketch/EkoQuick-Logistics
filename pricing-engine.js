@@ -6,13 +6,48 @@
 //
 // Usage:
 //   await PricingEngine.load();                 // once per page load
+//   await PricingEngine.load({ allowFallback: true }); // public estimators only
 //   const q = PricingEngine.calculateQuote({...}); // as many times as needed
 
 const PricingEngine = (function () {
     let cfg = null;
     let loadPromise = null;
 
-    async function load(force) {
+    // Published tariff, used ONLY by the public "get an estimate" widgets
+    // (load({ allowFallback: true })) when Supabase can't be reached, so a
+    // visitor still sees a price. Checkout never passes allowFallback, so a
+    // real order is always priced from the pricing_* tables.
+    const DEFAULT_TARIFF = [
+        { vehicle_id: 'bike',     label: 'Bike',          icon: '🏍️', base_fare: 25,  price_per_km: 5,  fuel_type: 'petrol' },
+        { vehicle_id: 'smallcar', label: 'Small Car',     icon: '🚗', base_fare: 35,  price_per_km: 7,  fuel_type: 'petrol' },
+        { vehicle_id: 'bakkie',   label: 'Bakkie',        icon: '🛻', base_fare: 80,  price_per_km: 12, fuel_type: 'diesel' },
+        { vehicle_id: 'truck12',  label: '1–2 Ton Truck', icon: '🚚', base_fare: 150, price_per_km: 18, fuel_type: 'diesel' },
+        { vehicle_id: 'truck7',   label: '7 Ton Truck',   icon: '🚛', base_fare: 250, price_per_km: 25, fuel_type: 'diesel' },
+    ];
+
+    function fallbackConfig() {
+        return {
+            vehicles: DEFAULT_TARIFF.map(function (v) {
+                return Object.assign({ minimum_fare: v.base_fare, driver_commission_pct: 85, extra_stop_charge: 20, priority_multiplier: 1 }, v);
+            }),
+            distanceBands: [], weightBands: [], categories: [], traffic: [],
+            routeTypes: [], priorities: [], settings: {},
+            isFallback: true,
+        };
+    }
+
+    async function load(opts) {
+        const force = opts === true || !!(opts && opts.force);
+        const allowFallback = !!(opts && opts.allowFallback);
+        if (cfg && cfg.isFallback && !allowFallback) cfg = null; // strict callers never get the fallback
+        if (allowFallback) {
+            try {
+                const loaded = await load(force);
+                if (loaded.vehicles.length) return loaded;
+            } catch (e) { /* fall through to the default tariff */ }
+            if (!cfg || !cfg.vehicles.length) cfg = fallbackConfig();
+            return cfg;
+        }
         if (cfg && !force) return cfg;
         if (loadPromise && !force) return loadPromise;
 
@@ -32,6 +67,7 @@ const PricingEngine = (function () {
                     supabase.from('pricing_priority_levels').select('*').order('sort_order'),
                     supabase.from('settings').select('*'),
                 ]);
+                if (vehiclesRes.error) throw new Error('Pricing tables unavailable: ' + vehiclesRes.error.message);
 
                 const settingsMap = {};
                 (settingsRes.data || []).forEach(function (s) { settingsMap[s.key] = s.value; });
