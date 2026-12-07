@@ -250,8 +250,8 @@ function renderCharts(jobs) {
     });
 
     const labels = days.map(function (d) { return d.slice(5); });
-    const chartTextColor = '#8891A0';
-    const gridColor = 'rgba(237,239,243,0.08)';
+    const chartTextColor = '#6B7280';
+    const gridColor = 'rgba(17, 24, 39, 0.08)';
 
     if (revenueChart) revenueChart.destroy();
     revenueChart = new Chart(document.getElementById('revenueChart'), {

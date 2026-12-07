@@ -28,7 +28,7 @@ const GoogleMaps = (function () {
         if (document.getElementById('gmapsPopupFix')) return;
         const style = document.createElement('style');
         style.id = 'gmapsPopupFix';
-        style.textContent = '.gm-style-iw, .gm-style-iw * { color: #1a1a1a !important; }';
+        style.textContent = '.gm-style-iw, .gm-style-iw * { color: #111827 !important; }';
         document.head.appendChild(style);
     }
 

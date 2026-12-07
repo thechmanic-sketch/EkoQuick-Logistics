@@ -277,7 +277,7 @@ function renderDriverList() {
     if (!allDrivers.length) { el.innerHTML = '<div class="empty">No drivers online.</div>'; return; }
     if (!list.length) { el.innerHTML = '<div class="empty">No drivers match your search.</div>'; return; }
 
-    const dotColor = { online: '#1E8E3E', busy: '#1A73E8', offline: '#8891A0', attention: '#E8A33D' };
+    const dotColor = { online: '#1E8E3E', busy: '#1A73E8', offline: '#6B7280', attention: '#E8A33D' };
 
     el.innerHTML = list.map(function (d) {
         const status = driverStatus(d);
@@ -297,7 +297,7 @@ function renderDriverList() {
 
 function renderMap() {
     const seenDrivers = {};
-    const dotColor = { online: '#1E8E3E', busy: '#1A73E8', offline: '#8891A0', attention: '#E8A33D' };
+    const dotColor = { online: '#1E8E3E', busy: '#1A73E8', offline: '#6B7280', attention: '#E8A33D' };
     const dotEmoji = { online: '🟢', busy: '🔵', offline: '⚪', attention: '🟠' };
 
     allDrivers.forEach(function (d) {

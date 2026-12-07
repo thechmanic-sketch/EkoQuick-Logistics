@@ -469,8 +469,8 @@ function renderAnalytics() {
         if (deliveriesByMonth[m] !== undefined) { deliveriesByMonth[m] += 1; earningsByMonth[m] += driverEarningForJob(j); }
     });
     const labels = months.map(function (m) { return m; });
-    const chartTextColor = '#8891A0';
-    const gridColor = 'rgba(237,239,243,0.08)';
+    const chartTextColor = '#6B7280';
+    const gridColor = 'rgba(17, 24, 39, 0.08)';
 
     if (deliveriesChart) deliveriesChart.destroy();
     if (!delivered.length) {

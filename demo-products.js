@@ -1,0 +1,16 @@
+// Demo catalogue shown on the homepage and store whenever Supabase has no
+// approved products yet (or can't be reached). Real products from the
+// `products` table always take priority — see store.js / home-store.js.
+// Demo items are marked isDemo so they never touch cart_items or orders.
+window.EQ_DEMO_PRODUCTS = [
+    { id: 'demo-1',  title: 'Air Runner sneakers',      price: 1299, supplier: 'Sole Store',   area: 'Gateway, Umhlanga', km: 4.2, eta: 18, category: 'Sneakers', rating: 4.8, photo_url: 'img/products/p1.jpg',  description: 'Lightweight everyday runners with breathable mesh and a cushioned sole. Sizes 5–11.' },
+    { id: 'demo-2',  title: 'Oversized cotton hoodie',  price: 549,  supplier: 'Urban Thread', area: 'Florida Rd, Morningside', km: 3.1, eta: 22, category: 'Fashion', rating: 4.7, photo_url: 'img/products/p2.jpg',  description: 'Heavyweight 100% cotton hoodie in forest green. Relaxed fit, S–XXL.' },
+    { id: 'demo-3',  title: 'Wireless earbuds Pro',     price: 899,  supplier: 'TechHub',      area: 'Musgrave Centre', km: 2.4, eta: 15, category: 'Tech', rating: 4.6, photo_url: 'img/products/p3.jpg',  description: 'Noise-cancelling earbuds with 30-hour battery life and a wireless charging case.' },
+    { id: 'demo-4',  title: 'Vitamin C glow serum',     price: 329,  supplier: 'Glow Beauty',  area: 'Berea', km: 2.9, eta: 25, category: 'Beauty', rating: 4.9, photo_url: 'img/products/p4.jpg',  description: '15% vitamin C serum for brighter, even-toned skin. 30 ml.' },
+    { id: 'demo-5',  title: 'Ceramic coffee mug set',   price: 279,  supplier: 'Casa Living',  area: 'Glenwood', km: 5.6, eta: 30, category: 'Home', rating: 4.7, photo_url: 'img/products/p5.jpg',  description: 'Two handmade speckled stoneware mugs, 350 ml each. Dishwasher safe.' },
+    { id: 'demo-6',  title: 'Classic denim jacket',     price: 799,  supplier: 'Urban Thread', area: 'Florida Rd, Morningside', km: 3.1, eta: 22, category: 'Fashion', rating: 4.5, photo_url: 'img/products/p6.jpg',  description: 'Mid-wash denim jacket with a timeless fit. Unisex sizing.' },
+    { id: 'demo-7',  title: '30W fast phone charger',   price: 249,  supplier: 'TechHub',      area: 'Musgrave Centre', km: 2.4, eta: 15, category: 'Tech', rating: 4.6, photo_url: 'img/products/p7.jpg',  description: 'USB-C PD charger with a 1 m braided cable. Charges most phones to 50% in 30 min.' },
+    { id: 'demo-8',  title: 'Fresh flower bouquet',     price: 399,  supplier: 'Bloom & Co',   area: 'Durban North', km: 6.0, eta: 20, category: 'Gifts', rating: 4.9, photo_url: 'img/products/p8.jpg',  description: 'Seasonal pink and white blooms, hand-tied and wrapped the moment you order.' },
+    { id: 'demo-9',  title: 'Leather crossbody bag',    price: 699,  supplier: 'Kasi Leather', area: 'Durban CBD', km: 4.8, eta: 28, category: 'Fashion', rating: 4.8, photo_url: 'img/products/p9.jpg',  description: 'Genuine tan leather, made in KZN. Adjustable strap and two inner pockets.' },
+    { id: 'demo-10', title: 'Biltong snack box',        price: 189,  supplier: 'Deli Box',     area: 'Windermere', km: 3.7, eta: 12, category: 'Food', rating: 4.9, photo_url: 'img/products/p10.jpg', description: 'Beef biltong, droëwors, dried mango and roasted nuts. Perfect for sharing.' },
+];

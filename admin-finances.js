@@ -182,8 +182,8 @@ function renderCharts() {
     const days = dayKeysLast30();
     const delivered = deliveredJobs();
     const labels = days.map(function (d) { return d.slice(5); });
-    const chartTextColor = '#8891A0';
-    const gridColor = 'rgba(237,239,243,0.08)';
+    const chartTextColor = '#6B7280';
+    const gridColor = 'rgba(17, 24, 39, 0.08)';
 
     const revenueByDay = {}, volumeByDay = {}, refundByDay = {}, feeSumByDay = {}, feeCountByDay = {};
     days.forEach(function (d) { revenueByDay[d] = 0; volumeByDay[d] = 0; refundByDay[d] = 0; feeSumByDay[d] = 0; feeCountByDay[d] = 0; });
