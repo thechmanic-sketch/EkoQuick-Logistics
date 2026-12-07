@@ -451,3 +451,6 @@ a { color: inherit; }
 /* driver online toggle */
 .slider { background: #D1D5DB !important; }
 input:checked + .slider { background: var(--eq-green) !important; }
+/* brand text with a trailing word ("EkoQuick Driver") keeps its space */
+.navbar .brand, a.brand { display: inline-block !important; white-space: nowrap; }
+.navbar .brand::before, a.brand::before { display: inline-block; vertical-align: -0.12em; }

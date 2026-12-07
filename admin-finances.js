@@ -209,7 +209,7 @@ function renderCharts() {
     if (revenueTrendChart) revenueTrendChart.destroy();
     revenueTrendChart = new Chart(document.getElementById('revenueTrendChart'), {
         type: 'line',
-        data: { labels: labels, datasets: [{ label: 'Revenue Trend', data: days.map(function (d) { return revenueByDay[d]; }), borderColor: '#FF6A2B', backgroundColor: 'rgba(255,106,43,0.15)', fill: true, tension: 0.3, pointRadius: 0 }] },
+        data: { labels: labels, datasets: [{ label: 'Revenue Trend', data: days.map(function (d) { return revenueByDay[d]; }), borderColor: '#12B76A', backgroundColor: 'rgba(18,183,106,0.15)', fill: true, tension: 0.3, pointRadius: 0 }] },
         options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: chartTextColor, maxTicksLimit: 8 }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor }, grid: { color: gridColor } } } },
     });
 
@@ -223,7 +223,7 @@ function renderCharts() {
     if (avgFeeChart) avgFeeChart.destroy();
     avgFeeChart = new Chart(document.getElementById('avgFeeChart'), {
         type: 'line',
-        data: { labels: labels, datasets: [{ label: 'Average Delivery Fee', data: days.map(function (d) { return feeCountByDay[d] ? feeSumByDay[d] / feeCountByDay[d] : null; }), borderColor: '#E8A33D', backgroundColor: 'rgba(232,163,61,0.15)', fill: true, tension: 0.3, spanGaps: true }] },
+        data: { labels: labels, datasets: [{ label: 'Average Delivery Fee', data: days.map(function (d) { return feeCountByDay[d] ? feeSumByDay[d] / feeCountByDay[d] : null; }), borderColor: '#FF6A2B', backgroundColor: 'rgba(255,106,43,0.15)', fill: true, tension: 0.3, spanGaps: true }] },
         options: { responsive: true, plugins: { legend: { labels: { color: chartTextColor } } }, scales: { x: { ticks: { color: chartTextColor, maxTicksLimit: 8 }, grid: { display: false } }, y: { ticks: { color: chartTextColor }, grid: { color: gridColor } } } },
     });
 

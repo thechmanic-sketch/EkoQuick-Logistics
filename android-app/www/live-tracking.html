@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <style>html{background:#0B0F16}</style>
+    <style>html{background:#FAFAF7}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekoquick — Live Tracking</title>
     <link rel="stylesheet" href="auth.css">
@@ -15,10 +15,10 @@
     <script src="app-nav.js"></script>
     <style>
         #trackMap { height: 320px; border-radius: 12px; margin-top: 10px; position: relative; }
-        .progress-track { background: rgba(255,255,255,0.08); border-radius: 8px; height: 8px; overflow: hidden; margin: 10px 0; }
+        .progress-track { background: rgba(17, 24, 39, 0.08); border-radius: 8px; height: 8px; overflow: hidden; margin: 10px 0; }
         .progress-fill { background: var(--blue, #3E8BFF); height: 100%; transition: width .4s ease; }
         .map-controls { position: absolute; right: 8px; top: 8px; z-index: 500; display: flex; flex-direction: column; gap: 6px; }
-        .map-btn { background: #12161F; border: 1px solid var(--line); color: #fff; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+        .map-btn { background: #FFFFFF; border: 1px solid var(--line); color: var(--paper); width: 34px; height: 34px; border-radius: 8px; cursor: pointer; font-size: 15px; }
         .timeline { list-style: none; margin: 0; padding: 0; }
         .timeline li { padding: 8px 0 8px 20px; border-left: 2px solid var(--line); position: relative; }
         .timeline li:last-child { border-left-color: transparent; }
@@ -27,7 +27,7 @@
         .timeline .t-label { font-weight: 600; }
         .timeline .t-time { color: var(--muted); font-size: 13px; }
         .otp-box { display: flex; gap: 12px; flex-wrap: wrap; }
-        .otp-pill { background: rgba(255,255,255,0.05); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; flex: 1; min-width: 140px; }
+        .otp-pill { background: rgba(17, 24, 39, 0.05); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; flex: 1; min-width: 140px; }
         .driver-row { display: flex; align-items: center; gap: 12px; }
         .driver-row img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); }
 
@@ -48,10 +48,11 @@
         html.eq-native .otp-pill { text-align: center; border-style: dashed; }
         html.eq-native .otp-pill b { color: var(--orange); }
     </style>
+    <link rel="stylesheet" href="theme.css">
 </head>
 <body>
     <div class="navbar">
-        <a class="brand" style="color:#fff; text-decoration:none;" href="dashboard.html">← Eko<span>quick</span></a>
+        <a class="brand" style="color: var(--paper); text-decoration:none;" href="dashboard.html">← Eko<span>quick</span></a>
     </div>
 
     <div class="page-wrap">
