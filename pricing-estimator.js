@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     wireMapPickers();
 
-    PricingEngine.load().then(function () {
+    PricingEngine.load({ allowFallback: true }).then(function () {
         const vehicles = PricingEngine.getConfig().vehicles;
 
         const vehicleSelect = document.getElementById('estVehicle');

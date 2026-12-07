@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const sort = document.getElementById('storeSort');
     if (sort) sort.addEventListener('change', function () { storeState.sort = sort.value; renderStoreGrid(); });
 
-    if (window.PricingEngine) PricingEngine.load().catch(function () {});
+    if (window.PricingEngine) PricingEngine.load({ allowFallback: true }).catch(function () {});
     loadStoreProducts();
 });
 
