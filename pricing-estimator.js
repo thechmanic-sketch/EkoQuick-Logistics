@@ -146,6 +146,6 @@ async function getEstimate() {
     });
 
     document.getElementById('estAmount').textContent = 'R' + breakdown.customerTotal;
-    document.getElementById('estDetail').textContent = vehicle.label + ' • ' + distanceKm + ' km • ' + parcelType.charAt(0).toUpperCase() + parcelType.slice(1) + ' • R' + vehicle.base_fare + ' base + R' + parseFloat(vehicle.price_per_km).toFixed(2) + '/km';
+    document.getElementById('estDetail').textContent = vehicle.label + ' • ' + distanceKm + ' km • ' + parcelType.charAt(0).toUpperCase() + parcelType.slice(1) + ' • R' + vehicle.base_fare + ' base + R' + parseFloat(vehicle.price_per_km).toFixed(2) + '/km' + PricingEngine.addOnsNote(breakdown);
     resultEl.classList.add('show');
 }

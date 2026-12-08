@@ -128,7 +128,7 @@ async function getHomeEstimate() {
     const amtEl = document.getElementById('homeEstAmount');
     if (window.EQMotion) EQMotion.countTo(amtEl, breakdown.customerTotal, { prefix: 'R', decimals: breakdown.customerTotal % 1 ? 2 : 0, duration: 750 });
     else amtEl.textContent = 'R' + breakdown.customerTotal;
-    document.getElementById('homeEstDetail').textContent = vehicle.label + ' • ' + distanceKm + ' km • ' + parcelType.charAt(0).toUpperCase() + parcelType.slice(1) + ' • R' + vehicle.base_fare + ' base + R' + parseFloat(vehicle.price_per_km).toFixed(2) + '/km';
+    document.getElementById('homeEstDetail').textContent = vehicle.label + ' • ' + distanceKm + ' km • ' + parcelType.charAt(0).toUpperCase() + parcelType.slice(1) + ' • R' + vehicle.base_fare + ' base + R' + parseFloat(vehicle.price_per_km).toFixed(2) + '/km' + PricingEngine.addOnsNote(breakdown);
     resultEl.classList.add('show');
     drawHomeEstRoute(pickup, dropoff);
 }

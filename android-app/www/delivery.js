@@ -420,7 +420,8 @@ function calculateQuote() {
 
     document.getElementById('quoteAmount').textContent = 'R' + currentQuote;
     document.getElementById('quoteDetail').textContent = selectedVehicle.label + ' • ' + currentDistance + ' km' +
-        (selectedDeliveryType === 'express' ? ' • Express (+50%)' : '');
+        (selectedDeliveryType === 'express' ? ' • Express (+50%)' : '') +
+        PricingEngine.addOnsNote(Object.assign({}, currentBreakdown, { prioritySurcharge: 0 }));
     document.getElementById('quoteEta').textContent = 'Estimated travel time: ' + (currentDuration || '—');
     document.getElementById('quoteBox').classList.remove('hidden');
     document.getElementById('next4').classList.remove('hidden');

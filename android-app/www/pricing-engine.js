@@ -18,9 +18,9 @@ const PricingEngine = (function () {
     // visitor still sees a price. Checkout never passes allowFallback, so a
     // real order is always priced from the pricing_* tables.
     const DEFAULT_TARIFF = [
-        { vehicle_id: 'bike',     label: 'Bike',          icon: 'scooter', base_fare: 25,  price_per_km: 5,  fuel_type: 'petrol' },
-        { vehicle_id: 'smallcar', label: 'Small Car',     icon: 'car', base_fare: 35,  price_per_km: 7,  fuel_type: 'petrol' },
-        { vehicle_id: 'bakkie',   label: 'Bakkie',        icon: 'bakkie', base_fare: 80,  price_per_km: 12, fuel_type: 'diesel' },
+        { vehicle_id: 'bike',     label: 'Bike',          icon: 'scooter', base_fare: 15,  price_per_km: 5,    minimum_fare: 25, fuel_type: 'petrol' },
+        { vehicle_id: 'smallcar', label: 'Small Car',     icon: 'car', base_fare: 5,   price_per_km: 6.7,  minimum_fare: 45, fuel_type: 'petrol' },
+        { vehicle_id: 'bakkie',   label: 'Bakkie',        icon: 'bakkie', base_fare: 40,  price_per_km: 11,   minimum_fare: 70, fuel_type: 'diesel' },
         { vehicle_id: 'truck12',  label: '1–2 Ton Truck', icon: 'truck', base_fare: 150, price_per_km: 18, fuel_type: 'diesel' },
         { vehicle_id: 'truck7',   label: '7 Ton Truck',   icon: 'bigtruck', base_fare: 250, price_per_km: 25, fuel_type: 'diesel' },
     ];
@@ -172,7 +172,10 @@ const PricingEngine = (function () {
         runningSubtotal += prioritySurcharge;
 
         let subtotal = runningSubtotal + waitingCharge + extraStopsCharge;
-        subtotal = Math.max(subtotal, parseFloat(vehicle.minimum_fare) || 0);
+        // Short trips are lifted to the minimum fare; that top-up is driving
+        // work too, so the driver shares in it below.
+        const minimumTopUp = Math.max(0, (parseFloat(vehicle.minimum_fare) || 0) - subtotal);
+        subtotal += minimumTopUp;
 
         const insurancePct = category ? parseFloat(category.insurance_pct) : 0;
         const insuranceCharge = subtotal * (insurancePct / 100);
@@ -198,13 +201,14 @@ const PricingEngine = (function () {
         const vatPct = getSetting('pricing_vat_pct', 15);
         const vat = vatEnabled ? afterDiscount * (vatPct / 100) : 0;
 
-        const customerTotal = Math.round((afterDiscount + vat) * 100) / 100;
+        // Customers see whole rand (R47, not R47.25).
+        const customerTotal = Math.round(afterDiscount + vat);
 
         // Driver earns their commission % of the delivery-effort portion of the
         // fare (base + distance + weight + traffic/route/priority adjustments +
-        // waiting + extra stops). Handling fee, insurance, and VAT are kept by
+        // waiting + extra stops + minimum-fare top-up). Handling fee, insurance, and VAT are kept by
         // the platform in full — they cover packaging/risk/tax, not driving.
-        const driverableAmount = baseFare + distanceCharge + weightCharge + trafficAdjustment + routeAdjustment + prioritySurcharge + waitingCharge + extraStopsCharge;
+        const driverableAmount = baseFare + distanceCharge + weightCharge + trafficAdjustment + routeAdjustment + prioritySurcharge + waitingCharge + extraStopsCharge + minimumTopUp;
         const driverCommissionPct = parseFloat(vehicle.driver_commission_pct) / 100;
         const driverEarnings = Math.round(driverableAmount * driverCommissionPct * 100) / 100;
         const platformCommission = Math.round((customerTotal - driverEarnings) * 100) / 100;
@@ -245,5 +249,17 @@ const PricingEngine = (function () {
 
     function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
 
-    return { load: load, calculateQuote: calculateQuote, getConfig: function () { return cfg; } };
+    // Short note for the estimate line when traffic, road type or priority
+    // added to the plain base + per-km price, e.g. " • +R5 traffic & road".
+    function addOnsNote(q) {
+        if (!q) return '';
+        const road = (q.trafficAdjustment || 0) + (q.routeAdjustment || 0);
+        const parts = [];
+        if (road >= 0.5) parts.push('+R' + Math.round(road) + ' traffic & road');
+        if ((q.prioritySurcharge || 0) >= 0.5) parts.push('+R' + Math.round(q.prioritySurcharge) + ' priority');
+        if ((q.handlingFee || 0) + (q.insuranceCharge || 0) >= 0.5) parts.push('+R' + Math.round((q.handlingFee || 0) + (q.insuranceCharge || 0)) + ' handling');
+        return parts.length ? ' • ' + parts.join(' • ') : '';
+    }
+
+    return { load: load, calculateQuote: calculateQuote, addOnsNote: addOnsNote, getConfig: function () { return cfg; } };
 })();

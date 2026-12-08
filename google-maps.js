@@ -125,13 +125,15 @@ const GoogleMaps = (function () {
 
             const avgSpeedKmh = durationSeconds > 0 ? (distanceKm / (durationSeconds / 3600)) : 0;
             let routeType = 'urban';
-            if (avgSpeedKmh >= 80) routeType = 'highway';
-            else if (avgSpeedKmh >= 55) routeType = 'rural';
+            // Freeway trips average 60-80 km/h door to door, so 60+ counts as
+            // highway (no road surcharge). "Rural", gravel and mountain can't be
+            // told apart from speed alone, so those stay admin-set only.
+            if (avgSpeedKmh >= 60) routeType = 'highway';
             else if (avgSpeedKmh >= 35) routeType = 'urban';
             else routeType = 'residential';
 
             return {
-                distanceKm: Math.round(distanceKm),
+                distanceKm: Math.round(distanceKm * 10) / 10,
                 durationSeconds: durationSeconds,
                 trafficLevel: trafficLevel,
                 routeType: routeType,
