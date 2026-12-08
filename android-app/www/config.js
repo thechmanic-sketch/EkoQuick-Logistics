@@ -4,9 +4,9 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 window.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const VEHICLES = [
-    { id: 'bike', label: 'Bike', icon: 'scooter', rate: 5.00, base: 25 },
-    { id: 'smallcar', label: 'Small Car', icon: 'car', rate: 7.00, base: 35 },
-    { id: 'bakkie', label: 'Bakkie', icon: 'bakkie', rate: 12.00, base: 80 },
+    { id: 'bike', label: 'Bike', icon: 'scooter', rate: 5.00, base: 15, min: 25 },
+    { id: 'smallcar', label: 'Small Car', icon: 'car', rate: 6.70, base: 5, min: 45 },
+    { id: 'bakkie', label: 'Bakkie', icon: 'bakkie', rate: 11.00, base: 40, min: 70 },
     { id: 'truck12', label: '1–2 Ton Truck', icon: 'truck', rate: 18.00, base: 150 },
     { id: 'truck7', label: '7 Ton Truck', icon: 'bigtruck', rate: 25.00, base: 250 },
 ];

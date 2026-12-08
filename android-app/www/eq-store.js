@@ -111,7 +111,7 @@
                 if (q && q.customerTotal) return { amount: Number(q.customerTotal), km: km };
             }
         } catch (e) {}
-        return { amount: Math.round(25 + 5 * km), km: km }; // public tariff: bike R25 + R5/km
+        return { amount: Math.round(Math.max(25, 15 + 5 * km)), km: km }; // public tariff: bike R15 + R5/km, min R25
     }
 
     // ---------- cart drawer ----------

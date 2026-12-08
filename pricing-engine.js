@@ -18,9 +18,9 @@ const PricingEngine = (function () {
     // visitor still sees a price. Checkout never passes allowFallback, so a
     // real order is always priced from the pricing_* tables.
     const DEFAULT_TARIFF = [
-        { vehicle_id: 'bike',     label: 'Bike',          icon: 'scooter', base_fare: 25,  price_per_km: 5,  fuel_type: 'petrol' },
-        { vehicle_id: 'smallcar', label: 'Small Car',     icon: 'car', base_fare: 35,  price_per_km: 7,  fuel_type: 'petrol' },
-        { vehicle_id: 'bakkie',   label: 'Bakkie',        icon: 'bakkie', base_fare: 80,  price_per_km: 12, fuel_type: 'diesel' },
+        { vehicle_id: 'bike',     label: 'Bike',          icon: 'scooter', base_fare: 15,  price_per_km: 5,    minimum_fare: 25, fuel_type: 'petrol' },
+        { vehicle_id: 'smallcar', label: 'Small Car',     icon: 'car', base_fare: 5,   price_per_km: 6.7,  minimum_fare: 45, fuel_type: 'petrol' },
+        { vehicle_id: 'bakkie',   label: 'Bakkie',        icon: 'bakkie', base_fare: 40,  price_per_km: 11,   minimum_fare: 70, fuel_type: 'diesel' },
         { vehicle_id: 'truck12',  label: '1–2 Ton Truck', icon: 'truck', base_fare: 150, price_per_km: 18, fuel_type: 'diesel' },
         { vehicle_id: 'truck7',   label: '7 Ton Truck',   icon: 'bigtruck', base_fare: 250, price_per_km: 25, fuel_type: 'diesel' },
     ];
