@@ -172,7 +172,10 @@ const PricingEngine = (function () {
         runningSubtotal += prioritySurcharge;
 
         let subtotal = runningSubtotal + waitingCharge + extraStopsCharge;
-        subtotal = Math.max(subtotal, parseFloat(vehicle.minimum_fare) || 0);
+        // Short trips are lifted to the minimum fare; that top-up is driving
+        // work too, so the driver shares in it below.
+        const minimumTopUp = Math.max(0, (parseFloat(vehicle.minimum_fare) || 0) - subtotal);
+        subtotal += minimumTopUp;
 
         const insurancePct = category ? parseFloat(category.insurance_pct) : 0;
         const insuranceCharge = subtotal * (insurancePct / 100);
@@ -203,9 +206,9 @@ const PricingEngine = (function () {
 
         // Driver earns their commission % of the delivery-effort portion of the
         // fare (base + distance + weight + traffic/route/priority adjustments +
-        // waiting + extra stops). Handling fee, insurance, and VAT are kept by
+        // waiting + extra stops + minimum-fare top-up). Handling fee, insurance, and VAT are kept by
         // the platform in full — they cover packaging/risk/tax, not driving.
-        const driverableAmount = baseFare + distanceCharge + weightCharge + trafficAdjustment + routeAdjustment + prioritySurcharge + waitingCharge + extraStopsCharge;
+        const driverableAmount = baseFare + distanceCharge + weightCharge + trafficAdjustment + routeAdjustment + prioritySurcharge + waitingCharge + extraStopsCharge + minimumTopUp;
         const driverCommissionPct = parseFloat(vehicle.driver_commission_pct) / 100;
         const driverEarnings = Math.round(driverableAmount * driverCommissionPct * 100) / 100;
         const platformCommission = Math.round((customerTotal - driverEarnings) * 100) / 100;
