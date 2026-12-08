@@ -17,10 +17,7 @@
 </head>
 <body>
     <div class="ticker-bar">
-        <div class="ticker-track">
-            <span><span class="eq-i" data-icon="bolt" aria-hidden="true"></span> Drivers online across KZN now</span><span>Durban · Umhlanga · Pietermaritzburg · Ballito · Richards Bay · Newcastle</span><span>Bike deliveries from R25</span><span>Same price as the shop — no markup</span>
-            <span><span class="eq-i" data-icon="bolt" aria-hidden="true"></span> Drivers online across KZN now</span><span>Durban · Umhlanga · Pietermaritzburg · Ballito · Richards Bay · Newcastle</span><span>Bike deliveries from R25</span><span>Same price as the shop — no markup</span>
-        </div>
+        <div class="ticker-track"><span>Local stores at the shop’s own price</span><span>Parcels anywhere in KZN from R25</span><span>Track every delivery live</span></div>
     </div>
 
     <nav>
@@ -53,7 +50,8 @@
                     <b data-eq-cart-count hidden>0</b>
                 </button>
                 <a class="btn btn-ghost btn-sm" href="login.html">Log in</a>
-                <a class="btn btn-primary btn-sm" href="signup.html">Book delivery</a>
+                <a class="btn btn-ghost btn-sm" href="store.html">Shop</a>
+                <a class="btn btn-primary btn-sm" href="#send">Send a parcel</a>
             </div>
             <button class="nav-hamburger" id="navHamburger" type="button" aria-label="Menu">
                 <span class="nav-hamburger-lines"><span></span></span>
@@ -74,132 +72,40 @@
             <a href="supplier-signup.html">Sell on EkoQuick</a>
             <div class="nav-mobile-ctas">
                 <a class="btn btn-ghost btn-sm" href="login.html" style="flex:1;">Log in</a>
-                <a class="btn btn-primary btn-sm" href="signup.html" style="flex:1;">Book delivery</a>
+                <a class="btn btn-primary btn-sm" href="#send" style="flex:1;">Send a parcel</a>
             </div>
         </div>
     </nav>
 
-    <header class="eq-hero" id="top">
+    <header class="eq-hero eq-hero--services" id="top">
         <div class="eq-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="eq-wrap eq-hero-grid">
-            <div>
-                <span class="eq-kicker"><i></i>Drivers online in Durban now · avg pickup 9 min</span>
-                <h1>No warehouses. No middlemen. Just yours, <em>moving.</em></h1>
-                <p class="eq-hero-sub">Shop Durban's local stores or send a parcel anywhere in KwaZulu-Natal. A driver is assigned the second you pay — like ordering a ride, but for your things.</p>
-
-                <div class="eq-panel">
-                    <div class="eq-seg" role="tablist">
-                        <button type="button" role="tab" aria-selected="false" data-pane="shop">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg>Shop the store
-                        </button>
-                        <button type="button" role="tab" aria-selected="true" class="on" data-pane="send">
-                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></svg>Send a parcel
-                        </button>
-                    </div>
-
-                    <div class="eq-pane eq-shop-pane" data-pane-body="shop" hidden>
-                        <form class="eq-search" action="store.html" method="get">
-                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                            <input name="q" type="search" placeholder="Search sneakers, flowers, chargers…" aria-label="Search the store">
-                        </form>
-                        <div class="eq-quick-cats">
-                            <a href="store.html?c=Sneakers"><span data-icon="sneaker" data-size="24"></span>Sneakers</a>
-                            <a href="store.html?c=Fashion"><span data-icon="shirt" data-size="24"></span>Fashion</a>
-                            <a href="store.html?c=Tech"><span data-icon="headphones" data-size="24"></span>Tech</a>
-                            <a href="store.html?c=Gifts"><span data-icon="gift" data-size="24"></span>Gifts</a>
-                        </div>
-                        <a class="eq-cta" href="store.html">Browse all local stores →</a>
-                    </div>
-
-                    <div class="eq-pane" data-pane-body="send" id="pickup-usp">
-                        <div class="home-estimator">
-                            <p class="sec-tag">Instant estimate</p>
-                            <div class="home-estimator-grid">
-                                <div>
-                                    <label for="homeEstPickup">Pickup</label>
-                                    <input id="homeEstPickup" placeholder="e.g. Gateway, Umhlanga">
-                                    <button type="button" class="home-estimator-map-btn" id="homeEstPickMapBtn"><span data-icon="pin" data-size="15"></span>Pick on map</button>
-                                    <div id="homeEstPickupMap" class="home-estimator-mini-map hidden"></div>
-                                </div>
-                                <div>
-                                    <label for="homeEstDropoff">Drop-off</label>
-                                    <input id="homeEstDropoff" placeholder="e.g. Florida Rd, Morningside">
-                                    <button type="button" class="home-estimator-map-btn" id="homeEstPickMapBtn2"><span data-icon="pin" data-size="15"></span>Pick on map</button>
-                                    <div id="homeEstDropoffMap" class="home-estimator-mini-map hidden"></div>
-                                </div>
-                                <div>
-                                    <label for="homeEstVehicle">Vehicle</label>
-                                    <select id="homeEstVehicle"></select>
-                                </div>
-                                <div>
-                                    <label for="homeEstParcelType">Parcel type</label>
-                                    <select id="homeEstParcelType">
-                                        <option value="parcel">Parcel</option>
-                                        <option value="documents">Documents</option>
-                                        <option value="electronics">Electronics</option>
-                                        <option value="food">Food</option>
-                                        <option value="clothing">Clothing</option>
-                                        <option value="furniture">Furniture</option>
-                                        <option value="other">Other</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <button class="home-estimator-btn" id="homeEstimateBtn">Get Estimate</button>
-                            <div class="home-estimate-msg" id="homeEstimateMsg"></div>
-                            <div class="home-estimate-result" id="homeEstimateResult">
-                                <div class="amt" id="homeEstAmount">R0</div>
-                                <div class="detail" id="homeEstDetail"></div>
-                                <div class="eq-route-map" id="homeEstRouteMap" hidden></div>
-                                <a class="btn btn-primary btn-sm" href="signup.html" style="margin-top:12px;">Book this delivery →</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="eq-stats">
-                    <div><b>18</b><span>KZN towns covered</span></div>
-                    <div><b>5</b><span>Vehicle classes</span></div>
-                    <div><b>R25</b><span>Deliveries from</span></div>
-                </div>
+        <div class="eq-wrap">
+            <div class="eq-hero-head">
+                <h1>Shop local or send a parcel. <em>Delivered fast.</em></h1>
+                <p class="eq-hero-sub">Two ways to use EkoQuick, one network of local drivers across KwaZulu-Natal.</p>
             </div>
 
-            <div class="eq-hero-visual" aria-hidden="true">
-                <div class="eq-map-card">
-                    <svg class="eq-map" viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice">
-                        <path d="M330 0 C 360 70, 340 120, 372 170 S 380 270, 420 320 S 450 410, 470 460 L 500 460 L 500 0 Z" fill="#BFDBFE" opacity=".75"/>
-                        <path d="M346 0 C 372 70, 352 120, 384 170 S 392 270, 432 320 S 462 410, 482 460" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
-                        <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".95">
-                            <path d="M0 120 C 120 130, 220 100, 340 150"/><path d="M0 300 C 120 280, 260 300, 400 290"/>
-                            <path d="M120 0 C 130 120, 110 300, 140 460"/><path d="M260 0 C 250 140, 280 300, 270 460"/>
-                        </g>
-                        <g stroke="#E5E7EB" stroke-width="3" fill="none" opacity=".9">
-                            <path d="M0 210 C 140 220, 240 200, 360 230"/><path d="M60 0 L 70 460"/><path d="M200 0 C 190 160, 210 300, 200 460"/>
-                        </g>
-                        <rect x="150" y="320" width="60" height="44" rx="10" fill="#D1FAE5"/><rect x="40" y="150" width="54" height="40" rx="10" fill="#D1FAE5"/><rect x="290" y="330" width="40" height="60" rx="10" fill="#D1FAE5"/>
-                        <text x="410" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#60A5FA" letter-spacing="3">INDIAN OCEAN</text>
-                        <text x="150" y="250" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#374151">Durban</text>
-                        <text x="250" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#6B7280">Umhlanga</text>
-                        <text x="40" y="400" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#6B7280">Berea</text>
-                        <path d="M300 60 C 260 140, 300 200, 220 250 S 120 340, 90 380" fill="none" stroke="#D1FADF" stroke-width="12" stroke-linecap="round"/>
-                        <path id="eqHeroRoute" d="M300 60 C 260 140, 300 200, 220 250 S 120 340, 90 380" fill="none" stroke="#12B76A" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
-                        <path id="eqHeroTrail" d="M300 60 C 260 140, 300 200, 220 250 S 120 340, 90 380" fill="none" stroke="#12B76A" stroke-width="6" stroke-linecap="round"/>
-                        <circle class="eq-pulse" cx="300" cy="60" r="10" fill="#12B76A"/>
-                        <circle cx="300" cy="60" r="10" fill="#fff" stroke="#12B76A" stroke-width="5"/>
-                        <circle class="eq-pulse eq-pulse-orange" cx="90" cy="380" r="10" fill="#FF6A2B"/>
-                        <circle cx="90" cy="380" r="10" fill="#FF6A2B" stroke="#fff" stroke-width="4"/>
-                    </svg>
-                    <span class="eq-hero-rider" id="eqHeroRider"><span data-icon="scooter" data-size="22"></span></span>
-                    <div class="eq-float eq-float-driver">
-                        <div class="eq-avatar-sm">S</div>
-                        <div><b id="eqHeroDriverTitle">Sipho is <span class="eq-hl" id="eqHeroMin">4</span> min away</b><span>Bike · ★ 4.9</span></div>
+            <div class="eq-svc-grid">
+                <a class="eq-svc eq-svc--shop" href="store.html">
+                    <img src="img/banner/food.jpg" alt="An EkoQuick rider handing over a takeaway order">
+                    <div class="eq-svc-body">
+                        <span class="eq-svc-tag"><span data-icon="bag" data-size="16"></span>EkoQuick Store</span>
+                        <h2>Shop local stores</h2>
+                        <p>Food, tech, fashion and gifts from Durban shops, at the shop's own price, delivered in minutes.</p>
+                        <span class="eq-svc-cta">Shop now <span aria-hidden="true">→</span></span>
                     </div>
-                    <div class="eq-float eq-float-order">
-                        <img src="img/products/p1.jpg" alt="">
-                        <div><b>Air Runner sneakers</b><span id="eqHeroOrderSub">Picked up at Sole Store</span></div>
-                        <div class="eq-check"><span data-icon="check" data-size="16"></span></div>
+                </a>
+                <a class="eq-svc eq-svc--send" href="#send">
+                    <img src="img/banner/parcel.jpg" alt="An EkoQuick rider handing a parcel to a customer at her gate">
+                    <div class="eq-svc-body">
+                        <span class="eq-svc-tag"><span data-icon="package" data-size="16"></span>Parcel delivery</span>
+                        <h2>Send a parcel</h2>
+                        <p>Documents to furniture, anywhere in KZN. Bike to 7-ton truck, from R25.</p>
+                        <span class="eq-svc-cta">Get a price <span aria-hidden="true">→</span></span>
                     </div>
-                </div>
+                </a>
             </div>
+
         </div>
     </header>
 
@@ -207,7 +113,7 @@
         <div class="eq-wrap">
             <div class="eq-section-head">
                 <div>
-                    <span class="sec-tag">EkoQuick Store · Durban</span>
+                    <span class="sec-tag">Service 1 · EkoQuick Store</span>
                     <h2>Shop local, delivered in minutes</h2>
                     <p>Real products from hand-picked Durban shops at the shop's own price. Browse freely — log in when you're ready to check out.</p>
                 </div>
@@ -218,6 +124,123 @@
             </div>
         </div>
     </section>
+
+    <section class="eq-section eq-tint" id="send">
+        <div class="eq-wrap">
+            <div class="eq-section-head">
+                <div>
+                    <span class="sec-tag">Service 2 · Parcel delivery</span>
+                    <h2>Send anything, anywhere in KZN</h2>
+                    <p>Enter a pickup and drop-off for an instant price. A driver is assigned the second you pay.</p>
+                </div>
+                <a class="eq-link" href="services.html">How parcel delivery works →</a>
+            </div>
+            <div class="eq-send-grid">
+            <div class="eq-panel eq-send-panel" id="pickup-usp">
+                <div class="home-estimator">
+                    <p class="sec-tag">Instant estimate</p>
+                    <div class="home-estimator-grid">
+                        <div>
+                            <label for="homeEstPickup">Pickup</label>
+                            <input id="homeEstPickup" placeholder="e.g. Gateway, Umhlanga">
+                            <button type="button" class="home-estimator-map-btn" id="homeEstPickMapBtn"><span data-icon="pin" data-size="15"></span>Pick on map</button>
+                            <div id="homeEstPickupMap" class="home-estimator-mini-map hidden"></div>
+                        </div>
+                        <div>
+                            <label for="homeEstDropoff">Drop-off</label>
+                            <input id="homeEstDropoff" placeholder="e.g. Florida Rd, Morningside">
+                            <button type="button" class="home-estimator-map-btn" id="homeEstPickMapBtn2"><span data-icon="pin" data-size="15"></span>Pick on map</button>
+                            <div id="homeEstDropoffMap" class="home-estimator-mini-map hidden"></div>
+                        </div>
+                        <div>
+                            <label for="homeEstVehicle">Vehicle</label>
+                            <select id="homeEstVehicle"></select>
+                        </div>
+                        <div>
+                            <label for="homeEstParcelType">Parcel type</label>
+                            <select id="homeEstParcelType">
+                                <option value="parcel">Parcel</option>
+                                <option value="documents">Documents</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="food">Food</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="furniture">Furniture</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="home-estimator-btn" id="homeEstimateBtn">Get Estimate</button>
+                    <div class="home-estimate-msg" id="homeEstimateMsg"></div>
+                    <div class="home-estimate-result" id="homeEstimateResult">
+                        <div class="amt" id="homeEstAmount">R0</div>
+                        <div class="detail" id="homeEstDetail"></div>
+                        <div class="eq-route-map" id="homeEstRouteMap" hidden></div>
+                        <a class="btn btn-primary btn-sm" href="signup.html" style="margin-top:12px;">Book this delivery →</a>
+                    </div>
+                </div>
+            </div>
+
+                <div class="eq-hero-visual" aria-hidden="true">
+                    <div class="eq-map-card">
+                        <svg class="eq-map" viewBox="0 0 500 460" preserveAspectRatio="xMidYMid slice">
+                            <path d="M330 0 C 360 70, 340 120, 372 170 S 380 270, 420 320 S 450 410, 470 460 L 500 460 L 500 0 Z" fill="#BFDBFE" opacity=".75"/>
+                            <path d="M346 0 C 372 70, 352 120, 384 170 S 392 270, 432 320 S 462 410, 482 460" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+                            <g stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".95">
+                                <path d="M0 120 C 120 130, 220 100, 340 150"/><path d="M0 300 C 120 280, 260 300, 400 290"/>
+                                <path d="M120 0 C 130 120, 110 300, 140 460"/><path d="M260 0 C 250 140, 280 300, 270 460"/>
+                            </g>
+                            <g stroke="#E5E7EB" stroke-width="3" fill="none" opacity=".9">
+                                <path d="M0 210 C 140 220, 240 200, 360 230"/><path d="M60 0 L 70 460"/><path d="M200 0 C 190 160, 210 300, 200 460"/>
+                            </g>
+                            <rect x="150" y="320" width="60" height="44" rx="10" fill="#D1FAE5"/><rect x="40" y="150" width="54" height="40" rx="10" fill="#D1FAE5"/><rect x="290" y="330" width="40" height="60" rx="10" fill="#D1FAE5"/>
+                            <text x="410" y="120" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#60A5FA" letter-spacing="3">INDIAN OCEAN</text>
+                            <text x="150" y="250" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#374151">Durban</text>
+                            <text x="250" y="70" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#6B7280">Umhlanga</text>
+                            <text x="40" y="400" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#6B7280">Berea</text>
+                            <path d="M300 60 C 260 140, 300 200, 220 250 S 120 340, 90 380" fill="none" stroke="#D1FADF" stroke-width="12" stroke-linecap="round"/>
+                            <path id="eqHeroRoute" d="M300 60 C 260 140, 300 200, 220 250 S 120 340, 90 380" fill="none" stroke="#12B76A" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+                            <path id="eqHeroTrail" d="M300 60 C 260 140, 300 200, 220 250 S 120 340, 90 380" fill="none" stroke="#12B76A" stroke-width="6" stroke-linecap="round"/>
+                            <circle class="eq-pulse" cx="300" cy="60" r="10" fill="#12B76A"/>
+                            <circle cx="300" cy="60" r="10" fill="#fff" stroke="#12B76A" stroke-width="5"/>
+                            <circle class="eq-pulse eq-pulse-orange" cx="90" cy="380" r="10" fill="#FF6A2B"/>
+                            <circle cx="90" cy="380" r="10" fill="#FF6A2B" stroke="#fff" stroke-width="4"/>
+                        </svg>
+                        <span class="eq-hero-rider" id="eqHeroRider"><span data-icon="scooter" data-size="22"></span></span>
+                        <div class="eq-float eq-float-driver">
+                            <div class="eq-avatar-sm">S</div>
+                            <div><b id="eqHeroDriverTitle">Sipho is <span class="eq-hl" id="eqHeroMin">4</span> min away</b><span>Bike · ★ 4.9</span></div>
+                        </div>
+                        <div class="eq-float eq-float-order">
+                            <img src="img/products/p1.jpg" alt="">
+                            <div><b>Air Runner sneakers</b><span id="eqHeroOrderSub">Picked up at Sole Store</span></div>
+                            <div class="eq-check"><span data-icon="check" data-size="16"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="eq-section" id="tariff">
+        <div class="eq-wrap">
+            <div class="eq-section-head">
+                <div>
+                    <span class="sec-tag">Pricing</span>
+                    <h2>Priced by the kilometre</h2>
+                    <p>Base fare plus distance. The price you see is the price you pay.</p>
+                </div>
+                <a class="eq-link" href="pricing.html">See the full tariff →</a>
+            </div>
+            <div class="eq-vehicles">
+                <div class="eq-vehicle"><div class="ic"><span data-icon="scooter" data-size="26"></span></div><h3>Bike</h3><div class="fare">R25 <small>base</small></div><div class="km">R5.00 / km</div><p>Documents, small parcels, food</p></div>
+                <div class="eq-vehicle pop"><div class="ic"><span data-icon="car" data-size="26"></span></div><h3>Small car</h3><div class="fare">R35 <small>base</small></div><div class="km">R7.00 / km</div><p>Groceries, retail, medium parcels</p></div>
+                <div class="eq-vehicle"><div class="ic"><span data-icon="bakkie" data-size="26"></span></div><h3>Bakkie</h3><div class="fare">R80 <small>base</small></div><div class="km">R12.00 / km</div><p>Furniture, appliances, materials</p></div>
+                <div class="eq-vehicle"><div class="ic"><span data-icon="truck" data-size="26"></span></div><h3>1–2 ton truck</h3><div class="fare">R150 <small>base</small></div><div class="km">R18.00 / km</div><p>Office moves, business deliveries</p></div>
+                <div class="eq-vehicle"><div class="ic"><span data-icon="bigtruck" data-size="26"></span></div><h3>7 ton truck</h3><div class="fare">R250 <small>base</small></div><div class="km">R25.00 / km</div><p>Industrial and bulk transport</p></div>
+            </div>
+        </div>
+    </section>
+
 
     <section class="eq-section eq-trust" id="trust">
         <div class="eq-wrap">
@@ -264,26 +287,6 @@
             <div class="eq-compare">
                 <div class="slow"><b>Other online stores: 3–7 days</b><div class="eq-bar"><i></i></div></div>
                 <div class="fast"><b><span data-icon="bolt" data-size="16"></span> EkoQuick: minutes, not days</b><div class="eq-bar"><i></i></div></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="eq-section" id="tariff">
-        <div class="eq-wrap">
-            <div class="eq-section-head">
-                <div>
-                    <span class="sec-tag">Pricing</span>
-                    <h2>Priced by the kilometre</h2>
-                    <p>Base fare plus distance. The price you see is the price you pay.</p>
-                </div>
-                <a class="eq-link" href="pricing.html">See the full tariff →</a>
-            </div>
-            <div class="eq-vehicles">
-                <div class="eq-vehicle"><div class="ic"><span data-icon="scooter" data-size="26"></span></div><h3>Bike</h3><div class="fare">R25 <small>base</small></div><div class="km">R5.00 / km</div><p>Documents, small parcels, food</p></div>
-                <div class="eq-vehicle pop"><div class="ic"><span data-icon="car" data-size="26"></span></div><h3>Small car</h3><div class="fare">R35 <small>base</small></div><div class="km">R7.00 / km</div><p>Groceries, retail, medium parcels</p></div>
-                <div class="eq-vehicle"><div class="ic"><span data-icon="bakkie" data-size="26"></span></div><h3>Bakkie</h3><div class="fare">R80 <small>base</small></div><div class="km">R12.00 / km</div><p>Furniture, appliances, materials</p></div>
-                <div class="eq-vehicle"><div class="ic"><span data-icon="truck" data-size="26"></span></div><h3>1–2 ton truck</h3><div class="fare">R150 <small>base</small></div><div class="km">R18.00 / km</div><p>Office moves, business deliveries</p></div>
-                <div class="eq-vehicle"><div class="ic"><span data-icon="bigtruck" data-size="26"></span></div><h3>7 ton truck</h3><div class="fare">R250 <small>base</small></div><div class="km">R25.00 / km</div><p>Industrial and bulk transport</p></div>
             </div>
         </div>
     </section>
@@ -381,15 +384,6 @@
     <script src="home-store.js"></script>
     <script src="nav.js"></script>
     <script src="support-widget.js"></script>
-    <script>
-        // Hero tabs: Shop the store / Send a parcel
-        document.querySelectorAll('.eq-seg button').forEach(function (b) {
-            b.addEventListener('click', function () {
-                document.querySelectorAll('.eq-seg button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); });
-                document.querySelectorAll('[data-pane-body]').forEach(function (p) { p.hidden = p.getAttribute('data-pane-body') !== b.getAttribute('data-pane'); });
-            });
-        });
-    </script>
     <script src="home-hero.js"></script>
 </body>
 </html>

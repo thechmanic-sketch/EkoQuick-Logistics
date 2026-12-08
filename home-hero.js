@@ -1,3 +1,13 @@
+// Hero fills the screen below the ticker + menu: measure how tall they are.
+(function () {
+    var hero = document.querySelector('.eq-hero--services');
+    if (!hero) return;
+    function fit() { hero.style.setProperty('--eq-top', Math.max(0, Math.round(hero.getBoundingClientRect().top + window.scrollY)) + 'px'); }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+})();
+
 // Homepage hero map: tells the EkoQuick story on a loop (about 10 s).
 // Pickup pin pulses -> rider follows the route while the trail draws in and
 // the ETA counts down -> "Delivered" with a small burst -> reset.

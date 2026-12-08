@@ -510,3 +510,20 @@ footer:not(.auth-footer-full) a[style] { color: #6EE7B7 !important; }
 :nth-child(even) > .v-icon, :nth-child(even) > .t-icon, :nth-child(even) > .cd-icon, :nth-child(even) > .so-icon,
 :nth-child(even) > .f-icon, :nth-child(even) > .why-icon, :nth-child(even) > .service-visual,
 .quick-action:nth-child(even) .eq-i, .veh .eq-i:nth-child(even) { color: var(--eq-orange); }
+
+/* ---------- Top strip: quiet and still ---------- */
+.ticker-bar {
+    background: #F4F7F3 !important; color: #4B5563 !important;
+    border-bottom: 1px solid var(--eq-line, #E5E7EB) !important;
+    font-size: 12.5px !important; font-weight: 500 !important; letter-spacing: 0.01em !important;
+    text-align: center;
+}
+.ticker-track { animation: none !important; display: flex !important; justify-content: center; padding: 7px 12px !important; transform: none !important; }
+.ticker-track span { padding: 0 16px !important; border-right: 0 !important; position: relative; }
+.ticker-track span + span::before {
+    content: ""; position: absolute; left: -2px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+    border-radius: 50%; background: var(--eq-orange, #FF6A2B); opacity: .7;
+}
+@media (max-width: 720px) {
+    .ticker-track span:not(:first-child) { display: none; }
+}
