@@ -482,7 +482,7 @@ body.eq-overlay-open .support-balloon { display: none !important; }
     .eq-hero-head .eq-kicker { display: none; }
     .eq-hero--services h1 { margin: 2px 0 6px !important; }
     .eq-hero-head .eq-hero-sub { font-size: 15px; }
-    .eq-svc-grid { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 480px; }
+    .eq-svc-grid { gap: 10px; min-height: 420px; }
     .eq-svc { border-radius: 22px; }
     .eq-svc-body { padding: 18px 20px 20px; }
     .eq-svc h2 { margin: 8px 0 4px !important; }
@@ -493,3 +493,18 @@ body.eq-overlay-open .support-balloon { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .eq-svc, .eq-svc img { transition: none; } .eq-svc:hover { transform: none; } }
 #send { scroll-margin-top: 84px; }
 @media (max-width: 860px) { .eq-svc::after { background: linear-gradient(180deg, rgba(6,24,16,0) 18%, rgba(6,24,16,.55) 50%, rgba(6,24,16,.92) 100%); } }
+/* Phones: keep the two services side by side as tall half-screen panels. */
+@media (max-width: 600px) {
+    .eq-hero--services > .eq-wrap { padding: 0 10px; }
+    .eq-svc { border-radius: 18px; }
+    .eq-svc img { object-position: 30% 50%; }
+    .eq-svc--send img { object-position: 45% 40%; }
+    .eq-svc::after { background: linear-gradient(180deg, rgba(6,24,16,0) 30%, rgba(6,24,16,.6) 58%, rgba(6,24,16,.94) 100%); }
+    .eq-svc-body { padding: 14px 12px 14px; }
+    .eq-svc-tag { font-size: 11px; padding: 4px 9px; }
+    .eq-svc-tag span { display: none; }
+    .eq-svc h2 { font-size: 21px !important; line-height: 1.1; margin: 8px 0 4px !important; }
+    .eq-svc p { font-size: 12.5px; line-height: 1.4; margin-bottom: 10px; }
+    .eq-svc-cta { padding: 9px 14px; font-size: 13px; width: 100%; justify-content: center; box-sizing: border-box; }
+}
+@media (max-width: 600px) { .eq-hero--services { padding-bottom: 84px; } }
