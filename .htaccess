@@ -1,0 +1,14 @@
+# Browsers must check for a newer version of styles, scripts and pages
+# every time (a cheap "not modified" reply when nothing changed), so site
+# updates show up straight away instead of after a week.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|html|json)$">
+        Header set Cache-Control "no-cache"
+        Header unset Expires
+    </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+    <FilesMatch "\.(css|js|html|json)$">
+        ExpiresActive Off
+    </FilesMatch>
+</IfModule>
