@@ -138,11 +138,14 @@ async function addProduct(e) {
 
     var photoUrl = null;
     if (photoFile) {
-        var ext = photoFile.name.split('.').pop();
-        var path = currentUser.id + '/' + Date.now() + '.' + ext;
-        var { error: uploadError } = await supabase.storage.from('product-photos').upload(path, photoFile);
-        if (uploadError) { msg.textContent = uploadError.message; return; }
-        photoUrl = supabase.storage.from('product-photos').getPublicUrl(path).data.publicUrl;
+        msg.textContent = 'Uploading photo…';
+        try {
+            photoUrl = await uploadProductPhoto(photoFile);
+        } catch (err) {
+            msg.textContent = err.message || 'Could not upload the photo.';
+            return;
+        }
+        msg.textContent = '';
     }
 
     var { error } = await supabase.from('products').insert({
@@ -158,6 +161,49 @@ async function addProduct(e) {
     msg.textContent = 'Product added — pending admin approval.';
     document.getElementById('addProductForm').reset();
     loadProducts();
+}
+
+// Product photos are stored on EkoQuick's own hosting (api/upload-product-photo.php),
+// not in Supabase storage. Photos are shrunk in the browser first so uploads stay
+// small and fast on mobile data.
+async function uploadProductPhoto(file) {
+    var blob = await shrinkPhoto(file, 1600, 0.85);
+    var { data: { session } } = await supabase.auth.getSession();
+    if (!session) throw new Error('Please log in again.');
+
+    var form = new FormData();
+    form.append('photo', blob, 'photo.jpg');
+    var res = await fetch('api/upload-product-photo.php', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + session.access_token },
+        body: form,
+    });
+    var out = null;
+    try { out = await res.json(); } catch (e) { /* not JSON */ }
+    if (!res.ok || !out || !out.url) throw new Error((out && out.error) || 'Could not upload the photo.');
+    return out.url;
+}
+
+function shrinkPhoto(file, maxSide, quality) {
+    return new Promise(function (resolve) {
+        if (!/^image\//.test(file.type)) { resolve(file); return; }
+        var img = new Image();
+        var url = URL.createObjectURL(file);
+        img.onload = function () {
+            URL.revokeObjectURL(url);
+            var scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(function (b) { resolve(b || file); }, 'image/jpeg', quality);
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+        img.src = url;
+    });
 }
 
 function escapeHtml(str) {

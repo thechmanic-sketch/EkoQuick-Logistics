@@ -1,1 +1,5 @@
 scratchpad/
+
+# Store owner product photos live only on the hosting server
+uploads/*
+!uploads/.htaccess
