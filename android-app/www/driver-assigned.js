@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     async function refresh() {
         const { data: job } = await supabase.from('jobs').select('*').eq('id', jobId).single();
         if (!job) return;
+        await attachJobCodes(job);
 
         if (job.status === 'to_pickup' || job.status === 'to_dropoff') {
             window.location.href = 'live-tracking.html?job=' + jobId;
@@ -41,7 +42,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
 
         if (job.driver_id) {
-            const { data: driver } = await supabase.from('profiles').select('full_name, phone, avatar_url').eq('id', job.driver_id).single();
+            const { data: driver } = await supabase.from('profile_cards').select('full_name, phone, avatar_url').eq('id', job.driver_id).single();
             document.getElementById('statusTitle').textContent = job.status === 'offered' ? 'Driver Found!' : 'Driver Assigned!';
             document.getElementById('statusSubtitle').textContent = job.status === 'offered'
                 ? 'Waiting for the driver to accept your job.'

@@ -229,9 +229,9 @@ async function recordReferralIfAny(newUserId, role) {
     var refCode = new URLSearchParams(window.location.search).get('ref');
     if (!refCode) return;
     try {
-        var { data: referrer } = await supabase.from('profiles').select('id').eq('referral_code', refCode).single();
-        if (referrer) {
-            await supabase.from('referrals').insert({ referrer_id: referrer.id, referred_id: newUserId, referred_role: role });
+        var { data: referrerId } = await supabase.rpc('referrer_by_code', { p_code: refCode });
+        if (referrerId) {
+            await supabase.from('referrals').insert({ referrer_id: referrerId, referred_id: newUserId, referred_role: role });
         }
     } catch (err) { /* best-effort — never block signup on referral tracking */ }
 }

@@ -423,16 +423,9 @@ async function declineJob(jobId) {
 }
 
 async function confirmPickup(jobId) {
-    const { data: job } = await supabase.from('jobs').select('collection_code').eq('id', jobId).single();
     const entered = (document.getElementById('collectionInput-' + jobId).value || '').trim();
-
-    if (job && job.collection_code && entered !== job.collection_code) {
-        showJobError('collectionError-' + jobId, 'Incorrect pickup code — ask the sender to confirm it.');
-        return;
-    }
-
-    const { error } = await supabase.from('jobs').update({ status: 'to_dropoff', to_dropoff_at: new Date().toISOString() }).eq('id', jobId);
-    if (error) { alert('Failed to update: ' + error.message); return; }
+    const problem = await confirmJobCode('pickup', jobId, entered);
+    if (problem) { showJobError('collectionError-' + jobId, problem); return; }
     loadJobs();
 }
 
@@ -470,19 +463,9 @@ function stopTracking() {
 }
 
 async function markDelivered(jobId) {
-    const { data: job } = await supabase.from('jobs').select('delivery_code, payment_method').eq('id', jobId).single();
     const entered = (document.getElementById('deliveryInput-' + jobId).value || '').trim();
-
-    if (job && job.delivery_code && entered !== job.delivery_code) {
-        showJobError('deliveryError-' + jobId, 'Incorrect delivery code — ask the receiver to confirm it.');
-        return;
-    }
-
-    const fields = { status: 'delivered', delivered_at: new Date().toISOString() };
-    if (job && job.payment_method === 'cash') fields.payment_status = 'paid';
-
-    const { error } = await supabase.from('jobs').update(fields).eq('id', jobId);
-    if (error) { alert('Failed to update: ' + error.message); return; }
+    const problem = await confirmJobCode('delivery', jobId, entered);
+    if (problem) { showJobError('deliveryError-' + jobId, problem); return; }
     if (activeJobId === jobId) stopTracking();
     loadJobs();
 }

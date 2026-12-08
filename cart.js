@@ -187,9 +187,7 @@ async function checkout() {
             });
             await supabase.from('order_items').insert(orderItemsPayload);
 
-            items.forEach(function (it) {
-                supabase.from('products').update({ stock_count: Math.max(0, it.products.stock_count - it.qty) }).eq('id', it.products.id);
-            });
+            // Stock is reduced by the database when the order items are saved.
         }
 
         await supabase.from('cart_items').delete().eq('customer_id', cartCurrentUser.id);

@@ -59,6 +59,43 @@ function effectiveDriverShare(job) {
 function driverEarningForJob(job) { return Math.round((Number(job.quote) || 0) * effectiveDriverShare(job) * 100) / 100; }
 function platformFeeForJob(job) { return Math.round((Number(job.quote) || 0) * (1 - effectiveDriverShare(job)) * 100) / 100; }
 
+// Pickup/delivery codes live in job_codes, which only the customer and
+// admin can read (drivers must not see them). attachJobCodes() loads them
+// for a list of jobs; applyJobCodes() re-applies cached codes to a job
+// object that came from a realtime update.
+const JOB_CODES = {};
+function applyJobCodes(job) {
+    const c = job && JOB_CODES[job.id];
+    if (c) { job.collection_code = c.collection_code; job.delivery_code = c.delivery_code; }
+    return job;
+}
+async function attachJobCodes(jobs) {
+    const list = (Array.isArray(jobs) ? jobs : [jobs]).filter(Boolean);
+    const ids = list.map(function (j) { return j.id; });
+    if (ids.length) {
+        const { data } = await supabase.from('job_codes').select('job_id, collection_code, delivery_code').in('job_id', ids);
+        (data || []).forEach(function (c) { JOB_CODES[c.job_id] = c; });
+    }
+    list.forEach(applyJobCodes);
+    return jobs;
+}
+
+// Drivers confirm the pickup/delivery code with the database, which checks
+// it (5 tries) and moves the job on. Returns null on success or a message.
+async function confirmJobCode(kind, jobId, code) {
+    const fn = kind === 'pickup' ? 'confirm_pickup' : 'confirm_delivery';
+    const { data, error } = await supabase.rpc(fn, { p_job: jobId, p_code: (code || '').trim() });
+    if (error) return 'Could not check the code: ' + error.message;
+    if (data === 'ok') return null;
+    const who = kind === 'pickup' ? 'sender' : 'receiver';
+    return {
+        wrong_code: 'Incorrect ' + kind + ' code — ask the ' + who + ' to confirm it.',
+        locked: 'Too many wrong codes. Contact support to unlock this job.',
+        wrong_status: 'This job is not at the ' + kind + ' step any more. Refresh the page.',
+        not_your_job: 'This job is not assigned to you.',
+    }[data] || 'Could not confirm the code.';
+}
+
 function mapsDirectionsUrl(lat, lng) {
     return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
 }

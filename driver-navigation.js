@@ -239,28 +239,27 @@ async function setArrived(field) {
 }
 
 async function confirmPickup() {
-    const { data: j } = await supabase.from('jobs').select('collection_code').eq('id', job.id).single();
     const entered = (document.getElementById('collectionInput').value || '').trim();
-    if (j && j.collection_code && entered !== j.collection_code) {
+    const problem = await confirmJobCode('pickup', job.id, entered);
+    if (problem) {
         const el = document.getElementById('collectionError');
-        el.textContent = 'Incorrect pickup code.'; el.classList.remove('hidden');
+        el.textContent = problem; el.classList.remove('hidden');
         return;
     }
-    await supabase.from('jobs').update({ status: 'to_dropoff', to_dropoff_at: new Date().toISOString() }).eq('id', job.id);
     await loadJob();
 }
 
 async function completeDelivery() {
-    const { data: j } = await supabase.from('jobs').select('delivery_code, payment_method').eq('id', job.id).single();
     const entered = (document.getElementById('deliveryInput').value || '').trim();
-    if (j && j.delivery_code && entered !== j.delivery_code) {
+    const problem = await confirmJobCode('delivery', job.id, entered);
+    if (problem) {
         const el = document.getElementById('deliveryError');
-        el.textContent = 'Incorrect delivery code.'; el.classList.remove('hidden');
+        el.textContent = problem; el.classList.remove('hidden');
         return;
     }
 
-    const fields = { status: 'delivered', delivered_at: new Date().toISOString() };
-    if (j && j.payment_method === 'cash') fields.payment_status = 'paid';
+    // The database has marked the job delivered; now attach the proof.
+    const fields = {};
     if (lastPos) { fields.delivery_photo_lat = lastPos.lat; fields.delivery_photo_lng = lastPos.lng; }
 
     const canvas = document.getElementById('sigCanvas');
@@ -281,8 +280,10 @@ async function completeDelivery() {
         if (!photoErr) fields.delivery_photo_url = supabase.storage.from('delivery-proofs').getPublicUrl(path).data.publicUrl;
     }
 
-    const { error } = await supabase.from('jobs').update(fields).eq('id', job.id);
-    if (error) { alert('Failed to complete delivery: ' + error.message); return; }
+    if (Object.keys(fields).length) {
+        const { error } = await supabase.from('jobs').update(fields).eq('id', job.id);
+        if (error) alert('Delivered, but the proof photo could not be saved: ' + error.message);
+    }
     stopTracking();
     window.location.href = 'driver-dashboard.html';
 }

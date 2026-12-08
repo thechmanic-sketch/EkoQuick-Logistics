@@ -107,6 +107,7 @@ function populateVehicleFilter() {
 
 async function loadAll() {
     const { data: jobs } = await supabase.from('jobs').select('*').order('created_at', { ascending: false });
+    await attachJobCodes(jobs || []);
     const { data: drivers } = await supabase.from('profiles').select('*').eq('role', 'driver');
     const { data: customers } = await supabase.from('profiles').select('*').eq('role', 'customer');
     const { data: complaints } = await supabase.from('complaints').select('*');
