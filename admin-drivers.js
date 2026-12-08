@@ -64,7 +64,7 @@ function isOnline(driver) {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 function haversineKm(lat1, lng1, lat2, lng2) {
@@ -85,7 +85,7 @@ function populateVehicleFilter() {
     (typeof VEHICLES !== 'undefined' ? VEHICLES : []).forEach(function (v) {
         const opt = document.createElement('option');
         opt.value = v.id;
-        opt.textContent = v.icon + ' ' + v.label;
+        opt.textContent = v.label;
         sel.appendChild(opt);
     });
 }
@@ -395,7 +395,7 @@ function openDrawer(driverId) {
             const mapEl = document.getElementById('driverMiniMap');
             if (!mapEl) return;
             miniMap = await GoogleMaps.createMap('driverMiniMap', [d.last_lat, d.last_lng], 13);
-            GoogleMaps.createMarker(miniMap, [d.last_lat, d.last_lng], '🚚', { title: d.full_name || '' });
+            GoogleMaps.createMarker(miniMap, [d.last_lat, d.last_lng], 'truck', { title: d.full_name || '' });
         }, 50);
     }
 }

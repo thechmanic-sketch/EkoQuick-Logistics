@@ -12,14 +12,37 @@
     function ic(name, size) { return window.EQIcons ? EQIcons.svg(name, size) : ''; }
     function money(n) { return 'R' + Number(n).toLocaleString('en-ZA', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/ /g, ','); }
 
+    // The first test products were listed with random picsum.photos pictures.
+    // Until schema-patch-39.sql points them at their real photos, swap them here.
+    var PLACEHOLDER_PHOTOS = {
+        eqstore1: 'snack-box', eqstore2: 'cold-drinks', eqstore3: 'braai-pack', eqstore4: 'cupcakes', eqstore5: 'bunny-chow',
+        eqstore6: 'milk-tart', eqstore7: 'usb-charger', eqstore8: 'earbuds', eqstore9: 'screen-protector',
+    };
+    function photoFor(url) {
+        var m = /picsum\.photos\/seed\/(eqstore\d+)/.exec(url || '');
+        return m && PLACEHOLDER_PHOTOS[m[1]] ? 'img/products/live/' + PLACEHOLDER_PHOTOS[m[1]] + '.jpg' : (url || '');
+    }
+    // products has no category column yet, so sort them into store chips by name
+    function guessCategory(p) {
+        if (p.category) return p.category;
+        var t = (p.title + ' ' + (p.description || '')).toLowerCase();
+        if (/charger|earbud|headphone|cable|screen protector|phone|usb|speaker|power ?bank/.test(t)) return 'Tech';
+        if (/snack|drink|braai|boerewors|chops|cupcake|cake|bunny|chow|tart|biltong|food|meal|pack of|juice|bread/.test(t)) return 'Food';
+        if (/sneaker|shoe|trainer/.test(t)) return 'Sneakers';
+        if (/shirt|hoodie|jacket|dress|jeans|cap/.test(t)) return 'Fashion';
+        if (/serum|cream|lotion|perfume|beauty|skin/.test(t)) return 'Beauty';
+        if (/flower|bouquet|gift/.test(t)) return 'Gifts';
+        return 'Store';
+    }
+
     function normalize(p) {
         if (p.isDemo || String(p.id).indexOf('demo-') === 0) return Object.assign({ isDemo: true }, p);
         return {
             id: p.id, isDemo: false, raw: p,
             title: p.title, price: Number(p.price), description: p.description || '',
             supplier: (p.profiles && p.profiles.full_name) || 'EkoQuick Supplier',
-            area: 'Durban', eta: null, category: p.category || 'Store', rating: null,
-            photo_url: p.photo_url || '',
+            area: 'Durban', eta: null, category: guessCategory(p), rating: null,
+            photo_url: photoFor(p.photo_url),
         };
     }
 

@@ -20,7 +20,7 @@ function haversineKm(lat1, lng1, lat2, lng2) {
 }
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (v) { return v.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 function distToPickup(job) {
     if (!currentProfile.last_lat || !currentProfile.last_lng || !job.pickup_lat || !job.pickup_lng) return null;

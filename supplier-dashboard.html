@@ -26,13 +26,14 @@
         #addProductForm input, #addProductForm textarea { width: 100%; background: var(--ink); border: 1px solid var(--line); color: var(--paper); padding: 8px; font-size: 13px; }
     </style>
     <link rel="stylesheet" href="theme.css">
+    <script src="eq-icons.js"></script>
 </head>
 <body>
     <div class="navbar">
         <div class="brand">Eko<span>quick</span> Store</div>
         <div style="display:flex; align-items:center; gap:10px;">
             <div class="dropdown">
-                <button class="bell-btn" id="bellBtn" style="position:relative; background:transparent; border:1px solid var(--line); color:var(--paper); width:34px; height:34px; cursor:pointer;">🔔<span class="bell-count hidden" id="bellCount" style="position:absolute; top:-6px; right:-6px; background:var(--orange); color:#FFFFFF; font-size:10px; font-weight:700; border-radius:50%; width:16px; height:16px; display:flex; align-items:center; justify-content:center;"></span></button>
+                <button class="bell-btn" id="bellBtn" style="position:relative; background:transparent; border:1px solid var(--line); color:var(--paper); width:34px; height:34px; cursor:pointer;"><span class="eq-i" data-icon="bell" aria-hidden="true"></span><span class="bell-count hidden" id="bellCount" style="position:absolute; top:-6px; right:-6px; background:var(--orange); color:#FFFFFF; font-size:10px; font-weight:700; border-radius:50%; width:16px; height:16px; display:flex; align-items:center; justify-content:center;"></span></button>
                 <div class="dropdown-panel" id="notifPanel" style="position:absolute; right:0; top:40px; width:280px; max-height:340px; overflow-y:auto; background:var(--ink-2); border:1px solid var(--line); z-index:30; display:none; padding:10px;"></div>
             </div>
             <button class="nav-logout" id="logoutBtn">Log Out</button>

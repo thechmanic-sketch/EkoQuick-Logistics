@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (!currentUser) return;
 
     document.getElementById('fDefaultVehicle').innerHTML = VEHICLES.map(function (v) {
-        return '<option value="' + v.id + '">' + v.icon + ' ' + v.label + '</option>';
+        return '<option value="' + v.id + '">' + v.label + '</option>';
     }).join('');
 
     currentProfile = await getProfile(currentUser.id);

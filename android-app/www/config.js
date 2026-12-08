@@ -4,11 +4,11 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 window.supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const VEHICLES = [
-    { id: 'bike', label: 'Bike', icon: '🏍️', rate: 5.00, base: 25 },
-    { id: 'smallcar', label: 'Small Car', icon: '🚗', rate: 7.00, base: 35 },
-    { id: 'bakkie', label: 'Bakkie', icon: '🛻', rate: 12.00, base: 80 },
-    { id: 'truck12', label: '1–2 Ton Truck', icon: '🚚', rate: 18.00, base: 150 },
-    { id: 'truck7', label: '7 Ton Truck', icon: '🚛', rate: 25.00, base: 250 },
+    { id: 'bike', label: 'Bike', icon: 'scooter', rate: 5.00, base: 25 },
+    { id: 'smallcar', label: 'Small Car', icon: 'car', rate: 7.00, base: 35 },
+    { id: 'bakkie', label: 'Bakkie', icon: 'bakkie', rate: 12.00, base: 80 },
+    { id: 'truck12', label: '1–2 Ton Truck', icon: 'truck', rate: 18.00, base: 150 },
+    { id: 'truck7', label: '7 Ton Truck', icon: 'bigtruck', rate: 25.00, base: 250 },
 ];
 
 const DISTANCE_MATRIX_API_KEY = 'BE2w7PoMQ4xmiDE0VXaN2zHdTqiOpy8ECtEStW9QCdW7O68yH33SOwZ31ASLDZ67';

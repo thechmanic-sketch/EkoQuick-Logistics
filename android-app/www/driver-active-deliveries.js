@@ -114,7 +114,7 @@ function renderJobCard(job) {
             '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
                 (navUrl ? '<a class="btn btn-outline-blue" style="width:auto;" href="' + navUrl + '" target="_blank" rel="noopener">Open Navigation</a>' : '') +
                 (pickupContactDigits ? '<a class="btn btn-outline-blue" style="width:auto;" href="tel:' + escapeHtml(job.pickup_contact_phone || job.customer_phone) + '">Call Pickup Contact</a>' : '') +
-                '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + job.id + '">💬 Chat</a>' +
+                '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + job.id + '"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chat</a>' +
                 (custDigits ? '<a class="btn btn-outline-blue" style="width:auto;" target="_blank" rel="noopener" href="https://wa.me/' + custDigits + '?text=' + encodeURIComponent('Hi, this is your Ekoquick driver.') + '">WhatsApp Customer</a>' : '') +
                 '<button class="btn btn-blue" style="width:auto;" data-job="' + job.id + '" data-action="arrived-pickup">I\'ve Arrived</button>' +
             '</div>';
@@ -131,7 +131,7 @@ function renderJobCard(job) {
             '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
                 (navUrl ? '<a class="btn btn-outline-blue" style="width:auto;" href="' + navUrl + '" target="_blank" rel="noopener">Open Navigation</a>' : '') +
                 (recipDigits ? '<a class="btn btn-outline-blue" style="width:auto;" href="tel:' + escapeHtml(job.receiver_phone) + '">Call Recipient</a>' : '') +
-                '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + job.id + '">💬 Chat</a>' +
+                '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + job.id + '"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chat</a>' +
                 (recipDigits ? '<a class="btn btn-outline-blue" style="width:auto;" target="_blank" rel="noopener" href="https://wa.me/' + recipDigits + '?text=' + encodeURIComponent('Hi, this is your Ekoquick driver, on my way with your delivery.') + '">WhatsApp Recipient</a>' : '') +
                 '<button class="btn btn-blue" style="width:auto;" data-job="' + job.id + '" data-action="arrived-dropoff">I\'ve Arrived</button>' +
             '</div>';
@@ -356,7 +356,7 @@ async function ensureJobMap(jobId, destLat, destLng) {
     const container = document.getElementById('jobMap-' + jobId);
     if (!container) return;
     const map = await GoogleMaps.createMap('jobMap-' + jobId, [destLat, destLng], 13);
-    const destMarker = GoogleMaps.createMarker(map, [destLat, destLng], '📍', { title: 'Destination' });
+    const destMarker = GoogleMaps.createMarker(map, [destLat, destLng], 'pin', { title: 'Destination' });
     jobMaps[jobId] = { map: map, destMarker: destMarker, driverMarker: null, destLat: destLat, destLng: destLng, userPanned: false, programmatic: false };
     // fitBounds ran on every single GPS tick, silently overriding any
     // manual pan/zoom the driver did — track real user interaction
@@ -371,7 +371,7 @@ async function ensureJobMap(jobId, destLat, destLng) {
 function updateJobMapDriverPos(jobId, lat, lng) {
     const entry = jobMaps[jobId];
     if (!entry) return;
-    if (!entry.driverMarker) entry.driverMarker = GoogleMaps.createMarker(entry.map, [lat, lng], '🚚', { title: 'You' });
+    if (!entry.driverMarker) entry.driverMarker = GoogleMaps.createMarker(entry.map, [lat, lng], 'truck', { title: 'You' });
     else entry.driverMarker.setLatLng([lat, lng]);
     if (entry.userPanned) return;
     entry.programmatic = true;

@@ -127,7 +127,7 @@ function statusLabel(job) {
 function renderRow(room) {
     const peer = room._peer;
     const last = room._last;
-    const lastText = last ? (last.message_type === 'text' ? last.message : last.message_type === 'image' ? '📷 Photo' : last.message_type === 'voice' ? '🎤 Voice message' : last.message_type === 'location' ? '📍 Location' : last.message) : 'No messages yet';
+    const lastText = last ? (last.message_type === 'text' ? last.message : last.message_type === 'image' ? 'Photo' : last.message_type === 'voice' ? 'Voice message' : last.message_type === 'location' ? 'Location' : last.message) : 'No messages yet';
 
     return '<div class="chat-row" data-job="' + room.delivery_id + '">' +
         '<img src="' + (peer && peer.avatar_url ? escapeHtml(peer.avatar_url) : '') + '">' +

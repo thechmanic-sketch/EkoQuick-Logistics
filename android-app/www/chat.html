@@ -74,6 +74,7 @@
         #fullscreenImg img { max-width: 95%; max-height: 95%; }
     </style>
     <link rel="stylesheet" href="theme.css">
+    <script src="eq-icons.js"></script>
 </head>
 <body>
     <div class="chat-wrap">
@@ -84,16 +85,16 @@
                 <div class="status" id="peerStatus"></div>
             </div>
             <div class="job-tag" id="jobTag"></div>
-            <a class="icon-btn" id="callPeerBtn" href="#" style="text-decoration:none; font-size:18px;">📞</a>
-            <a class="icon-btn" id="supportBtnTop" href="#" target="_blank" rel="noopener" style="text-decoration:none; font-size:18px;">🆘</a>
+            <a class="icon-btn" id="callPeerBtn" href="#" style="text-decoration:none; font-size:18px;"><span class="eq-i" data-icon="phone" aria-hidden="true"></span></a>
+            <a class="icon-btn" id="supportBtnTop" href="#" target="_blank" rel="noopener" style="text-decoration:none; font-size:18px;"><span class="eq-i" data-icon="sos" aria-hidden="true"></span></a>
             <button class="menu-btn" id="menuBtn">⋮</button>
             <div id="menuPanel">
-                <button id="searchToggleBtn">🔍 Search in chat</button>
-                <button id="muteBtn">🔕 Mute</button>
-                <button id="archiveBtn">📥 Archive</button>
-                <button id="wallpaperBtn">🖼️ Change Wallpaper</button>
-                <button id="blockBtn">🚫 Block</button>
-                <button id="escalateBtn" class="hidden">🆘 Request Admin Assistance</button>
+                <button id="searchToggleBtn"><span class="eq-i" data-icon="search" aria-hidden="true"></span> Search in chat</button>
+                <button id="muteBtn"><span class="eq-i" data-icon="bell-off" aria-hidden="true"></span> Mute</button>
+                <button id="archiveBtn"><span class="eq-i" data-icon="archive" aria-hidden="true"></span> Archive</button>
+                <button id="wallpaperBtn"><span class="eq-i" data-icon="image" aria-hidden="true"></span> Change Wallpaper</button>
+                <button id="blockBtn"><span class="eq-i" data-icon="block" aria-hidden="true"></span> Block</button>
+                <button id="escalateBtn" class="hidden"><span class="eq-i" data-icon="sos" aria-hidden="true"></span> Request Admin Assistance</button>
             </div>
         </div>
 
@@ -118,14 +119,14 @@
 
         <div class="chat-bottom" id="chatBottom" style="position:relative;">
             <div id="attachMenu">
-                <button data-action="attach-image">📷<span>Photo</span></button>
-                <button data-action="attach-location">📍<span>Location</span></button>
+                <button data-action="attach-image"><span class="eq-i" data-icon="camera" aria-hidden="true"></span><span>Photo</span></button>
+                <button data-action="attach-location"><span class="eq-i" data-icon="pin" aria-hidden="true"></span><span>Location</span></button>
             </div>
             <div class="input-row">
                 <button class="icon-btn" id="attachBtn">+</button>
                 <input type="text" id="messageInput" placeholder="Type a message...">
-                <button class="icon-btn" id="voiceBtn">🎤</button>
-                <button class="send-btn" id="sendBtn">➤</button>
+                <button class="icon-btn" id="voiceBtn"><span class="eq-i" data-icon="mic" aria-hidden="true"></span></button>
+                <button class="send-btn" id="sendBtn"><span class="eq-i" data-icon="send" aria-hidden="true"></span></button>
             </div>
         </div>
     </div>

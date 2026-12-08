@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         VEHICLES.forEach(function (v) {
             var opt = document.createElement('option');
             opt.value = v.id;
-            opt.textContent = v.icon + ' ' + v.label;
+            opt.textContent = v.label;
             vehicleSelect.appendChild(opt);
         });
     }

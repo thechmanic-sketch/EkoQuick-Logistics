@@ -17,8 +17,8 @@
 <body>
     <div class="ticker-bar">
         <div class="ticker-track">
-            <span>⚡ Same price as the shop — no markup</span><span>A driver is assigned the second you pay</span><span>Durban pilot · more KZN towns soon</span><span>Track your order live</span>
-            <span>⚡ Same price as the shop — no markup</span><span>A driver is assigned the second you pay</span><span>Durban pilot · more KZN towns soon</span><span>Track your order live</span>
+            <span><span class="eq-i" data-icon="bolt" aria-hidden="true"></span> Same price as the shop — no markup</span><span>A driver is assigned the second you pay</span><span>Durban pilot · more KZN towns soon</span><span>Track your order live</span>
+            <span><span class="eq-i" data-icon="bolt" aria-hidden="true"></span> Same price as the shop — no markup</span><span>A driver is assigned the second you pay</span><span>Durban pilot · more KZN towns soon</span><span>Track your order live</span>
         </div>
     </div>
     <nav>
@@ -58,14 +58,59 @@
         </div>
     </nav>
 
-    <header class="eq-store-hero">
+    <header class="eq-store-hero eq-store-hero--slides">
         <div class="eq-wrap">
-            <span class="sec-tag">EkoQuick Store · Durban pilot</span>
-            <h1>Shop local. At your door in minutes.</h1>
-            <p>Real stock from hand-picked Durban shops, at the shop's own price. Browse freely — log in when you're ready to check out.</p>
+            <h1 class="eq-sr">EkoQuick Store — Durban's local shops, delivered in minutes</h1>
+            <div class="eq-slider" id="eqSlider" role="region" aria-roledescription="carousel" aria-label="EkoQuick highlights">
+                <div class="eq-slides" id="eqSlides" tabindex="0">
+                    <article class="eq-slide eq-slide--products" aria-roledescription="slide" aria-label="1 of 4">
+                        <div class="eq-slide-copy">
+                            <span class="eq-slide-tag"><span data-icon="store"></span> Fresh from local shops</span>
+                            <h2>Durban's favourites, at your door in minutes</h2>
+                            <p id="eqSlideProductsLine">Real stock from hand-picked Durban shops.</p>
+                            <a class="eq-slide-cta" href="#storeGrid" data-eq-scroll>Shop now <span data-icon="arrow"></span></a>
+                        </div>
+                        <div class="eq-slide-collage" id="eqSlideCollage">
+                            <img src="img/products/p1.jpg" alt="" loading="eager">
+                            <img src="img/products/p6.jpg" alt="" loading="eager">
+                            <img src="img/products/p8.jpg" alt="" loading="eager">
+                        </div>
+                    </article>
+                    <article class="eq-slide eq-slide--photo eq-slide--green" aria-roledescription="slide" aria-label="2 of 4">
+                        <div class="eq-slide-copy">
+                            <span class="eq-slide-tag"><span data-icon="tag"></span> No markup</span>
+                            <h2>Same price as the shop. Always.</h2>
+                            <p>You pay the shop's own price plus a clear delivery fee. Nothing hidden.</p>
+                            <a class="eq-slide-cta" href="#storeGrid" data-eq-scroll>Start shopping <span data-icon="arrow"></span></a>
+                        </div>
+                        <img class="eq-slide-photo" src="img/auth-3.jpg" alt="Customer unboxing new sneakers delivered by EkoQuick" loading="lazy" style="object-position:50% 30%;">
+                    </article>
+                    <article class="eq-slide eq-slide--photo eq-slide--orange" aria-roledescription="slide" aria-label="3 of 4">
+                        <div class="eq-slide-copy">
+                            <span class="eq-slide-tag"><span data-icon="bolt"></span> Fast &amp; tracked</span>
+                            <h2>A driver is on the way the second you pay</h2>
+                            <p>Follow your order live on the map, from the shop to your door.</p>
+                            <a class="eq-slide-cta" href="track-parcel.html">Track an order <span data-icon="arrow"></span></a>
+                        </div>
+                        <img class="eq-slide-photo" src="img/auth-2.jpg" alt="EkoQuick rider on the Umhlanga beachfront" loading="lazy" style="object-position:50% 35%;">
+                    </article>
+                    <article class="eq-slide eq-slide--photo eq-slide--dark" aria-roledescription="slide" aria-label="4 of 4">
+                        <div class="eq-slide-copy">
+                            <span class="eq-slide-tag"><span data-icon="package"></span> Send a parcel</span>
+                            <h2>Anything, anywhere in KZN. From R25.</h2>
+                            <p>Bike, car, bakkie or truck. One clear price before you book.</p>
+                            <a class="eq-slide-cta" href="pricing.html">Get a price <span data-icon="arrow"></span></a>
+                        </div>
+                        <img class="eq-slide-photo" src="img/auth-1.jpg" alt="EkoQuick driver handing a parcel to a customer" loading="lazy" style="object-position:40% 45%;">
+                    </article>
+                </div>
+                <button class="eq-slide-nav eq-slide-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+                <button class="eq-slide-nav eq-slide-next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+                <div class="eq-slide-dots" id="eqSlideDots" role="tablist" aria-label="Choose a slide"></div>
+            </div>
             <label class="eq-search">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-                <input type="search" id="storeSearchInput" placeholder="Search sneakers, flowers, chargers, shops…" aria-label="Search the store">
+                <input type="search" id="storeSearchInput" placeholder="Search braai packs, cupcakes, chargers…" aria-label="Search the store">
             </label>
             <div class="eq-chips" id="storeChipRow" style="margin-top:14px;"></div>
         </div>
@@ -121,6 +166,7 @@
     <script src="eq-motion.js"></script>
     <script src="demo-products.js"></script>
     <script src="eq-store.js"></script>
+    <script src="eq-slider.js"></script>
     <script src="store.js"></script>
     <script src="nav.js"></script>
     <script src="support-widget.js"></script>

@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const vehicleSelect = document.getElementById('estVehicle');
         vehicleSelect.innerHTML = vehicles.map(function (v) {
-            return '<option value="' + v.vehicle_id + '">' + v.icon + ' ' + v.label + '</option>';
+            return '<option value="' + v.vehicle_id + '">' + v.label + '</option>';
         }).join('');
 
         renderVehicleCards(vehicles);
@@ -41,7 +41,7 @@ function renderVehicleCards(vehicles) {
     el.innerHTML = vehicles.map(function (v) {
         return (
             '<div class="vehicle-card">' +
-                '<div class="v-icon">' + v.icon + '</div>' +
+                '<div class="v-icon">' + EQIcons.tag(EQIcons.vehicle(v.vehicle_id || v.id)) + '</div>' +
                 '<h4>' + v.label + '</h4>' +
                 '<div class="v-row"><span>Base Fare</span><span>R' + v.base_fare + '</span></div>' +
                 '<div class="v-row"><span>Price per KM</span><span>R' + parseFloat(v.price_per_km).toFixed(2) + '</span></div>' +
@@ -60,7 +60,7 @@ function wireMapPickers() {
             pickupMap.addListener('click', async function (e) {
                 const lat = e.latLng.lat(), lng = e.latLng.lng();
                 pickupCoords = { lat: lat, lng: lng };
-                if (pickupMarker) pickupMarker.setLatLng([lat, lng]); else pickupMarker = GoogleMaps.createMarker(pickupMap, [lat, lng], '📍');
+                if (pickupMarker) pickupMarker.setLatLng([lat, lng]); else pickupMarker = GoogleMaps.createMarker(pickupMap, [lat, lng], 'pin');
                 const addr = await GoogleMaps.reverseGeocode(lat, lng);
                 if (addr) GoogleMaps.showAddressInInput('estPickup', addr);
             });
@@ -75,7 +75,7 @@ function wireMapPickers() {
             dropoffMap.addListener('click', async function (e) {
                 const lat = e.latLng.lat(), lng = e.latLng.lng();
                 dropoffCoords = { lat: lat, lng: lng };
-                if (dropoffMarker) dropoffMarker.setLatLng([lat, lng]); else dropoffMarker = GoogleMaps.createMarker(dropoffMap, [lat, lng], '📍');
+                if (dropoffMarker) dropoffMarker.setLatLng([lat, lng]); else dropoffMarker = GoogleMaps.createMarker(dropoffMap, [lat, lng], 'pin');
                 const addr = await GoogleMaps.reverseGeocode(lat, lng);
                 if (addr) GoogleMaps.showAddressInInput('estDropoff', addr);
             });

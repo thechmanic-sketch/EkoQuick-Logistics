@@ -86,7 +86,7 @@ function startOfMonth() { const d = startOfToday(); d.setDate(1); return d; }
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 function netRevenue(job) {

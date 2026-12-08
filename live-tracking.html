@@ -49,6 +49,7 @@
         html.eq-native .otp-pill b { color: var(--orange); }
     </style>
     <link rel="stylesheet" href="theme.css">
+    <script src="eq-icons.js"></script>
 </head>
 <body>
     <div class="navbar">
@@ -78,8 +79,8 @@
                 <h2>Live Map</h2>
                 <div id="trackMap">
                     <div class="map-controls">
-                        <button class="map-btn" id="recenterBtn" title="Recenter">🎯</button>
-                        <button class="map-btn" id="fullscreenBtn" title="Fullscreen">⛶</button>
+                        <button class="map-btn" id="recenterBtn" title="Recenter"><span class="eq-i" data-icon="crosshair" aria-hidden="true"></span></button>
+                        <button class="map-btn" id="fullscreenBtn" title="Fullscreen"><span class="eq-i" data-icon="fullscreen" aria-hidden="true"></span></button>
                     </div>
                 </div>
                 <div class="empty" id="trackNote">Waiting for driver's live location...</div>
@@ -98,7 +99,7 @@
                 <div style="display:flex; gap:10px; margin-top:10px;">
                     <a class="btn btn-outline-blue" id="callDriverBtn" style="width:auto;">Call Driver</a>
                     <a class="btn btn-outline-blue" id="msgDriverBtn" style="width:auto;" target="_blank" rel="noopener">WhatsApp Driver</a>
-                    <a class="btn btn-blue" id="chatDriverBtn" style="width:auto;">💬 Chat</a>
+                    <a class="btn btn-blue" id="chatDriverBtn" style="width:auto;"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chat</a>
                 </div>
             </div>
 

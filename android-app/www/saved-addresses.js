@@ -110,7 +110,7 @@ function openModal(addr) {
             miniMap.addListener('click', async function (e) {
                 pendingLat = e.latLng.lat();
                 pendingLng = e.latLng.lng();
-                if (!miniMarker) miniMarker = GoogleMaps.createMarker(miniMap, [pendingLat, pendingLng], '📍');
+                if (!miniMarker) miniMarker = GoogleMaps.createMarker(miniMap, [pendingLat, pendingLng], 'pin');
                 else miniMarker.setLatLng([pendingLat, pendingLng]);
                 const addrText = await reverseGeocode(pendingLat, pendingLng);
                 if (addrText) document.getElementById('fStreet').value = addrText;
@@ -119,7 +119,7 @@ function openModal(addr) {
         google.maps.event.trigger(miniMap, 'resize');
         if (pendingLat && pendingLng) {
             const pos = [pendingLat, pendingLng];
-            if (!miniMarker) miniMarker = GoogleMaps.createMarker(miniMap, pos, '📍');
+            if (!miniMarker) miniMarker = GoogleMaps.createMarker(miniMap, pos, 'pin');
             else miniMarker.setLatLng(pos);
             GoogleMaps.setView(miniMap, pos, 14);
         } else {

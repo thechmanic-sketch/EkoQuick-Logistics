@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (!currentProfile || currentProfile.role !== 'driver') { window.location.href = 'driver-login.html'; return; }
 
     document.getElementById('fVehicleClass').innerHTML = VEHICLES.map(function (v) {
-        return '<option value="' + v.id + '">' + v.icon + ' ' + v.label + '</option>';
+        return '<option value="' + v.id + '">' + v.label + '</option>';
     }).join('');
 
     fillForm(currentProfile);

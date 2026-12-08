@@ -210,7 +210,7 @@ async function useMyLocation(fieldId) {
         alert('Could not get your location. Check that location access is allowed for this site in your browser settings.');
     } finally {
         btn.disabled = false;
-        btn.textContent = '📍 Use My Location';
+        btn.innerHTML = '<span class="eq-i" data-icon="pin" aria-hidden="true"></span> Use My Location';
     }
 }
 
@@ -223,7 +223,7 @@ function wireMapPickers() {
             pickupMap.addListener('click', async function (e) {
                 const lat = e.latLng.lat(), lng = e.latLng.lng();
                 pickupCoords = { lat: lat, lng: lng };
-                if (pickupMarker) pickupMarker.setLatLng([lat, lng]); else pickupMarker = GoogleMaps.createMarker(pickupMap, [lat, lng], '📍');
+                if (pickupMarker) pickupMarker.setLatLng([lat, lng]); else pickupMarker = GoogleMaps.createMarker(pickupMap, [lat, lng], 'pin');
                 const addr = await reverseGeocode(lat, lng);
                 if (addr) GoogleMaps.showAddressInInput('pickup', addr);
             });
@@ -238,7 +238,7 @@ function wireMapPickers() {
             dropoffMap.addListener('click', async function (e) {
                 const lat = e.latLng.lat(), lng = e.latLng.lng();
                 dropoffCoords = { lat: lat, lng: lng };
-                if (dropoffMarker) dropoffMarker.setLatLng([lat, lng]); else dropoffMarker = GoogleMaps.createMarker(dropoffMap, [lat, lng], '📍');
+                if (dropoffMarker) dropoffMarker.setLatLng([lat, lng]); else dropoffMarker = GoogleMaps.createMarker(dropoffMap, [lat, lng], 'pin');
                 const addr = await reverseGeocode(lat, lng);
                 if (addr) GoogleMaps.showAddressInInput('dropoff', addr);
             });
@@ -312,7 +312,7 @@ function renderVehicles() {
     grid.innerHTML = vehicles.map(function (v, i) {
         return (
             '<div class="vopt' + (i === 0 ? ' selected' : '') + '" data-id="' + v.vehicle_id + '">' +
-                '<span class="icon">' + v.icon + '</span>' + v.label +
+                '<span class="icon">' + EQIcons.tag(EQIcons.vehicle(v.id || v.vehicle_id)) + '</span>' + v.label +
                 '<div style="font-size:10px; margin-top:4px; color:#9AA0A6;">R' + v.base_fare + ' + R' + parseFloat(v.price_per_km).toFixed(2) + '/km</div>' +
             '</div>'
         );

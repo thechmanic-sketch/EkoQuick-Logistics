@@ -263,7 +263,7 @@ function renderActiveDelivery() {
         '<div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">' +
             (navUrl ? '<a class="btn btn-outline-blue" style="width:auto;" href="' + navUrl + '" target="_blank" rel="noopener">Open Navigation</a>' : '') +
             (custDigits ? '<a class="btn btn-outline-blue" style="width:auto;" href="tel:' + escapeHtml(active.customer_phone) + '">Call Customer</a>' : '') +
-            '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + active.id + '">💬 Chat</a>' +
+            '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + active.id + '"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chat</a>' +
             '<a class="btn btn-outline-blue" style="width:auto;" href="driver-admin-chat.html?delivery=' + active.id + '">Need Help</a>' +
             (custDigits ? '<a class="btn btn-outline-blue" style="width:auto;" target="_blank" rel="noopener" href="https://wa.me/' + custDigits + '?text=' + encodeURIComponent('Hi, this is your Ekoquick driver regarding order ' + active.id.slice(0, 8) + '.') + '">WhatsApp Customer</a>' : '') +
         '</div>' +
@@ -485,7 +485,7 @@ async function ensureJobMap(jobId, destLat, destLng) {
     if (!container) return;
 
     const map = await GoogleMaps.createMap('jobMap-' + jobId, [destLat, destLng], 13);
-    const destMarker = GoogleMaps.createMarker(map, [destLat, destLng], '📍', { title: 'Destination' });
+    const destMarker = GoogleMaps.createMarker(map, [destLat, destLng], 'pin', { title: 'Destination' });
     jobMaps[jobId] = { map: map, destMarker: destMarker, driverMarker: null, routeLine: null, destLat: destLat, destLng: destLng, lastRouteAt: 0, userPanned: false, programmatic: false };
     // fitBounds ran on every single GPS tick, silently overriding any
     // manual pan/zoom — track real user interaction (dragstart only ever
@@ -504,7 +504,7 @@ function updateJobMapDriverPos(jobId, lat, lng) {
     if (!entry) return;
 
     if (!entry.driverMarker) {
-        entry.driverMarker = GoogleMaps.createMarker(entry.map, [lat, lng], '🚚', { title: 'You' });
+        entry.driverMarker = GoogleMaps.createMarker(entry.map, [lat, lng], 'truck', { title: 'You' });
     } else {
         entry.driverMarker.setLatLng([lat, lng]);
     }

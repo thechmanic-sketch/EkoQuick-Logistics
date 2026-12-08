@@ -188,7 +188,7 @@ async function renderMessages(ticketId) {
     const { data: messages } = await supabase.from('support_ticket_messages').select('*').eq('ticket_id', ticketId).order('created_at', { ascending: true });
     document.getElementById('ticketMessages').innerHTML = (messages || []).map(function (m) {
         return '<div class="chat-msg ' + m.sender_type + '"><div>' + escapeHtml(m.message) + '</div>' +
-            (m.attachment_url ? '<div class="chat-meta">📎 Attachment</div>' : '') +
+            (m.attachment_url ? '<div class="chat-meta"><span class="eq-i" data-icon="clip" aria-hidden="true"></span> Attachment</div>' : '') +
             '<div class="chat-meta">' + escapeHtml(m.sender_name) + ' · ' + formatTime(m.created_at) + '</div></div>';
     }).join('') || '<div class="empty">No messages yet.</div>';
 }

@@ -63,6 +63,7 @@ async function loadStoreProducts() {
     renderChips();
     renderShops();
     renderStoreGrid();
+    if (window.EQSlider) EQSlider.showProducts(allStoreProducts);
 }
 
 function renderChips() {
@@ -95,7 +96,7 @@ function renderShops() {
         const initials = s.name.split(/\s|&/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase();
         return '<button type="button" class="eq-shopcard" data-shop="' + EQStore.esc(s.name) + '">' +
             '<span class="eq-shoplogo" style="background:' + SHOP_COLORS[i % SHOP_COLORS.length] + '">' + EQStore.esc(initials) + '</span>' +
-            '<span><b>' + EQStore.esc(s.name) + '</b><span>' + EQStore.esc(s.area || 'Durban') + ' · ' + s.count + ' item' + (s.count === 1 ? '' : 's') + '</span><br><em>⚡ ~' + (s.eta || 25) + ' min</em></span>' +
+            '<span><b>' + EQStore.esc(s.name) + '</b><span>' + EQStore.esc(s.area || 'Durban') + ' · ' + s.count + ' item' + (s.count === 1 ? '' : 's') + '</span><br><em><span class="eq-i" data-icon="bolt" aria-hidden="true"></span> ~' + (s.eta || 25) + ' min</em></span>' +
         '</button>';
     }).join('');
     row.onclick = function (e) {

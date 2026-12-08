@@ -68,7 +68,7 @@ function escapeHtml(s) {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 function formatTime(iso) {
@@ -166,7 +166,7 @@ function populateVehicleFilter() {
     (typeof VEHICLES !== 'undefined' ? VEHICLES : []).forEach(function (v) {
         const opt = document.createElement('option');
         opt.value = v.id;
-        opt.textContent = v.icon + ' ' + v.label;
+        opt.textContent = v.label;
         sel.appendChild(opt);
     });
 }
@@ -298,7 +298,7 @@ function renderDriverList() {
 function renderMap() {
     const seenDrivers = {};
     const dotColor = { online: '#1E8E3E', busy: '#1A73E8', offline: '#6B7280', attention: '#E8A33D' };
-    const dotEmoji = { online: '🟢', busy: '🔵', offline: '⚪', attention: '🟠' };
+    const dotEmoji = { online: 'dot:#12B76A', busy: 'dot:#2E90FA', offline: 'dot:#98A2B3', attention: 'dot:#F79009' };
 
     allDrivers.forEach(function (d) {
         if (!d.last_lat || !d.last_lng) return;
@@ -339,7 +339,7 @@ function renderMap() {
             const key = j.id + '-pickup';
             seenJobs[key] = true;
             if (!jobMarkers[key]) {
-                jobMarkers[key] = GoogleMaps.createMarker(fleetMap, [j.pickup_lat, j.pickup_lng], '📦');
+                jobMarkers[key] = GoogleMaps.createMarker(fleetMap, [j.pickup_lat, j.pickup_lng], 'package');
                 jobMarkers[key].on('click', function () { selectJob(j.id); });
             }
             jobMarkers[key].bindPopup(popupForJob(j));
@@ -348,7 +348,7 @@ function renderMap() {
             const key = j.id + '-dropoff';
             seenJobs[key] = true;
             if (!jobMarkers[key]) {
-                jobMarkers[key] = GoogleMaps.createMarker(fleetMap, [j.dropoff_lat, j.dropoff_lng], '🏁');
+                jobMarkers[key] = GoogleMaps.createMarker(fleetMap, [j.dropoff_lat, j.dropoff_lng], 'flag');
                 jobMarkers[key].on('click', function () { selectJob(j.id); });
             }
             jobMarkers[key].bindPopup(popupForJob(j));
@@ -463,7 +463,7 @@ function renderDriverDetails(driverId) {
             (waLink ? '<a class="btn btn-outline-blue" style="width:auto; text-decoration:none; text-align:center;" target="_blank" href="' + waLink + '">Message</a>' : '') +
             '<a class="btn btn-outline-blue" style="width:auto; text-decoration:none; text-align:center;" href="admin-drivers.html?driver=' + d.id + '">Driver Profile</a>' +
             (job ? '<a class="btn btn-outline-blue" style="width:auto; text-decoration:none; text-align:center;" href="admin-jobs.html?job=' + job.id + '">View Job</a>' : '') +
-            '<button type="button" class="btn ' + (followSelected ? 'btn-blue' : 'btn-outline-blue') + '" style="width:auto;" id="followDriverBtn">' + (followSelected ? '📍 Following…' : '📍 Follow on Map') + '</button>' +
+            '<button type="button" class="btn ' + (followSelected ? 'btn-blue' : 'btn-outline-blue') + '" style="width:auto;" id="followDriverBtn">' + (followSelected ? '<span class="eq-i" data-icon="pin" aria-hidden="true"></span> Following…' : '<span class="eq-i" data-icon="pin" aria-hidden="true"></span> Follow on Map') + '</button>' +
         '</div>';
     const followBtn = document.getElementById('followDriverBtn');
     if (followBtn) followBtn.addEventListener('click', toggleFollowSelected);

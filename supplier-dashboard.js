@@ -35,11 +35,11 @@ async function loadDetails() {
     currentDetails = data;
     var banner = document.getElementById('approvalBanner');
     if (!data || data.verification_status === 'pending') {
-        banner.innerHTML = '⏳ Your account is pending admin approval. You can add products now, but nothing will be visible to customers until you\'re approved.';
+        banner.innerHTML = '<span class="eq-i" data-icon="hourglass" aria-hidden="true"></span> Your account is pending admin approval. You can add products now, but nothing will be visible to customers until you\'re approved.';
     } else if (data.verification_status === 'rejected') {
-        banner.innerHTML = '⚠️ Your account was not approved. Contact support for details.';
+        banner.innerHTML = '<span class="eq-i" data-icon="warning" aria-hidden="true"></span> Your account was not approved. Contact support for details.';
     } else {
-        banner.innerHTML = '✅ Approved — ' + data.business_name;
+        banner.innerHTML = '<span class="eq-i" data-icon="check-circle" aria-hidden="true"></span> Approved — ' + data.business_name;
     }
 }
 

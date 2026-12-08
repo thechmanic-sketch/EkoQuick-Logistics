@@ -487,3 +487,22 @@ footer:not(.auth-footer-full) span[style], footer:not(.auth-footer-full) p[style
 footer:not(.auth-footer-full) a[style] { color: #6EE7B7 !important; }
 
 .eq-reduce nav .logo::before, .eq-reduce .navbar .brand::before { animation: none !important; }
+
+/* ---------- Icons (eq-icons.js, Phosphor) ----------
+   .eq-i spans replace emoji: they take the text size and colour around them,
+   and icon "tiles" that used to hold a big emoji turn green. */
+.eq-ic { display: inline-block; vertical-align: middle; flex: none; }
+.eq-i { display: inline-flex; align-items: center; justify-content: center; line-height: 0; vertical-align: -0.16em; }
+.eq-i svg { width: 1.15em; height: 1.15em; }
+.eq-i.eq-dot svg { width: .8em; height: .8em; }
+.v-icon .eq-i svg, .t-icon .eq-i svg, .cd-icon .eq-i svg, .so-icon .eq-i svg, .f-icon .eq-i svg,
+.why-icon .eq-i svg, .service-visual .eq-i svg, .qa-icon .eq-i svg, .eqm-icon .eq-i svg,
+.activity-icon .eq-i svg, .eqo-icon .eq-i svg, .badge-card .eq-i svg { width: 1em; height: 1em; }
+.v-icon, .t-icon, .cd-icon, .so-icon, .f-icon, .why-icon, .service-visual, .qa-icon, .eqm-icon, .activity-icon,
+.veh .eq-i, .spec-value .eq-i, .quick-action .eq-i, .cmd-tab .eq-i { color: var(--eq-green); }
+.service-visual .eq-i, .why-icon .eq-i, .v-icon .eq-i, .t-icon .eq-i { vertical-align: 0; }
+.quick-action .eq-i, .btn .eq-i, button .eq-i { margin-right: .15em; }
+.btn-blue .eq-i, .send-btn .eq-i, .eq-fab .eq-i { color: inherit; }
+.eq-tab .eq-tab-icon .eq-i svg { width: 22px; height: 22px; }
+.eq-fab .eq-i svg { width: 26px; height: 26px; }
+.bell-btn .eq-i svg, .cmd-bell-btn .eq-i svg { width: 20px; height: 20px; }

@@ -41,14 +41,14 @@ const GeoPermission = (function () {
         if (!containerEl || containerEl.querySelector('.geo-permission-banner')) return;
         const bar = document.createElement('div');
         bar.className = 'geo-permission-banner';
-        bar.innerHTML = '<span>📍 ' + message + '</span><button type="button" class="geo-permission-btn">Enable Location</button>';
+        bar.innerHTML = '<span><span class="eq-i" data-icon="pin" aria-hidden="true"></span> ' + message + '</span><button type="button" class="geo-permission-btn">Enable Location</button>';
         containerEl.insertAdjacentElement('afterbegin', bar);
         bar.querySelector('.geo-permission-btn').addEventListener('click', function () {
             request().then(function () {
                 bar.remove();
                 if (onEnable) onEnable();
             }).catch(function () {
-                bar.querySelector('span').textContent = '📍 Location is blocked in your browser settings — enable it for this site in your browser settings, then reload.';
+                bar.querySelector('span').innerHTML = '<span class="eq-i" data-icon="pin" aria-hidden="true"></span> Location is blocked in your browser settings — enable it for this site in your browser settings, then reload.';
             });
         });
     }

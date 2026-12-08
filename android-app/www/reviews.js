@@ -12,7 +12,7 @@ function formatDate(iso) { return iso ? new Date(iso).toLocaleDateString('en-ZA'
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (v) { return v.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 document.addEventListener('DOMContentLoaded', async function () {

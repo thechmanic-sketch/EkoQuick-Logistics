@@ -39,13 +39,14 @@
         @media (min-width: 700px) { .perf-grid { grid-template-columns: repeat(4, 1fr); } }
     </style>
     <link rel="stylesheet" href="theme.css">
+    <script src="eq-icons.js"></script>
 </head>
 <body>
     <div class="navbar">
         <div class="brand">Eko<span>quick</span> Driver</div>
         <div style="display:flex; align-items:center; gap:10px;">
             <div class="dropdown">
-                <button class="bell-btn" id="bellBtn">🔔<span class="bell-count hidden" id="bellCount"></span></button>
+                <button class="bell-btn" id="bellBtn"><span class="eq-i" data-icon="bell" aria-hidden="true"></span><span class="bell-count hidden" id="bellCount"></span></button>
                 <div class="dropdown-panel" id="notifPanel"></div>
             </div>
             <button class="nav-logout" id="logoutBtn">Log Out</button>
@@ -119,16 +120,16 @@
         <div class="card">
             <h2>More</h2>
             <div class="quick-actions" style="grid-template-columns: repeat(2, 1fr);">
-                <a class="quick-action" href="driver-vehicle.html">🚚 Vehicle</a>
-                <a class="quick-action" href="driver-expenses.html">💰 Expenses</a>
-                <a class="quick-action" href="notifications.html">🔔 Notifications</a>
-                <a class="quick-action" href="driver-messages.html">💬 Messages</a>
-                <a class="quick-action" href="driver-referrals.html">🎁 Referrals</a>
-                <a class="quick-action" href="driver-shift.html">⏱️ Shift</a>
-                <a class="quick-action" href="driver-support.html">🎫 Support</a>
-                <a class="quick-action" href="driver-admin-chat.html">🆘 Need Help</a>
-                <a class="quick-action" href="chat-list.html">💬 Chats <span id="chatUnreadBadge" class="hidden" style="background:var(--orange); color:#FFFFFF; border-radius:8px; padding:0 5px; font-size:10px;"></span></a>
-                <a class="quick-action" href="driver-documents.html">📄 Documents</a>
+                <a class="quick-action" href="driver-vehicle.html"><span class="eq-i" data-icon="truck" aria-hidden="true"></span> Vehicle</a>
+                <a class="quick-action" href="driver-expenses.html"><span class="eq-i" data-icon="coins" aria-hidden="true"></span> Expenses</a>
+                <a class="quick-action" href="notifications.html"><span class="eq-i" data-icon="bell" aria-hidden="true"></span> Notifications</a>
+                <a class="quick-action" href="driver-messages.html"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Messages</a>
+                <a class="quick-action" href="driver-referrals.html"><span class="eq-i" data-icon="gift" aria-hidden="true"></span> Referrals</a>
+                <a class="quick-action" href="driver-shift.html"><span class="eq-i" data-icon="timer" aria-hidden="true"></span> Shift</a>
+                <a class="quick-action" href="driver-support.html"><span class="eq-i" data-icon="ticket" aria-hidden="true"></span> Support</a>
+                <a class="quick-action" href="driver-admin-chat.html"><span class="eq-i" data-icon="sos" aria-hidden="true"></span> Need Help</a>
+                <a class="quick-action" href="chat-list.html"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chats <span id="chatUnreadBadge" class="hidden" style="background:var(--orange); color:#FFFFFF; border-radius:8px; padding:0 5px; font-size:10px;"></span></a>
+                <a class="quick-action" href="driver-documents.html"><span class="eq-i" data-icon="file" aria-hidden="true"></span> Documents</a>
             </div>
         </div>
     </div>

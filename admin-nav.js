@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     homeLink.target = '_blank';
     homeLink.rel = 'noopener';
     homeLink.className = 'cmd-home-link';
-    homeLink.textContent = '🏠 Home ↗';
+    homeLink.innerHTML = '<span class="eq-i" data-icon="home" aria-hidden="true"></span> Home ↗';
     brand.insertAdjacentElement('afterend', homeLink);
 
     // Same public reference pages as the homepage's own menu, appended

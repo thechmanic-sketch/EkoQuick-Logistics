@@ -187,7 +187,7 @@ function renderRoomList() {
             const job = jobsById[item.delivery_id];
             const unread = unreadByRoom[item.id] || 0;
             return '<div class="room-item ' + (item.id === currentId && currentSource === 'room' ? 'active' : '') + '" data-id="' + item.id + '" data-source="room">' +
-                '<div class="name">' + (cust ? escapeHtml(cust.full_name) : '—') + ' ↔ ' + (drv ? escapeHtml(drv.full_name) : 'Unassigned') + (unread ? '<span class="unread-dot"></span>' : '') + (item.escalated ? ' 🆘' : '') + '</div>' +
+                '<div class="name">' + (cust ? escapeHtml(cust.full_name) : '—') + ' ↔ ' + (drv ? escapeHtml(drv.full_name) : 'Unassigned') + (unread ? '<span class="unread-dot"></span>' : '') + (item.escalated ? ' <span class="eq-i" data-icon="sos" aria-hidden="true"></span>' : '') + '</div>' +
                 '<div class="last">' + (item._last ? escapeHtml((item._last.message || '[attachment]')) : 'No messages yet') + '</div>' +
                 '<div class="meta">Delivery ' + item.delivery_id.slice(0, 8) + (job ? ' · ' + escapeHtml(job.pickup) + ' → ' + escapeHtml(job.dropoff) : '') + '</div>' +
             '</div>';
@@ -196,7 +196,7 @@ function renderRoomList() {
             const job = jobsById[item.delivery_id];
             const unread = unreadByDriverChat[item.id] || 0;
             return '<div class="room-item ' + (item.id === currentId && currentSource === 'driverAdmin' ? 'active' : '') + '" data-id="' + item.id + '" data-source="driverAdmin">' +
-                '<div class="name">🚚 ' + (drv ? escapeHtml(drv.full_name) : '—') + (unread ? '<span class="unread-dot"></span>' : '') + '</div>' +
+                '<div class="name"><span class="eq-i" data-icon="truck" aria-hidden="true"></span> ' + (drv ? escapeHtml(drv.full_name) : '—') + (unread ? '<span class="unread-dot"></span>' : '') + '</div>' +
                 '<div class="last">' + (item._last ? escapeHtml(item._last.message) : 'No messages yet') + '</div>' +
                 '<div class="meta">Driver Support · ' + item.status + (job ? ' · Delivery ' + item.delivery_id.slice(0, 8) : '') + '</div>' +
             '</div>';
@@ -281,7 +281,7 @@ function appendMessageToView(m, skipCheck) {
     let body = '';
     if (m.message_type === 'image') body = '<img src="' + escapeHtml(m.image_url) + '" style="max-width:200px; border-radius:8px;">';
     else if (m.message_type === 'voice') body = '<audio controls src="' + escapeHtml(m.voice_url) + '" style="height:32px;"></audio>';
-    else if (m.message_type === 'location') body = '📍 Shared location (' + m.location_lat + ', ' + m.location_lng + ')';
+    else if (m.message_type === 'location') body = '<span class="eq-i" data-icon="pin" aria-hidden="true"></span> Shared location (' + m.location_lat + ', ' + m.location_lng + ')';
     else body = highlightFlagged(m.message || '');
 
     const div = document.createElement('div');
@@ -336,7 +336,7 @@ async function openDriverChat(chatId) {
     const chat = allDriverChats.find(function (c) { return c.id === chatId; });
     const drv = profilesById[chat.driver_id];
     document.getElementById('adminChatTitle').innerHTML =
-        '🚚 ' + (drv ? escapeHtml(drv.full_name) : '—') + ' — Driver Support' +
+        '<span class="eq-i" data-icon="truck" aria-hidden="true"></span> ' + (drv ? escapeHtml(drv.full_name) : '—') + ' — Driver Support' +
         (chat.delivery_id ? ' · Delivery ' + chat.delivery_id.slice(0, 8) : '') +
         (chat.status !== 'resolved' ? ' <button class="btn btn-outline-blue" style="width:auto; font-size:11px;" data-action="resolve">Mark Resolved</button>' : '<span class="meta"> · Resolved</span>');
 

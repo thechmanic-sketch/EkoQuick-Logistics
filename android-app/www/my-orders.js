@@ -27,7 +27,7 @@ function formatTime(iso) { return iso ? new Date(iso).toLocaleString('en-ZA', { 
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (v) { return v.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 document.addEventListener('DOMContentLoaded', async function () {
@@ -149,7 +149,7 @@ function renderCardList(jobs) {
         const isDone = job.status === 'delivered';
         const isCancelled = job.status === 'cancelled';
         const iconClass = isDone ? 'done' : (isCancelled ? 'cancelled' : '');
-        const icon = isDone ? '✓' : (isCancelled ? '✕' : '🚚');
+        const icon = isDone ? '✓' : (isCancelled ? '✕' : '<span class="eq-i" data-icon="truck" aria-hidden="true"></span>');
         const href = (!isDone && !isCancelled) ? 'live-tracking.html?job=' + job.id : '#';
         return '<a class="eq-order-row" href="' + href + '" data-job-row="' + job.id + '">' +
             '<div class="eqo-icon ' + iconClass + '">' + icon + '</div>' +
