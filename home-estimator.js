@@ -125,7 +125,57 @@ async function getHomeEstimate() {
         routeType: routeType,
     });
 
-    document.getElementById('homeEstAmount').textContent = 'R' + breakdown.customerTotal;
+    const amtEl = document.getElementById('homeEstAmount');
+    if (window.EQMotion) EQMotion.countTo(amtEl, breakdown.customerTotal, { prefix: 'R', decimals: breakdown.customerTotal % 1 ? 2 : 0, duration: 750 });
+    else amtEl.textContent = 'R' + breakdown.customerTotal;
     document.getElementById('homeEstDetail').textContent = vehicle.label + ' • ' + distanceKm + ' km • ' + parcelType.charAt(0).toUpperCase() + parcelType.slice(1) + ' • R' + vehicle.base_fare + ' base + R' + parseFloat(vehicle.price_per_km).toFixed(2) + '/km';
     resultEl.classList.add('show');
+    drawHomeEstRoute(pickup, dropoff);
 }
+
+// Draws the real Google route between pickup and drop-off under the price,
+// animating the line in. Quietly stays hidden if Maps or Routes can't answer.
+let homeEstRouteMap = null, homeEstRouteLine = null, homeEstRouteMarks = [], homeEstRouteRun = 0;
+async function drawHomeEstRoute(pickup, dropoff) {
+    const el = document.getElementById('homeEstRouteMap');
+    if (!el || typeof GoogleMaps === 'undefined') return;
+    const run = ++homeEstRouteRun;
+    try {
+        const a = homeEstPickupCoords || await GoogleMaps.geocodeAddress(pickup);
+        const b = homeEstDropoffCoords || await GoogleMaps.geocodeAddress(dropoff);
+        if (!a || !b || run !== homeEstRouteRun) return;
+        const details = await GoogleMaps.computeRouteDetails(a.lat, a.lng, b.lat, b.lng);
+        if (!details || !details.path || details.path.length < 2 || run !== homeEstRouteRun) { el.hidden = true; return; }
+
+        el.hidden = false;
+        if (!homeEstRouteMap) {
+            homeEstRouteMap = await GoogleMaps.createMap('homeEstRouteMap', [a.lat, a.lng], 11);
+            homeEstRouteMap.setOptions && homeEstRouteMap.setOptions({ zoomControl: false, gestureHandling: 'cooperative', clickableIcons: false });
+        }
+        if (homeEstRouteMap.__failed || typeof google === 'undefined') { el.hidden = true; return; }
+
+        homeEstRouteMarks.forEach(function (m) { m.setMap(null); });
+        if (homeEstRouteLine) homeEstRouteLine.setMap(null);
+        const path = details.path.map(function (p) { return { lat: p[0], lng: p[1] }; });
+        const dot = function (pos, fill, stroke) {
+            return new google.maps.Marker({ position: pos, map: homeEstRouteMap, clickable: false,
+                icon: { path: google.maps.SymbolPath.CIRCLE, scale: 7, fillColor: fill, fillOpacity: 1, strokeColor: stroke, strokeWeight: 3 } });
+        };
+        homeEstRouteMarks = [dot(path[0], '#FFFFFF', '#12B76A'), dot(path[path.length - 1], '#FF6A2B', '#FFFFFF')];
+        GoogleMaps.fitBounds(homeEstRouteMap, details.path, 28);
+
+        homeEstRouteLine = new google.maps.Polyline({ path: [], map: homeEstRouteMap, strokeColor: '#12B76A', strokeWeight: 5, strokeOpacity: 0.95 });
+        const reduce = window.EQMotion ? EQMotion.reduce : document.documentElement.classList.contains('eq-reduce');
+        if (reduce) { homeEstRouteLine.setPath(path); return; }
+        const start = performance.now(), dur = 1100, line = homeEstRouteLine;
+        (function step(now) {
+            if (run !== homeEstRouteRun) return;
+            const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+            line.setPath(path.slice(0, Math.max(2, Math.round(path.length * e))));
+            if (k < 1) requestAnimationFrame(step);
+        })(start);
+    } catch (err) {
+        el.hidden = true;
+    }
+}
+
