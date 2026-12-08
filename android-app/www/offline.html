@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekoquick: no connection</title>
+    <!-- Shown by the app when the live site can't be reached (no data / no signal). -->
+    <style>
+        @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 800; src: url('vendor/fonts/plus-jakarta-sans-latin-800-normal.woff2') format('woff2'); }
+        @font-face { font-family: 'Plus Jakarta Sans'; font-weight: 600; src: url('vendor/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+        html, body { height: 100%; margin: 0; }
+        body { background: radial-gradient(500px 400px at 50% 30%, #ECFDF3, #FAFAF7 70%); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #111827; }
+        .box { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; box-sizing: border-box; }
+        .logo { display: flex; align-items: center; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+        .logo span { color: #12B76A; }
+        .logo svg { width: 22px; height: 30px; margin-right: 8px; }
+        h1 { font-size: 20px; margin: 18px 0 0; }
+        p { margin: 0; color: #6B7280; font-weight: 600; max-width: 300px; line-height: 1.5; }
+        button { margin-top: 12px; border: 0; border-radius: 999px; padding: 14px 30px; font: inherit; font-weight: 800; color: #fff; background: #F97316; cursor: pointer; }
+        button:active { transform: scale(0.97); }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <div class="logo"><svg viewBox="0 0 20 26" aria-hidden="true"><path fill="#12B76A" d="M12.5 0 0 15h7.5L5.5 26 20 10h-8z"/></svg>Eko<span>Quick</span></div>
+        <h1>You're offline</h1>
+        <p>Check your data or Wi-Fi, then try again.</p>
+        <button type="button" id="retry">Try again</button>
+    </div>
+    <script>
+        var LIVE = 'https://ekoquick.talenttrade.co.za/store.html';
+        function retry() { window.location.replace(LIVE); }
+        document.getElementById('retry').addEventListener('click', retry);
+        window.addEventListener('online', retry);
+    </script>
+</body>
+</html>
