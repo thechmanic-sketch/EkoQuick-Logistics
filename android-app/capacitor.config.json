@@ -2,6 +2,11 @@
   "appId": "za.co.ekoquick.customer",
   "appName": "Ekoquick",
   "webDir": "www",
+  "server": {
+    "url": "https://ekoquick.talenttrade.co.za/store.html",
+    "errorPath": "offline.html",
+    "allowNavigation": ["ekoquick.talenttrade.co.za"]
+  },
   "android": {
     "allowMixedContent": false
   }
