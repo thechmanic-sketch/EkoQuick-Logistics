@@ -80,10 +80,8 @@ function clearNearby() {
 // While no driver has taken the order, show online drivers near the pickup.
 async function showNearbyDrivers(job) {
     if (!job.pickup_lat || !job.pickup_lng) return;
-    const since = new Date(Date.now() - 15 * 60000).toISOString();
-    const { data } = await supabase.from('profiles').select('id, last_lat, last_lng')
-        .eq('role', 'driver').eq('is_online', true).gte('last_seen_at', since)
-        .not('last_lat', 'is', null).limit(30);
+    const { data: near } = await supabase.rpc('nearby_drivers', { p_lat: job.pickup_lat, p_lng: job.pickup_lng });
+    const data = (near || []).map(function (d) { return { last_lat: d.lat, last_lng: d.lng }; });
     clearNearby();
     let count = 0;
     (data || []).forEach(function (d) {
@@ -100,7 +98,7 @@ async function showNearbyDrivers(job) {
 
 async function loadAssignedDriverPos(job) {
     if (!job.driver_id || (job.driver_lat && job.driver_lng)) { assignedDriverPos = null; return; }
-    const { data } = await supabase.from('profiles').select('last_lat, last_lng').eq('id', job.driver_id).single();
+    const { data } = await supabase.from('profile_cards').select('last_lat, last_lng').eq('id', job.driver_id).single();
     assignedDriverPos = data && data.last_lat && data.last_lng ? [data.last_lat, data.last_lng] : null;
 }
 
@@ -175,6 +173,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             const { data } = await supabase.from('jobs').select('*').eq('customer_id', currentUser.id).in('status', ACTIVE_STATUSES).order('created_at', { ascending: false }).limit(1);
             job = data && data[0];
         }
+        if (job) await attachJobCodes(job);
 
         if (!job || !ACTIVE_STATUSES.includes(job.status)) {
             document.getElementById('emptyState').classList.remove('hidden');
@@ -280,7 +279,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     async function renderDriver(job) {
         const card = document.getElementById('driverCard');
         if (!job.driver_id) { card.classList.add('hidden'); return; }
-        const { data: driver } = await supabase.from('profiles').select('full_name, phone, avatar_url, vehicle_class').eq('id', job.driver_id).single();
+        const { data: driver } = await supabase.from('profile_cards').select('full_name, phone, avatar_url, vehicle_class').eq('id', job.driver_id).single();
         if (!driver) { card.classList.add('hidden'); return; }
         card.classList.remove('hidden');
         document.getElementById('driverName').textContent = driver.full_name;
@@ -357,8 +356,8 @@ document.addEventListener('DOMContentLoaded', async function () {
             .channel('job-track-' + jobIdParam)
             .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'jobs', filter: 'id=eq.' + jobIdParam }, function (payload) {
                 if (!ACTIVE_STATUSES.includes(payload.new.status)) { loadJob(); return; }
-                currentJob = payload.new;
-                render(payload.new);
+                currentJob = applyJobCodes(payload.new);
+                render(currentJob);
             })
             .subscribe();
     } else {

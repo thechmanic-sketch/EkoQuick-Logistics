@@ -5,10 +5,10 @@
     <style>html{background:#FAFAF7}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Track Parcel — Ekoquick</title>
-    <link rel="stylesheet" href="homepage.css?v=20261208k">
-    <link rel="stylesheet" href="support-widget.css?v=20261208k">
-    <script src="transitions.js?v=20261208k"></script>
-    <script src="eq-loader.js?v=20261208k"></script>
+    <link rel="stylesheet" href="homepage.css?v=20261209a">
+    <link rel="stylesheet" href="support-widget.css?v=20261209a">
+    <script src="transitions.js?v=20261209a"></script>
+    <script src="eq-loader.js?v=20261209a"></script>
     <style>
         .track-form { border: 1px solid var(--line); background: var(--ink-2); padding: var(--sp-4); }
         .track-form-grid { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-3); align-items: end; }
@@ -61,8 +61,8 @@
         .otp-chip .oc-code { font-size: 20px; color: var(--orange); font-weight: 700; letter-spacing: 0.1em; }
         .otp-note { font-size: 11px; color: var(--muted-dim); }
     </style>
-    <link rel="stylesheet" href="theme.css?v=20261208k">
-    <script src="eq-icons.js?v=20261208k"></script>
+    <link rel="stylesheet" href="theme.css?v=20261209a">
+    <script src="eq-icons.js?v=20261209a"></script>
 </head>
 <body>
     <div class="ticker-bar">
@@ -159,18 +159,9 @@
                 <ul class="timeline" id="rTimeline"></ul>
 
                 <div id="otpSection">
-                    <h3>Proof of Delivery — OTP Verification</h3>
-                    <div class="otp-box">
-                        <div class="otp-chip">
-                            <div class="oc-label">Pickup Code</div>
-                            <div class="oc-code" id="rCollectionCode">—</div>
-                        </div>
-                        <div class="otp-chip">
-                            <div class="oc-label">Delivery Code</div>
-                            <div class="oc-code" id="rDeliveryCode">—</div>
-                        </div>
-                    </div>
-                    <p class="otp-note">Your driver must be given the pickup code before collecting, and the delivery code before the job is marked complete — this confirms the right parcel changed hands at each end.</p>
+                    <h3>Proof of Delivery</h3>
+                    <span id="rCollectionCode" hidden></span><span id="rDeliveryCode" hidden></span>
+                    <p class="otp-note">The driver needs the pickup code to collect the parcel and the delivery code to complete it. For security, the codes are only shown in the sender's EkoQuick account, and the sender shares the delivery code with the receiver. Never give a code to anyone before the driver is in front of you.</p>
                 </div>
             </div>
         </div>
@@ -218,12 +209,12 @@
         </div>
     </footer>
 
-    <script src="vendor/supabase.js?v=20261208k"></script>
-    <script src="config.js?v=20261208k"></script>
-    <script src="session-nav.js?v=20261208k"></script>
-    <script src="google-maps.js?v=20261208k"></script>
-    <script src="track-parcel.js?v=20261208k"></script>
-    <script src="nav.js?v=20261208k"></script>
-    <script src="support-widget.js?v=20261208k"></script>
+    <script src="vendor/supabase.js?v=20261209a"></script>
+    <script src="config.js?v=20261209a"></script>
+    <script src="session-nav.js?v=20261209a"></script>
+    <script src="google-maps.js?v=20261209a"></script>
+    <script src="track-parcel.js?v=20261209a"></script>
+    <script src="nav.js?v=20261209a"></script>
+    <script src="support-widget.js?v=20261209a"></script>
 </body>
 </html>

@@ -104,7 +104,7 @@ async function ensureRoom() {
 async function loadPeer() {
     const peerId = myRole === 'driver' ? room.customer_id : room.driver_id;
     if (!peerId) { document.getElementById('peerName').textContent = 'Waiting for driver'; return; }
-    const { data } = await supabase.from('profiles').select('id, full_name, avatar_url, last_seen_at, is_online, phone, vehicle_class').eq('id', peerId).single();
+    const { data } = await supabase.from('profile_cards').select('id, full_name, avatar_url, last_seen_at, is_online, phone, vehicle_class').eq('id', peerId).single();
     peerProfile = data;
     document.getElementById('peerName').textContent = peerProfile ? peerProfile.full_name : 'Unknown';
     document.getElementById('callPeerBtn').href = peerProfile && peerProfile.phone ? 'tel:' + peerProfile.phone : '#';

@@ -105,11 +105,12 @@ function computeEta(job) {
 async function loadAll() {
     const { data: jobs } = await supabase.from('jobs').select('*').eq('customer_id', currentUser.id).order('created_at', { ascending: false });
     allJobs = jobs || [];
+    await attachJobCodes(allJobs);
 
     const driverIds = [...new Set(allJobs.map(function (j) { return j.driver_id; }).filter(Boolean))];
     driversById = {};
     if (driverIds.length) {
-        const { data: drivers } = await supabase.from('profiles').select('id, full_name, avatar_url, phone, vehicle_class').in('id', driverIds);
+        const { data: drivers } = await supabase.from('profile_cards').select('id, full_name, avatar_url, phone, vehicle_class').in('id', driverIds);
         (drivers || []).forEach(function (d) { driversById[d.id] = d; });
     }
 

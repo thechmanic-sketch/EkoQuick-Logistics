@@ -61,7 +61,7 @@ async function loadAll() {
         (jobs || []).forEach(function (j) { jobsById[j.id] = j; });
     }
     if (peerIds.length) {
-        const { data: peers } = await supabase.from('profiles').select('id, full_name, avatar_url').in('id', [...new Set(peerIds)]);
+        const { data: peers } = await supabase.from('profile_cards').select('id, full_name, avatar_url').in('id', [...new Set(peerIds)]);
         (peers || []).forEach(function (p) { peersById[p.id] = p; });
     }
 
