@@ -198,7 +198,8 @@ const PricingEngine = (function () {
         const vatPct = getSetting('pricing_vat_pct', 15);
         const vat = vatEnabled ? afterDiscount * (vatPct / 100) : 0;
 
-        const customerTotal = Math.round((afterDiscount + vat) * 100) / 100;
+        // Customers see whole rand (R47, not R47.25).
+        const customerTotal = Math.round(afterDiscount + vat);
 
         // Driver earns their commission % of the delivery-effort portion of the
         // fare (base + distance + weight + traffic/route/priority adjustments +
@@ -245,5 +246,17 @@ const PricingEngine = (function () {
 
     function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
 
-    return { load: load, calculateQuote: calculateQuote, getConfig: function () { return cfg; } };
+    // Short note for the estimate line when traffic, road type or priority
+    // added to the plain base + per-km price, e.g. " • +R5 traffic & road".
+    function addOnsNote(q) {
+        if (!q) return '';
+        const road = (q.trafficAdjustment || 0) + (q.routeAdjustment || 0);
+        const parts = [];
+        if (road >= 0.5) parts.push('+R' + Math.round(road) + ' traffic & road');
+        if ((q.prioritySurcharge || 0) >= 0.5) parts.push('+R' + Math.round(q.prioritySurcharge) + ' priority');
+        if ((q.handlingFee || 0) + (q.insuranceCharge || 0) >= 0.5) parts.push('+R' + Math.round((q.handlingFee || 0) + (q.insuranceCharge || 0)) + ' handling');
+        return parts.length ? ' • ' + parts.join(' • ') : '';
+    }
+
+    return { load: load, calculateQuote: calculateQuote, addOnsNote: addOnsNote, getConfig: function () { return cfg; } };
 })();
