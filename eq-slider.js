@@ -11,6 +11,7 @@
     var reduce = document.documentElement.classList.contains('eq-reduce');
     var DELAY = 5500, timer = 0, paused = false, onScreen = true, index = 0;
 
+    slides.forEach(function (s, i) { s.setAttribute('aria-label', (i + 1) + ' of ' + slides.length); });
     var dots = slides.map(function (s, i) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -77,6 +78,9 @@
             var target = document.querySelector(a.getAttribute('href'));
             if (!target) return;
             e.preventDefault();
+            var cat = a.getAttribute('data-eq-cat');
+            var chip = cat && document.querySelector('#storeChipRow [data-cat="' + cat + '"]');
+            if (chip && !chip.classList.contains('on')) chip.click();
             target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
         });
     });

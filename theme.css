@@ -506,3 +506,7 @@ footer:not(.auth-footer-full) a[style] { color: #6EE7B7 !important; }
 .eq-tab .eq-tab-icon .eq-i svg { width: 22px; height: 22px; }
 .eq-fab .eq-i svg { width: 26px; height: 26px; }
 .bell-btn .eq-i svg, .cmd-bell-btn .eq-i svg { width: 20px; height: 20px; }
+/* orange touch: every second icon tile is orange instead of green */
+:nth-child(even) > .v-icon, :nth-child(even) > .t-icon, :nth-child(even) > .cd-icon, :nth-child(even) > .so-icon,
+:nth-child(even) > .f-icon, :nth-child(even) > .why-icon, :nth-child(even) > .service-visual,
+.quick-action:nth-child(even) .eq-i, .veh .eq-i:nth-child(even) { color: var(--eq-orange); }
