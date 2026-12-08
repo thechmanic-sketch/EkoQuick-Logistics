@@ -66,12 +66,17 @@ async function loadStoreProducts() {
     if (window.EQSlider) EQSlider.showProducts(allStoreProducts);
 }
 
+var CAT_PHOTOS = { Food: 'img/cats/food.jpg', Tech: 'img/cats/tech.jpg', Fashion: 'img/cats/fashion.jpg', Sneakers: 'img/cats/fashion.jpg', Beauty: 'img/cats/beauty.jpg', Gifts: 'img/cats/gifts.jpg' };
+
 function renderChips() {
     const row = document.getElementById('storeChipRow');
     if (!row) return;
     const cats = ['All'].concat(Array.from(new Set(allStoreProducts.map(function (p) { return p.category; }))));
     row.innerHTML = cats.map(function (c) {
-        return '<button type="button" class="eq-chip' + (c === storeState.cat ? ' on' : '') + '" data-cat="' + EQStore.esc(c) + '"><span class="eq-chip-ic">' + (window.EQIcons ? EQIcons.svg(CAT_ICONS[c] || 'bag', 18) : '') + '</span>' + EQStore.esc(c) + '</button>';
+        // photo tiles for the main categories, an icon tile for the rest
+        const photo = CAT_PHOTOS[c];
+        const art = photo ? '<img src="' + photo + '" alt="" loading="lazy">' : '<span class="eq-cat-ic">' + (window.EQIcons ? EQIcons.svg(CAT_ICONS[c] || 'bag', 26) : '') + '</span>';
+        return '<button type="button" class="eq-chip eq-cat-tile' + (c === storeState.cat ? ' on' : '') + '" data-cat="' + EQStore.esc(c) + '">' + art + '<span class="eq-cat-name">' + EQStore.esc(c) + '</span></button>';
     }).join('');
     row.onclick = function (e) {
         const b = e.target.closest('[data-cat]');

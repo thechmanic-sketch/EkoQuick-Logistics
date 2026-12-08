@@ -29,7 +29,7 @@ async function loadCart() {
     var checkoutBox = document.getElementById('checkoutBox');
 
     if (cartData.length === 0) {
-        container.innerHTML = '<div style="color:var(--muted); font-family:var(--font-mono); font-size:13px;">Your cart is empty. <a href="store.html" style="color:var(--orange);">Browse the store →</a></div>';
+        container.innerHTML = '<div class="eq-empty-art"><img src="img/empty/cart.jpg" alt="" width="160" height="160" loading="lazy"><b>Your cart is empty</b><p>Add something from a local store and a driver brings it in minutes.</p><a class="eq-empty-btn" href="store.html">Shop now</a></div>';
         checkoutBox.style.display = 'none';
         return;
     }

@@ -149,7 +149,7 @@
         var body = document.getElementById('eqCartBody'), foot = document.getElementById('eqCartFoot');
         var items = readCart().filter(function (i) { return catalogue[i.id]; });
         if (!items.length) {
-            body.innerHTML = '<div class="eq-empty"><div class="eq-empty-ic">' + ic('bag', 40) + '</div><b>Your cart is empty</b><p>Add something from a local store — a driver brings it in minutes.</p></div>';
+            body.innerHTML = '<div class="eq-empty-art"><img src="img/empty/cart.jpg" alt="" width="160" height="160" loading="lazy"><b>Your cart is empty</b><p>Add something from a local store and a driver brings it in minutes.</p></div>';
             foot.innerHTML = '';
             return;
         }
