@@ -83,7 +83,7 @@ function escapeHtml(s) {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 function formatTime(iso) {
@@ -131,7 +131,7 @@ function populateVehicleFilters() {
         (typeof VEHICLES !== 'undefined' ? VEHICLES : []).forEach(function (v) {
             const opt = document.createElement('option');
             opt.value = v.id;
-            opt.textContent = v.icon + ' ' + v.label;
+            opt.textContent = v.label;
             sel.appendChild(opt);
         });
     });
@@ -447,7 +447,7 @@ function renderDispatchMap(job, withStats) {
     }
 
     if (job.pickup_lat && job.pickup_lng) {
-        upsert('pickup', [job.pickup_lat, job.pickup_lng], '📦',
+        upsert('pickup', [job.pickup_lat, job.pickup_lng], 'package',
             '<b>Job ' + job.id.slice(0, 8) + '</b><br>Pickup: ' + escapeHtml(job.pickup) + '<br>Drop-off: ' + escapeHtml(job.dropoff));
         // Only jump the view when the selection actually changes to a
         // different job, and only if the admin hasn't manually panned —
@@ -461,12 +461,12 @@ function renderDispatchMap(job, withStats) {
         }
     }
     if (job.dropoff_lat && job.dropoff_lng) {
-        upsert('dropoff', [job.dropoff_lat, job.dropoff_lng], '🏁', 'Drop-off: ' + escapeHtml(job.dropoff));
+        upsert('dropoff', [job.dropoff_lat, job.dropoff_lng], 'flag', 'Drop-off: ' + escapeHtml(job.dropoff));
     }
 
     withStats.forEach(function (w) {
         if (!w.driver.last_lat || !w.driver.last_lng) return;
-        upsert('driver-' + w.driver.id, [w.driver.last_lat, w.driver.last_lng], '🟢',
+        upsert('driver-' + w.driver.id, [w.driver.last_lat, w.driver.last_lng], 'dot:#12B76A',
             '<b>' + escapeHtml(w.driver.full_name) + '</b><br>' + vehicleLabel(w.driver.vehicle_class) +
             '<br>' + (w.dist !== null ? w.dist.toFixed(1) + ' km to pickup' : 'Distance unknown') +
             '<br>ETA: ' + (w.eta !== null ? w.eta + ' min' : '—') +

@@ -240,7 +240,7 @@ const GoogleMaps = (function () {
             if (!searchAgainLink) {
                 searchAgainLink = document.createElement('a');
                 searchAgainLink.href = '#';
-                searchAgainLink.textContent = '🔍 Search address instead';
+                searchAgainLink.innerHTML = '<span class="eq-i" data-icon="search" aria-hidden="true"></span> Search address instead';
                 searchAgainLink.style.cssText = 'display:block; font-size:11px; margin-top:4px; color: var(--orange);';
                 searchAgainLink.addEventListener('click', function (e) {
                     e.preventDefault();
@@ -326,26 +326,47 @@ const GoogleMaps = (function () {
         });
     }
 
-    // emoji: a short string (e.g. '🚚') rendered as the marker label, matching
+    // emoji: a short string (e.g. '<span class="eq-i" data-icon="truck" aria-hidden="true"></span>') rendered as the marker label, matching
     // the emoji divIcon markers used throughout the app today.
     function noopMarker() {
         const w = { setLatLng: function () {}, setIcon: function () {}, remove: function () {}, on: function () { return w; }, bindPopup: function () { return w; }, openPopup: function () {} };
         return w;
     }
 
-    function createMarker(map, position, emoji, opts) {
+    const MARKER_COLORS = { pin: '#12B76A', package: '#FF6A2B', flag: '#0B3B26', truck: '#12B76A' };
+    function markerLook(icon) {
+        if (!icon) return {};
+        let color, name = icon;
+        if (icon.indexOf('dot:') === 0) { color = icon.slice(4); name = null; }
+        else color = MARKER_COLORS[icon] || '#12B76A';
+        const glyph = name && window.EQIcons && EQIcons.has(name)
+            ? '<g transform="translate(8 8) scale(.0625)" fill="#fff">' + EQIcons.svg(name).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</g>'
+            : '';
+        const size = name ? 34 : 18;
+        const svgStr = name
+            ? '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5" fill="' + color + '" stroke="#fff" stroke-width="3"/>' + glyph + '</svg>'
+            : '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="' + color + '" stroke="#fff" stroke-width="3"/></svg>';
+        return {
+            icon: {
+                url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgStr),
+                scaledSize: new google.maps.Size(size, size),
+                anchor: new google.maps.Point(size / 2, size / 2),
+            },
+        };
+    }
+
+    function createMarker(map, position, icon, opts) {
         if (!map || map.__failed || typeof google === 'undefined') return noopMarker();
-        const marker = new google.maps.Marker({
+        const marker = new google.maps.Marker(Object.assign({
             position: { lat: position[0], lng: position[1] },
             map: map,
-            label: emoji ? { text: emoji, fontSize: '22px' } : undefined,
             title: (opts && opts.title) || '',
-        });
+        }, markerLook(icon)));
         let infoWindow = null;
         const wrapper = {
             raw: marker,
             setLatLng: function (pos) { marker.setPosition({ lat: pos[0], lng: pos[1] }); },
-            setIcon: function (newEmoji) { marker.setLabel({ text: newEmoji, fontSize: '22px' }); },
+            setIcon: function (newIcon) { const look = markerLook(newIcon); if (look.icon) marker.setIcon(look.icon); },
             remove: function () { marker.setMap(null); },
             on: function (eventName, handler) { marker.addListener(eventName, handler); return wrapper; },
             bindPopup: function (html) {

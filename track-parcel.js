@@ -97,5 +97,5 @@ async function renderMap(job) {
     }
     mapEl.innerHTML = '';
     trackMap = await GoogleMaps.createMap('trackMap', [job.driver_lat, job.driver_lng], 11);
-    GoogleMaps.createMarker(trackMap, [job.driver_lat, job.driver_lng], '🚚', { title: 'Driver' }).bindPopup('Driver').openPopup();
+    GoogleMaps.createMarker(trackMap, [job.driver_lat, job.driver_lng], 'truck', { title: 'Driver' }).bindPopup('Driver').openPopup();
 }

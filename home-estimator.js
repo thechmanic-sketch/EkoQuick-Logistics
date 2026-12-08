@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const vehicles = PricingEngine.getConfig().vehicles;
         const vehicleSelect = document.getElementById('homeEstVehicle');
         vehicleSelect.innerHTML = vehicles.map(function (v) {
-            return '<option value="' + v.vehicle_id + '">' + v.icon + ' ' + v.label + '</option>';
+            return '<option value="' + v.vehicle_id + '">' + v.label + '</option>';
         }).join('');
     }).catch(function (err) {
         console.error('PricingEngine.load() failed', err);
@@ -40,7 +40,7 @@ function wireHomeEstMapPickers() {
             homeEstPickupMap.addListener('click', async function (e) {
                 const lat = e.latLng.lat(), lng = e.latLng.lng();
                 homeEstPickupCoords = { lat: lat, lng: lng };
-                if (homeEstPickupMarker) homeEstPickupMarker.setLatLng([lat, lng]); else homeEstPickupMarker = GoogleMaps.createMarker(homeEstPickupMap, [lat, lng], '📍');
+                if (homeEstPickupMarker) homeEstPickupMarker.setLatLng([lat, lng]); else homeEstPickupMarker = GoogleMaps.createMarker(homeEstPickupMap, [lat, lng], 'pin');
                 const addr = await GoogleMaps.reverseGeocode(lat, lng);
                 if (addr) GoogleMaps.showAddressInInput('homeEstPickup', addr);
             });
@@ -55,7 +55,7 @@ function wireHomeEstMapPickers() {
             homeEstDropoffMap.addListener('click', async function (e) {
                 const lat = e.latLng.lat(), lng = e.latLng.lng();
                 homeEstDropoffCoords = { lat: lat, lng: lng };
-                if (homeEstDropoffMarker) homeEstDropoffMarker.setLatLng([lat, lng]); else homeEstDropoffMarker = GoogleMaps.createMarker(homeEstDropoffMap, [lat, lng], '📍');
+                if (homeEstDropoffMarker) homeEstDropoffMarker.setLatLng([lat, lng]); else homeEstDropoffMarker = GoogleMaps.createMarker(homeEstDropoffMap, [lat, lng], 'pin');
                 const addr = await GoogleMaps.reverseGeocode(lat, lng);
                 if (addr) GoogleMaps.showAddressInInput('homeEstDropoff', addr);
             });

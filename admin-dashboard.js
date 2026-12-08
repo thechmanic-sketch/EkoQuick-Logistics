@@ -2,11 +2,11 @@ let revenueChart = null, ordersChart = null, successChart = null;
 let realtimeStatus = 'connecting';
 
 const EVENT_META = {
-    new_order: { icon: '🆕', title: 'New order received' },
-    accepted: { icon: '✅', title: 'Driver accepted job' },
-    picked_up: { icon: '📦', title: 'Parcel picked up' },
-    delivered: { icon: '🏁', title: 'Order delivered' },
-    cancelled: { icon: '❌', title: 'Order cancelled' },
+    new_order: { icon: '<span class="eq-i" data-icon="new" aria-hidden="true"></span>', title: 'New order received' },
+    accepted: { icon: '<span class="eq-i" data-icon="check-circle" aria-hidden="true"></span>', title: 'Driver accepted job' },
+    picked_up: { icon: '<span class="eq-i" data-icon="package" aria-hidden="true"></span>', title: 'Parcel picked up' },
+    delivered: { icon: '<span class="eq-i" data-icon="flag" aria-hidden="true"></span>', title: 'Order delivered' },
+    cancelled: { icon: '<span class="eq-i" data-icon="x-circle" aria-hidden="true"></span>', title: 'Order cancelled' },
 };
 
 document.addEventListener('DOMContentLoaded', async function () {
@@ -86,7 +86,7 @@ function startOfMonth() {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : '';
+    return v ? v.label : '';
 }
 
 function haversineKm(lat1, lng1, lat2, lng2) {

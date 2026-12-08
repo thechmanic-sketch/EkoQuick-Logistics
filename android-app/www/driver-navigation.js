@@ -120,7 +120,7 @@ async function render() {
     await initMap();
     if (dest.lat && dest.lng) {
         const pos = [dest.lat, dest.lng];
-        if (!destMarker) destMarker = GoogleMaps.createMarker(map, pos, '📍', { title: 'Destination' });
+        if (!destMarker) destMarker = GoogleMaps.createMarker(map, pos, 'pin', { title: 'Destination' });
         else destMarker.setLatLng(pos);
     }
 
@@ -142,7 +142,7 @@ function renderCustomerPanel() {
     const label = job.status === 'to_pickup'
         ? 'Customer: ' + (job.sender_name || '—') + (job.customer_phone ? ' · ' + job.customer_phone : '')
         : 'Recipient: ' + (job.receiver_name || '—') + (job.receiver_phone ? ' · ' + job.receiver_phone : '');
-    panel.innerHTML = escapeHtml(label) + ' <a class="btn btn-blue" style="width:auto; margin-left:8px;" href="chat.html?job=' + job.id + '">💬 Chat</a>';
+    panel.innerHTML = escapeHtml(label) + ' <a class="btn btn-blue" style="width:auto; margin-left:8px;" href="chat.html?job=' + job.id + '"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chat</a>';
     panel.classList.remove('hidden');
 }
 
@@ -384,7 +384,7 @@ function beginTracking() {
                 await initMap();
                 render();
 
-                if (!driverMarker) driverMarker = GoogleMaps.createMarker(map, [lastPos.lat, lastPos.lng], '🚚', { title: 'You' });
+                if (!driverMarker) driverMarker = GoogleMaps.createMarker(map, [lastPos.lat, lastPos.lng], 'truck', { title: 'You' });
                 else driverMarker.setLatLng([lastPos.lat, lastPos.lng]);
                 // Auto-fit the view once when tracking starts, then stop —
                 // calling this on every tick (even with userPannedMap

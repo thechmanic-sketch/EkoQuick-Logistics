@@ -72,7 +72,7 @@ function escapeHtml(s) {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 function formatTime(iso) {
@@ -100,7 +100,7 @@ function populateVehicleFilter() {
     (typeof VEHICLES !== 'undefined' ? VEHICLES : []).forEach(function (v) {
         const opt = document.createElement('option');
         opt.value = v.id;
-        opt.textContent = v.icon + ' ' + v.label;
+        opt.textContent = v.label;
         sel.appendChild(opt);
     });
 }

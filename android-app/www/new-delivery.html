@@ -37,6 +37,7 @@
         .schedule-toggle button.selected { border-color: var(--orange); color: var(--orange); }
     </style>
     <link rel="stylesheet" href="theme.css">
+    <script src="eq-icons.js"></script>
 </head>
 <body>
     <div class="navbar">
@@ -61,9 +62,9 @@
                 <label style="margin-top:10px;" id="pickupLabel">Pickup Address</label>
                 <input class="field-plain" id="pickup" placeholder="e.g. 45 West Street, Durban CBD">
                 <div style="display:flex; gap:8px; margin:6px 0; flex-wrap:wrap;">
-                    <button class="btn btn-outline-blue" id="useMyLocationBtn" style="width:auto;">📍 Use My Location</button>
-                    <button class="btn btn-outline-blue" id="pickMapBtn1" style="width:auto;">📍 Select on Map</button>
-                    <button class="btn btn-outline-blue" id="savedAddrBtn1" style="width:auto;">❤️ Saved Addresses</button>
+                    <button class="btn btn-outline-blue" id="useMyLocationBtn" style="width:auto;"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Use My Location</button>
+                    <button class="btn btn-outline-blue" id="pickMapBtn1" style="width:auto;"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Select on Map</button>
+                    <button class="btn btn-outline-blue" id="savedAddrBtn1" style="width:auto;"><span class="eq-i" data-icon="heart" aria-hidden="true"></span> Saved Addresses</button>
                 </div>
                 <div id="savedAddrList1" class="empty hidden">No saved addresses.</div>
                 <div id="pickupMap" class="mini-map hidden"></div>
@@ -92,8 +93,8 @@
                 <label style="margin-top:10px;" id="dropoffLabel">Delivery Address</label>
                 <input class="field-plain" id="dropoff" placeholder="e.g. 12 Main Road, Pietermaritzburg">
                 <div style="display:flex; gap:8px; margin:6px 0; flex-wrap:wrap;">
-                    <button class="btn btn-outline-blue hidden" id="useMyLocationBtn2" style="width:auto;">📍 Use My Location</button>
-                    <button class="btn btn-outline-blue" id="pickMapBtn2" style="width:auto;">📍 Select on Map</button>
+                    <button class="btn btn-outline-blue hidden" id="useMyLocationBtn2" style="width:auto;"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Use My Location</button>
+                    <button class="btn btn-outline-blue" id="pickMapBtn2" style="width:auto;"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Select on Map</button>
                 </div>
                 <div id="dropoffMap" class="mini-map hidden"></div>
 

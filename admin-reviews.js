@@ -339,7 +339,7 @@ function openComplaintDrawer(complaintId) {
             kv('Resolved Complaints', risk.resolvedComplaints) +
             kv('Last Complaint Date', risk.lastComplaint ? new Date(risk.lastComplaint.created_at).toLocaleDateString('en-ZA') : '—') +
             '<div style="margin-top:6px;"><span class="risk-pill risk-' + risk.risk + '">' +
-                (risk.risk === 'low' ? '🟢 Low Risk' : risk.risk === 'medium' ? '🟡 Medium Risk' : '🔴 High Risk') + '</span></div>'
+                (risk.risk === 'low' ? '<span class="eq-i eq-dot" style="color:#12B76A" data-icon="dot" aria-hidden="true"></span> Low Risk' : risk.risk === 'medium' ? '<span class="eq-i eq-dot" style="color:#FDB022" data-icon="dot" aria-hidden="true"></span> Medium Risk' : '<span class="eq-i eq-dot" style="color:#F04438" data-icon="dot" aria-hidden="true"></span> High Risk') + '</span></div>'
         ) : '') +
 
         '<h3>Customer Information</h3>' +
@@ -433,7 +433,7 @@ function kv(label, value) {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 async function logNote(complaintId, text) {

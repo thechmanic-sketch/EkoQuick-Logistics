@@ -64,6 +64,7 @@
         .faq-item p { color: var(--muted); font-size: 13px; margin: 8px 0 0 0; }
     </style>
     <link rel="stylesheet" href="theme.css">
+    <script src="eq-icons.js"></script>
 </head>
 <body>
     <div class="ticker-bar">
@@ -142,13 +143,13 @@
                     <div>
                         <label>Pickup</label>
                         <input id="estPickup" placeholder="e.g. 12 Musgrave Road, Durban">
-                        <button type="button" class="estimator-map-btn" id="estPickMapBtn">📍 Select on Map</button>
+                        <button type="button" class="estimator-map-btn" id="estPickMapBtn"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Select on Map</button>
                         <div id="estPickupMap" class="estimator-mini-map hidden"></div>
                     </div>
                     <div>
                         <label>Destination</label>
                         <input id="estDropoff" placeholder="e.g. 5 Church St, Pietermaritzburg">
-                        <button type="button" class="estimator-map-btn" id="estPickMapBtn2">📍 Select on Map</button>
+                        <button type="button" class="estimator-map-btn" id="estPickMapBtn2"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Select on Map</button>
                         <div id="estDropoffMap" class="estimator-mini-map hidden"></div>
                     </div>
                     <div>
@@ -191,27 +192,27 @@
             <h2>Price Factors</h2>
             <div class="factor-grid">
                 <div class="factor-item">
-                    <div class="f-icon">📏</div>
+                    <div class="f-icon"><span class="eq-i" data-icon="ruler" aria-hidden="true"></span></div>
                     <h4>Distance</h4>
                     <p>Real driving distance between pickup and destination.</p>
                 </div>
                 <div class="factor-item">
-                    <div class="f-icon">🚚</div>
+                    <div class="f-icon"><span class="eq-i" data-icon="truck" aria-hidden="true"></span></div>
                     <h4>Vehicle</h4>
                     <p>Bigger vehicle, higher base fare and per-km rate.</p>
                 </div>
                 <div class="factor-item">
-                    <div class="f-icon">⏱️</div>
+                    <div class="f-icon"><span class="eq-i" data-icon="timer" aria-hidden="true"></span></div>
                     <h4>Waiting Time</h4>
                     <p>First 10 minutes free, then a small per-minute fee.</p>
                 </div>
                 <div class="factor-item">
-                    <div class="f-icon">🕐</div>
+                    <div class="f-icon"><span class="eq-i" data-icon="clock" aria-hidden="true"></span></div>
                     <h4>Peak Hours</h4>
                     <p>Express jobs during busy periods may take priority queueing.</p>
                 </div>
                 <div class="factor-item">
-                    <div class="f-icon">📦</div>
+                    <div class="f-icon"><span class="eq-i" data-icon="package" aria-hidden="true"></span></div>
                     <h4>Parcel Size</h4>
                     <p>Larger or heavier items need a larger vehicle class.</p>
                 </div>

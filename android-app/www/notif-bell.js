@@ -30,7 +30,7 @@ const NotifBell = (function () {
         const wrap = document.createElement('div');
         wrap.style.position = 'relative';
         wrap.innerHTML =
-            '<button class="cmd-bell-btn" id="bellBtn" type="button" aria-label="Notifications">🔔<span class="cmd-bell-count hidden" id="bellCount">0</span></button>' +
+            '<button class="cmd-bell-btn" id="bellBtn" type="button" aria-label="Notifications"><span class="eq-i" data-icon="bell" aria-hidden="true"></span><span class="cmd-bell-count hidden" id="bellCount">0</span></button>' +
             '<div class="cmd-notif-panel" id="notifPanel"></div>';
         header.insertBefore(wrap, header.firstChild);
         return { btn: wrap.querySelector('#bellBtn'), count: wrap.querySelector('#bellCount'), panel: wrap.querySelector('#notifPanel') };

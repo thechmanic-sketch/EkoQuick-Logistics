@@ -67,7 +67,7 @@ function computeEta(job) {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (v) { return v.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 document.addEventListener('DOMContentLoaded', async function () {
@@ -156,18 +156,18 @@ document.addEventListener('DOMContentLoaded', async function () {
         await initMap();
         if (job.pickup_lat && job.pickup_lng) {
             const pos = [job.pickup_lat, job.pickup_lng];
-            if (!pickupMarker) pickupMarker = GoogleMaps.createMarker(map, pos, '📦', { title: 'Pickup' }).bindPopup('Pickup');
+            if (!pickupMarker) pickupMarker = GoogleMaps.createMarker(map, pos, 'package', { title: 'Pickup' }).bindPopup('Pickup');
             else pickupMarker.setLatLng(pos);
         }
         if (job.dropoff_lat && job.dropoff_lng) {
             const pos = [job.dropoff_lat, job.dropoff_lng];
-            if (!dropoffMarker) dropoffMarker = GoogleMaps.createMarker(map, pos, '🏁', { title: 'Drop-off' }).bindPopup('Drop-off');
+            if (!dropoffMarker) dropoffMarker = GoogleMaps.createMarker(map, pos, 'flag', { title: 'Drop-off' }).bindPopup('Drop-off');
             else dropoffMarker.setLatLng(pos);
         }
         if (job.driver_lat && job.driver_lng) {
             document.getElementById('trackNote').classList.add('hidden');
             const pos = [job.driver_lat, job.driver_lng];
-            if (!driverMarker) driverMarker = GoogleMaps.createMarker(map, pos, '🚚', { title: 'Driver' });
+            if (!driverMarker) driverMarker = GoogleMaps.createMarker(map, pos, 'truck', { title: 'Driver' });
             else driverMarker.setLatLng(pos);
             refreshRoute(job);
         } else {

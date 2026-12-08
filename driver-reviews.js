@@ -110,7 +110,7 @@ function renderBadges() {
     ];
 
     document.getElementById('badgeGrid').innerHTML = badges.map(function (b) {
-        return '<div class="badge-card ' + (b.earned ? 'earned' : 'locked') + '">' + (b.earned ? '🏆' : '🔒') + '<div style="margin-top:6px;">' + b.label + '</div></div>';
+        return '<div class="badge-card ' + (b.earned ? 'earned' : 'locked') + '">' + (b.earned ? '<span class="eq-i" data-icon="trophy" aria-hidden="true"></span>' : '<span class="eq-i" data-icon="lock" aria-hidden="true"></span>') + '<div style="margin-top:6px;">' + b.label + '</div></div>';
     }).join('');
 }
 
@@ -129,7 +129,7 @@ function renderImprovement() {
     if (parcelAvg !== null && parcelAvg < 4) issues.push('Parcel Handling ratings average ' + parcelAvg.toFixed(1) + '/5 — below target.');
 
     document.getElementById('improvementArea').innerHTML = issues.length
-        ? issues.map(function (i) { return '<div class="meta">⚠️ ' + escapeHtml(i) + '</div>'; }).join('')
+        ? issues.map(function (i) { return '<div class="meta"><span class="eq-i" data-icon="warning" aria-hidden="true"></span> ' + escapeHtml(i) + '</div>'; }).join('')
         : '<div class="empty">No areas of concern detected from your recent deliveries.</div>';
 }
 

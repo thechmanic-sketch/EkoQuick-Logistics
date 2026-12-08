@@ -60,7 +60,7 @@ function formatTime(iso) { return iso ? new Date(iso).toLocaleString('en-ZA', { 
 function money(n) { return 'R' + (Number(n) || 0).toLocaleString(undefined, { maximumFractionDigits: 2 }); }
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
@@ -155,7 +155,7 @@ async function saveDefaultRate() {
 function populateVehicleClassRows() {
     const el = document.getElementById('vehicleClassRows');
     el.innerHTML = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).map(function (v) {
-        return '<div class="vehicle-comm-row"><span class="name">' + v.icon + ' ' + v.label + '</span>' +
+        return '<div class="vehicle-comm-row"><span class="name">' + v.label + '</span>' +
             '<input class="field-plain" type="number" min="0" max="100" placeholder="Default" style="width:100px;" data-vehicle="' + v.id + '" id="vehicleRate-' + v.id + '"> %</div>';
     }).join('');
 }

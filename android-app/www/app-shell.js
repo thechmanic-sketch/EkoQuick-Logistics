@@ -10,11 +10,11 @@
     }
 
     var TABS = [
-        { icon: '🏠', label: 'Home', href: 'dashboard.html', match: ['dashboard.html', 'index.html', ''], authRequired: true },
-        { icon: '🛒', label: 'Store', href: 'store.html', match: ['store.html', 'cart.html'], authRequired: false },
-        { icon: '📦', label: 'Orders', href: 'my-orders.html', match: ['my-orders.html', 'live-tracking.html', 'new-delivery.html'], authRequired: true },
-        { icon: '💬', label: 'Chat', href: 'chat-list.html', match: ['chat-list.html', 'chat.html'], authRequired: true },
-        { icon: '👤', label: 'Profile', href: 'profile-settings.html', match: ['profile-settings.html', 'notifications.html', 'saved-addresses.html', 'payments.html'], authRequired: true },
+        { icon: '<span class="eq-i" data-icon="home" aria-hidden="true"></span>', label: 'Home', href: 'dashboard.html', match: ['dashboard.html', 'index.html', ''], authRequired: true },
+        { icon: '<span class="eq-i" data-icon="cart" aria-hidden="true"></span>', label: 'Store', href: 'store.html', match: ['store.html', 'cart.html'], authRequired: false },
+        { icon: '<span class="eq-i" data-icon="package" aria-hidden="true"></span>', label: 'Orders', href: 'my-orders.html', match: ['my-orders.html', 'live-tracking.html', 'new-delivery.html'], authRequired: true },
+        { icon: '<span class="eq-i" data-icon="chat" aria-hidden="true"></span>', label: 'Chat', href: 'chat-list.html', match: ['chat-list.html', 'chat.html'], authRequired: true },
+        { icon: '<span class="eq-i" data-icon="user" aria-hidden="true"></span>', label: 'Profile', href: 'profile-settings.html', match: ['profile-settings.html', 'notifications.html', 'saved-addresses.html', 'payments.html'], authRequired: true },
     ];
 
     var FAB_PAGES = ['dashboard.html', 'my-orders.html', 'index.html', ''];
@@ -64,7 +64,7 @@
             fab.className = 'eq-fab show';
             fab.href = 'new-delivery.html';
             fab.setAttribute('aria-label', 'Book a delivery');
-            fab.textContent = '📦';
+            fab.innerHTML = '<span class="eq-i" data-icon="package" aria-hidden="true"></span>';
             fab.addEventListener('click', function (e) { goWithAuthGate('new-delivery.html', e); });
             document.body.appendChild(fab);
         }

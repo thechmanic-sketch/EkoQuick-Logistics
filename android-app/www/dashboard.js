@@ -135,7 +135,7 @@ async function renderChatUnreadBadge() {
 
 function vehicleLabel(id) {
     const v = (typeof VEHICLES !== 'undefined' ? VEHICLES : []).find(function (x) { return x.id === id; });
-    return v ? v.icon + ' ' + v.label : (id || '—');
+    return v ? v.label : (id || '—');
 }
 
 function activeJobs() {
@@ -216,7 +216,7 @@ function renderActiveDeliveries() {
                 (job.collection_code || job.delivery_code ? renderCodesBox(job) : '') +
                 '<div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">' +
                     (job.status === 'to_pickup' || job.status === 'to_dropoff' ? '<a class="btn btn-outline-blue" style="width:auto;" href="live-tracking.html?job=' + job.id + '">Live Track</a>' : '') +
-                    (driver ? '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + job.id + '">💬 Chat</a>' : '') +
+                    (driver ? '<a class="btn btn-blue" style="width:auto;" href="chat.html?job=' + job.id + '"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chat</a>' : '') +
                     (driverWaLink ? '<a class="btn btn-outline-blue" style="width:auto;" target="_blank" href="' + driverWaLink + '">WhatsApp Driver</a>' : '') +
                     '<a class="btn btn-outline-blue" style="width:auto;" target="_blank" href="https://wa.me/27676659966?text=' + encodeURIComponent('Hi Ekoquick, question about order ' + job.id.slice(0, 8) + '.') + '">Contact Support</a>' +
                 '</div>' +

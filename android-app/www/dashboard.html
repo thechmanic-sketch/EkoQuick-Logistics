@@ -57,13 +57,14 @@
         html.eq-native #dashboardStoreQuickAction { display: none; }
     </style>
     <link rel="stylesheet" href="theme.css">
+    <script src="eq-icons.js"></script>
 </head>
 <body>
     <div class="navbar">
         <div class="brand">Eko<span>quick</span></div>
         <div class="navbar-right">
             <div class="dropdown">
-                <button class="bell-btn" id="bellBtn">🔔<span class="bell-count hidden" id="bellCount">0</span></button>
+                <button class="bell-btn" id="bellBtn"><span class="eq-i" data-icon="bell" aria-hidden="true"></span><span class="bell-count hidden" id="bellCount">0</span></button>
                 <div class="dropdown-panel" id="notifPanel"><div class="empty">No notifications.</div></div>
             </div>
             <div class="dropdown">
@@ -108,16 +109,16 @@
         <div class="card">
             <h2>Quick Actions</h2>
             <div class="quick-actions">
-                <a class="quick-action" id="dashboardStoreQuickAction" href="store.html" style="grid-column: 1 / -1; background: var(--orange); color: #FFFFFF; font-weight: 700; border-color: var(--orange);">🛒 Shop Ekoquick Store</a>
-                <a class="quick-action" href="new-delivery.html">📦 Book Delivery</a>
-                <a class="quick-action" href="new-delivery.html?mode=pickup">🛍️ Request a Pickup</a>
-                <a class="quick-action disabled" id="trackAction" href="#">📍 Track Delivery</a>
-                <a class="quick-action" id="viewOrdersAction" href="my-orders.html">📋 View Orders</a>
-                <a class="quick-action" href="saved-addresses.html">❤️ Saved Addresses</a>
-                <a class="quick-action" href="payments.html">💳 Payments</a>
-                <a class="quick-action" id="supportAction" href="support.html">🎫 Support</a>
-                <a class="quick-action" href="chat-list.html">💬 Chats <span id="chatUnreadBadge" class="hidden" style="background:var(--orange); color:#FFFFFF; border-radius:8px; padding:0 5px; font-size:10px;"></span></a>
-                <a class="quick-action" href="notifications.html">🔔 Notifications</a>
+                <a class="quick-action" id="dashboardStoreQuickAction" href="store.html" style="grid-column: 1 / -1; background: var(--orange); color: #FFFFFF; font-weight: 700; border-color: var(--orange);"><span class="eq-i" data-icon="cart" aria-hidden="true"></span> Shop Ekoquick Store</a>
+                <a class="quick-action" href="new-delivery.html"><span class="eq-i" data-icon="package" aria-hidden="true"></span> Book Delivery</a>
+                <a class="quick-action" href="new-delivery.html?mode=pickup"><span class="eq-i" data-icon="shopping" aria-hidden="true"></span> Request a Pickup</a>
+                <a class="quick-action disabled" id="trackAction" href="#"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Track Delivery</a>
+                <a class="quick-action" id="viewOrdersAction" href="my-orders.html"><span class="eq-i" data-icon="clipboard" aria-hidden="true"></span> View Orders</a>
+                <a class="quick-action" href="saved-addresses.html"><span class="eq-i" data-icon="heart" aria-hidden="true"></span> Saved Addresses</a>
+                <a class="quick-action" href="payments.html"><span class="eq-i" data-icon="card" aria-hidden="true"></span> Payments</a>
+                <a class="quick-action" id="supportAction" href="support.html"><span class="eq-i" data-icon="ticket" aria-hidden="true"></span> Support</a>
+                <a class="quick-action" href="chat-list.html"><span class="eq-i" data-icon="chat" aria-hidden="true"></span> Chats <span id="chatUnreadBadge" class="hidden" style="background:var(--orange); color:#FFFFFF; border-radius:8px; padding:0 5px; font-size:10px;"></span></a>
+                <a class="quick-action" href="notifications.html"><span class="eq-i" data-icon="bell" aria-hidden="true"></span> Notifications</a>
             </div>
         </div>
 

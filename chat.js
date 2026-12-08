@@ -144,8 +144,8 @@ function vehicleLabel(id) {
 async function loadSettings() {
     const { data } = await supabase.from('chat_participant_settings').select('*').eq('room_id', room.id).eq('user_id', currentUser.id).single();
     if (data) settings = data;
-    document.getElementById('muteBtn').textContent = settings.muted ? '🔔 Unmute' : '🔕 Mute';
-    document.getElementById('archiveBtn').textContent = settings.archived ? '📤 Unarchive' : '📥 Archive';
+    document.getElementById('muteBtn').innerHTML = settings.muted ? '<span class="eq-i" data-icon="bell" aria-hidden="true"></span> Unmute' : '<span class="eq-i" data-icon="bell-off" aria-hidden="true"></span> Mute';
+    document.getElementById('archiveBtn').innerHTML = settings.archived ? '<span class="eq-i" data-icon="unarchive" aria-hidden="true"></span> Unarchive' : '<span class="eq-i" data-icon="archive" aria-hidden="true"></span> Archive';
     if (settings.wallpaper) document.getElementById('messageArea').style.backgroundImage = 'url(' + settings.wallpaper + ')';
 }
 
@@ -159,7 +159,7 @@ async function checkBlocked() {
     document.getElementById('blockedNote').textContent = adminMuted ? 'You have been muted by an administrator in this conversation.' : 'Messaging is unavailable in this conversation.';
     document.getElementById('blockedNote').classList.toggle('hidden', !isBlocked);
     document.getElementById('chatBottom').classList.toggle('hidden', isBlocked);
-    document.getElementById('blockBtn').textContent = iBlockedThem ? '✅ Unblock' : '🚫 Block';
+    document.getElementById('blockBtn').innerHTML = iBlockedThem ? '<span class="eq-i" data-icon="check-circle" aria-hidden="true"></span> Unblock' : '<span class="eq-i" data-icon="block" aria-hidden="true"></span> Block';
 }
 
 function renderQuickReplies() {
@@ -197,7 +197,7 @@ function wireUi() {
     if (myRole === 'driver') {
         const escalateBtn = document.getElementById('escalateBtn');
         escalateBtn.classList.remove('hidden');
-        escalateBtn.textContent = room.escalated ? '✅ Admin Assistance Requested' : '🆘 Request Admin Assistance';
+        escalateBtn.innerHTML = room.escalated ? '<span class="eq-i" data-icon="check-circle" aria-hidden="true"></span> Admin Assistance Requested' : '<span class="eq-i" data-icon="sos" aria-hidden="true"></span> Request Admin Assistance';
         escalateBtn.addEventListener('click', requestAdminAssistance);
     }
 
@@ -249,8 +249,8 @@ function wireUi() {
 async function saveSettings(patch) {
     settings = Object.assign(settings, patch);
     await supabase.from('chat_participant_settings').upsert({ room_id: room.id, user_id: currentUser.id, ...settings, updated_at: new Date().toISOString() });
-    document.getElementById('muteBtn').textContent = settings.muted ? '🔔 Unmute' : '🔕 Mute';
-    document.getElementById('archiveBtn').textContent = settings.archived ? '📤 Unarchive' : '📥 Archive';
+    document.getElementById('muteBtn').innerHTML = settings.muted ? '<span class="eq-i" data-icon="bell" aria-hidden="true"></span> Unmute' : '<span class="eq-i" data-icon="bell-off" aria-hidden="true"></span> Mute';
+    document.getElementById('archiveBtn').innerHTML = settings.archived ? '<span class="eq-i" data-icon="unarchive" aria-hidden="true"></span> Unarchive' : '<span class="eq-i" data-icon="archive" aria-hidden="true"></span> Archive';
     document.getElementById('menuPanel').classList.remove('open');
 }
 
@@ -260,7 +260,7 @@ async function requestAdminAssistance() {
     await supabase.from('chat_rooms').update({ escalated: true }).eq('id', room.id);
     room.escalated = true;
     await supabase.from('chat_messages').insert({ room_id: room.id, sender_type: 'system', message: 'Admin assistance requested.', message_type: 'system' });
-    document.getElementById('escalateBtn').textContent = '✅ Admin Assistance Requested';
+    document.getElementById('escalateBtn').innerHTML = '<span class="eq-i" data-icon="check-circle" aria-hidden="true"></span> Admin Assistance Requested';
     document.getElementById('menuPanel').classList.remove('open');
 }
 
@@ -360,7 +360,7 @@ function renderMessages() {
         } else if (m.message_type === 'voice') {
             body = '<div class="voice-player"><audio controls src="' + escapeHtml(m.voice_url) + '" style="max-width:180px; height:32px;"></audio><span>' + Math.round(m.voice_duration_seconds || 0) + 's</span></div>';
         } else if (m.message_type === 'location') {
-            body = '<div class="location-card">📍 Shared location<div class="mini-loc-map" id="locmap-' + m.id + '" data-lat="' + m.location_lat + '" data-lng="' + m.location_lng + '"></div></div>';
+            body = '<div class="location-card"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Shared location<div class="mini-loc-map" id="locmap-' + m.id + '" data-lat="' + m.location_lat + '" data-lng="' + m.location_lng + '"></div></div>';
         } else {
             body = escapeHtml(m.message || '') + (m.deleted ? ' <i>(deleted)</i>' : '');
         }
@@ -400,7 +400,7 @@ function renderMessages() {
             el._rendered = true;
             const lat = parseFloat(el.dataset.lat), lng = parseFloat(el.dataset.lng);
             const map = await GoogleMaps.createMap('locmap-' + m.id, [lat, lng], 14);
-            GoogleMaps.createMarker(map, [lat, lng], '📍');
+            GoogleMaps.createMarker(map, [lat, lng], 'pin');
         }
     });
 }
@@ -410,7 +410,8 @@ function renderPinnedBar() {
     const bar = document.getElementById('pinnedBar');
     if (!pinned.length) { bar.classList.remove('show'); return; }
     const last = pinned[pinned.length - 1];
-    bar.textContent = '📌 ' + (last.message || '[attachment]').slice(0, 60);
+    bar.textContent = ' ' + (last.message || '[attachment]').slice(0, 60);
+        bar.insertAdjacentHTML('afterbegin', '<span class="eq-i" data-icon="pushpin" aria-hidden="true"></span>');
     bar.classList.add('show');
     bar.onclick = function () {
         const row = document.querySelector('.msg-row[data-id="' + last.id + '"]');
