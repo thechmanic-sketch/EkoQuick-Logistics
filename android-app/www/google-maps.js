@@ -73,7 +73,10 @@ const GoogleMaps = (function () {
     async function reverseGeocode(lat, lng) {
         try { await load(); } catch (err) { return null; }
         return new Promise(function (resolve) {
+            // never leave the button stuck on "Locating..." if Google doesn't answer
+            var timer = setTimeout(function () { resolve(null); }, 10000);
             geocoder.geocode({ location: { lat: lat, lng: lng } }, function (results, status) {
+                clearTimeout(timer);
                 if (status === 'OK' && results && results[0]) resolve(results[0].formatted_address);
                 else resolve(null);
             });
