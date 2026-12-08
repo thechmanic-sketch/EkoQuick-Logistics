@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 async function loadCart() {
     var { data: items } = await supabase
         .from('cart_items')
-        .select('*, products(*, profiles:supplier_id(full_name), supplier_details(business_name))')
+        .select('*, products(*, profiles:supplier_id(full_name))')
         .eq('customer_id', cartCurrentUser.id);
 
     cartData = items || [];
@@ -36,7 +36,7 @@ async function loadCart() {
 
     container.innerHTML = cartData.map(function (item) {
         var p = item.products;
-        var supplierName = (p.supplier_details && p.supplier_details.business_name) || 'Supplier';
+        var supplierName = (p.profiles && p.profiles.full_name) || 'Supplier';
         return '<div class="cart-item" data-cart-id="' + item.id + '">' +
             '<img src="' + (p.photo_url || '') + '" onerror="this.style.background=\'var(--ink-2)\'">' +
             '<div class="ci-info">' +

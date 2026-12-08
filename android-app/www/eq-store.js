@@ -17,7 +17,7 @@
         return {
             id: p.id, isDemo: false, raw: p,
             title: p.title, price: Number(p.price), description: p.description || '',
-            supplier: (p.supplier_details && p.supplier_details.business_name) || 'EkoQuick Supplier',
+            supplier: (p.profiles && p.profiles.full_name) || 'EkoQuick Supplier',
             area: 'Durban', eta: null, category: p.category || 'Store', rating: null,
             photo_url: p.photo_url || '',
         };

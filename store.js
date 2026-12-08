@@ -41,7 +41,7 @@ async function loadStoreProducts() {
         if (typeof supabase !== 'undefined') {
             const res = await EQStore.withTimeout(supabase
                 .from('products')
-                .select('*, supplier_details:supplier_id(business_name)')
+                .select('*, profiles:supplier_id(full_name)')
                 .eq('approval_status', 'approved')
                 .eq('active', true)
                 .gt('stock_count', 0)
