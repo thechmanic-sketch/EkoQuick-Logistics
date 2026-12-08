@@ -23,15 +23,20 @@ const GeoPermission = (function () {
         );
     }
 
+    // Quick network-based fix first; if the phone can't give one (indoors,
+    // Wi-Fi scanning off, app just opened) retry once with GPS and more time.
     function request() {
-        return new Promise(function (resolve, reject) {
-            if (!navigator.geolocation) { reject(new Error('unsupported')); return; }
-            navigator.geolocation.getCurrentPosition(
-                function (pos) { resolve(pos); },
-                function (err) { reject(err); },
-                { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
-            );
-        });
+        function once(opts) {
+            return new Promise(function (resolve, reject) {
+                navigator.geolocation.getCurrentPosition(resolve, reject, opts);
+            });
+        }
+        if (!navigator.geolocation) return Promise.reject(new Error('unsupported'));
+        return once({ enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 })
+            .catch(function (err) {
+                if (err && err.code === 1) throw err; // permission denied: don't retry
+                return once({ enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+            });
     }
 
     // Shows a dismissible-once-enabled banner at the top of containerEl

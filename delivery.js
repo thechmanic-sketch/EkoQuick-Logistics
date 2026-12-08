@@ -207,7 +207,14 @@ async function useMyLocation(fieldId) {
         if (addr) GoogleMaps.showAddressInInput(fieldId, addr);
         else alert('Could not resolve an address for your location — try Select on Map instead.');
     } catch (err) {
-        alert('Could not get your location. Check that location access is allowed for this site in your browser settings.');
+        const inApp = document.documentElement.classList.contains('eq-native');
+        if (err && err.code === 1) {
+            alert(inApp
+                ? 'EkoQuick isn’t allowed to use your location. Open your phone Settings → Apps → EkoQuick → Permissions → Location, choose “Allow while using the app”, then try again.'
+                : 'Location is blocked for this site. Allow location in your browser settings, then try again.');
+        } else {
+            alert('We couldn’t find you. Make sure your phone’s Location (GPS) is switched on and try again, or use Select on Map.');
+        }
     } finally {
         btn.disabled = false;
         btn.innerHTML = '<span class="eq-i" data-icon="pin" aria-hidden="true"></span> Use My Location';

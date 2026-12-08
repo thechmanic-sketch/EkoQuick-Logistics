@@ -5,16 +5,16 @@
     <style>html{background:#FAFAF7}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekoquick — Dashboard</title>
-    <link rel="stylesheet" href="auth.css?v=20261208f">
-    <link rel="stylesheet" href="app.css?v=20261208f">
-    <link rel="stylesheet" href="app-shell.css?v=20261208f">
-    <link rel="stylesheet" href="support-widget.css?v=20261208f">
-    <script src="transitions.js?v=20261208f"></script>
-    <script src="eq-loader.js?v=20261208f"></script>
-    <script src="notif-sound.js?v=20261208f"></script>
-    <script src="notif-bell.js?v=20261208f"></script>
-    <script src="geo-permission.js?v=20261208f"></script>
-    <script src="app-nav.js?v=20261208f"></script>
+    <link rel="stylesheet" href="auth.css?v=20261208g">
+    <link rel="stylesheet" href="app.css?v=20261208g">
+    <link rel="stylesheet" href="app-shell.css?v=20261208g">
+    <link rel="stylesheet" href="support-widget.css?v=20261208g">
+    <script src="transitions.js?v=20261208g"></script>
+    <script src="eq-loader.js?v=20261208g"></script>
+    <script src="notif-sound.js?v=20261208g"></script>
+    <script src="notif-bell.js?v=20261208g"></script>
+    <script src="geo-permission.js?v=20261208g"></script>
+    <script src="app-nav.js?v=20261208g"></script>
     <style>
         .navbar-right { display: flex; align-items: center; gap: 10px; }
         .bell-btn { position: relative; background: transparent; border: 1px solid var(--line); color: var(--paper); width: 34px; height: 34px; cursor: pointer; }
@@ -54,11 +54,10 @@
         .eq-shop-hero .esh-tag { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
         .eq-shop-hero .esh-title { font-family: var(--font-stencil, var(--font-mono)); font-weight: 900; text-transform: uppercase; font-size: 22px; color: var(--ink); line-height: 1.1; margin-top: 4px; }
         .eq-shop-hero .esh-cta { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink); background: rgba(255, 255, 255, 0.12); padding: 6px 12px; border-radius: 20px; }
-        html.eq-native .eq-shop-hero { display: block; }
-        html.eq-native #dashboardStoreQuickAction { display: none; }
+        #dashboardStoreQuickAction { display: none; }
     </style>
-    <link rel="stylesheet" href="theme.css?v=20261208f">
-    <script src="eq-icons.js?v=20261208f"></script>
+    <link rel="stylesheet" href="theme.css?v=20261208g">
+    <script src="eq-icons.js?v=20261208g"></script>
 </head>
 <body>
     <div class="navbar">
@@ -85,11 +84,29 @@
     </div>
 
     <div class="page-wrap">
-        <a class="eq-shop-hero" href="store.html">
-            <div class="esh-tag">Durban Pilot · New</div>
-            <div class="esh-title">Shop local.<br>We deliver.</div>
-            <div class="esh-cta">Browse Store →</div>
-        </a>
+        <div class="eq-dash-svcs">
+            <a class="eq-dash-svc" href="store.html" style="--b: url('img/banner/food.jpg')">
+                <span class="eds-tag">EkoQuick Store</span>
+                <span class="eds-title">Shop local</span>
+                <span class="eds-cta">Shop now →</span>
+            </a>
+            <a class="eq-dash-svc eq-dash-svc--send" href="new-delivery.html" style="--b: url('img/banner/parcel.jpg')">
+                <span class="eds-tag">Parcel delivery</span>
+                <span class="eds-title">Send a parcel</span>
+                <span class="eds-cta">From R25 →</span>
+            </a>
+        </div>
+
+        <div class="eq-dash-cats">
+            <div class="edc-head"><h2>Shop by category</h2><a href="store.html">See all</a></div>
+            <div class="edc-row">
+                <a href="store.html?c=Food"><img src="img/cats/food.jpg" alt="" loading="lazy"><span>Food</span></a>
+                <a href="store.html?c=Tech"><img src="img/cats/tech.jpg" alt="" loading="lazy"><span>Tech</span></a>
+                <a href="store.html?c=Fashion"><img src="img/cats/fashion.jpg" alt="" loading="lazy"><span>Fashion</span></a>
+                <a href="store.html?c=Beauty"><img src="img/cats/beauty.jpg" alt="" loading="lazy"><span>Beauty</span></a>
+                <a href="store.html?c=Gifts"><img src="img/cats/gifts.jpg" alt="" loading="lazy"><span>Gifts</span></a>
+            </div>
+        </div>
 
         <div class="card">
             <h2 id="welcomeText">Welcome back!</h2>
@@ -129,16 +146,25 @@
             <button class="btn btn-outline-blue" id="showAllOrdersBtn" style="margin-top:8px; display:none;">Show all orders</button>
         </div>
 
+        <div class="eq-dash-promos">
+            <a class="eq-dash-promo" href="become-a-driver.html" style="--b: url('img/banner/driver.jpg')">
+                <span class="eds-tag">Drive with us</span><span class="eds-title">Earn on your own hours</span>
+            </a>
+            <a class="eq-dash-promo" href="for-business.html" style="--b: url('img/banner/business.jpg')">
+                <span class="eds-tag">For business</span><span class="eds-title">Same-day deliveries for your shop</span>
+            </a>
+        </div>
+
         <div class="card">
             <h2>Recent Activity</h2>
             <div id="activityTimeline"><div class="empty">No activity yet.</div></div>
         </div>
     </div>
 
-    <script src="vendor/supabase.js?v=20261208f"></script>
-    <script src="config.js?v=20261208f"></script>
-    <script src="dashboard.js?v=20261208f"></script>
-    <script src="support-widget.js?v=20261208f"></script>
-    <script src="app-shell.js?v=20261208f"></script>
+    <script src="vendor/supabase.js?v=20261208g"></script>
+    <script src="config.js?v=20261208g"></script>
+    <script src="dashboard.js?v=20261208g"></script>
+    <script src="support-widget.js?v=20261208g"></script>
+    <script src="app-shell.js?v=20261208g"></script>
 </body>
 </html>
