@@ -252,7 +252,7 @@ function renderRecentOrders() {
         });
     }
 
-    if (!allJobs.length) { el.innerHTML = '<div class="empty">No deliveries yet. Create your first one!</div>'; showAllBtn.style.display = 'none'; return; }
+    if (!allJobs.length) { el.innerHTML = '<div class="empty"><div class="eq-empty-art"><img src="img/empty/orders.jpg" alt="" width="160" height="160" loading="lazy"><b>No deliveries yet</b><p>Send your first parcel and follow it live from here.</p><a class="eq-empty-btn" href="new-delivery.html">Send a parcel</a></div></div>'; showAllBtn.style.display = 'none'; return; }
     if (!list.length) { el.innerHTML = '<div class="empty">No orders match your search.</div>'; showAllBtn.style.display = 'none'; return; }
 
     showAllBtn.style.display = list.length > 5 ? 'block' : 'none';

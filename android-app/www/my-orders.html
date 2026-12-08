@@ -5,14 +5,15 @@
     <style>html{background:#FAFAF7}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ekoquick — My Orders</title>
-    <link rel="stylesheet" href="auth.css?v=20261208b">
-    <link rel="stylesheet" href="app.css?v=20261208b">
-    <link rel="stylesheet" href="app-shell.css?v=20261208b">
-    <link rel="stylesheet" href="support-widget.css?v=20261208b">
-    <script src="transitions.js?v=20261208b"></script>
-    <script src="notif-sound.js?v=20261208b"></script>
-    <script src="notif-bell.js?v=20261208b"></script>
-    <script src="app-nav.js?v=20261208b"></script>
+    <link rel="stylesheet" href="auth.css?v=20261208c">
+    <link rel="stylesheet" href="app.css?v=20261208c">
+    <link rel="stylesheet" href="app-shell.css?v=20261208c">
+    <link rel="stylesheet" href="support-widget.css?v=20261208c">
+    <script src="transitions.js?v=20261208c"></script>
+    <script src="eq-loader.js?v=20261208c"></script>
+    <script src="notif-sound.js?v=20261208c"></script>
+    <script src="notif-bell.js?v=20261208c"></script>
+    <script src="app-nav.js?v=20261208c"></script>
     <style>
         table.orders-table { width: 100%; border-collapse: collapse; font-size: 13px; }
         table.orders-table th, table.orders-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
@@ -44,8 +45,8 @@
         html.eq-native .eq-orders-list { display: flex; }
         html.eq-native .table-scroll { display: none; }
     </style>
-    <link rel="stylesheet" href="theme.css?v=20261208b">
-    <script src="eq-icons.js?v=20261208b"></script>
+    <link rel="stylesheet" href="theme.css?v=20261208c">
+    <script src="eq-icons.js?v=20261208c"></script>
 </head>
 <body>
     <div class="navbar">
@@ -86,17 +87,15 @@
                 </table>
             </div>
             <div class="empty hidden" id="emptyState">
-                No orders found.
-                <div style="margin-top:8px;">Book your first delivery.</div>
-                <a class="btn btn-blue" href="new-delivery.html" style="display:block; text-align:center; margin-top:10px;">Book Delivery</a>
+                <div class="eq-empty-art"><img src="img/empty/orders.jpg" alt="" width="160" height="160" loading="lazy"><b>No orders yet</b><p>Shop a local store or send a parcel, and your orders will show up here.</p><a class="eq-empty-btn" href="store.html">Start shopping</a></div>
             </div>
         </div>
     </div>
 
-    <script src="vendor/supabase.js?v=20261208b"></script>
-    <script src="config.js?v=20261208b"></script>
-    <script src="my-orders.js?v=20261208b"></script>
-    <script src="support-widget.js?v=20261208b"></script>
-    <script src="app-shell.js?v=20261208b"></script>
+    <script src="vendor/supabase.js?v=20261208c"></script>
+    <script src="config.js?v=20261208c"></script>
+    <script src="my-orders.js?v=20261208c"></script>
+    <script src="support-widget.js?v=20261208c"></script>
+    <script src="app-shell.js?v=20261208c"></script>
 </body>
 </html>

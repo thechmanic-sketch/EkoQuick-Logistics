@@ -508,3 +508,21 @@ body.eq-overlay-open .support-balloon { display: none !important; }
     .eq-svc-cta { padding: 9px 14px; font-size: 13px; width: 100%; justify-content: center; box-sizing: border-box; }
 }
 @media (max-width: 600px) { .eq-hero--services { padding-bottom: 84px; } }
+
+/* ---------- Store categories as photo tiles ---------- */
+#storeChipRow { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 8px; scrollbar-width: none; flex-wrap: nowrap; }
+#storeChipRow::-webkit-scrollbar { display: none; }
+.eq-chip.eq-cat-tile {
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    width: 82px; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important;
+    font-weight: 700; font-size: 13px; color: var(--eq-text); cursor: pointer;
+}
+.eq-cat-tile img, .eq-cat-tile .eq-cat-ic {
+    width: 76px; height: 76px; border-radius: 22px; object-fit: cover; display: grid; place-items: center;
+    background: var(--eq-green-50, #ECFDF3); color: var(--eq-green-700, #027A48);
+    box-shadow: 0 0 0 2px transparent, 0 4px 12px rgba(16,24,40,.08); transition: box-shadow .2s ease, transform .2s ease;
+}
+.eq-cat-tile:hover img, .eq-cat-tile:hover .eq-cat-ic { transform: translateY(-2px); }
+.eq-cat-tile.on img, .eq-cat-tile.on .eq-cat-ic { box-shadow: 0 0 0 3px var(--eq-orange, #FF6A2B), 0 6px 16px rgba(255,106,43,.25); }
+.eq-cat-tile.on .eq-cat-name { color: var(--eq-orange, #E2541B); }
+.eq-chip.eq-cat-tile.on::after { display: none !important; }
