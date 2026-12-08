@@ -195,16 +195,15 @@ const GoogleMaps = (function () {
         if (!google.maps.places.PlaceAutocompleteElement) {
             throw new Error('PlaceAutocompleteElement unavailable — check Places API (New) is enabled for this key');
         }
-        const acOptions = { componentRestrictions: { country: 'za' } };
-        // Bias toward specific addresses (street/premise level), not just
-        // cities/suburbs/landmarks, which is all the element suggests by
-        // default with no type filter set. Callers that only need
-        // area-level input (e.g. a price estimator) can pass
-        // { includedPrimaryTypes: [] } to drop this filter entirely, or
-        // their own list of types.
-        if (!options || !('includedPrimaryTypes' in options)) {
-            acOptions.includedPrimaryTypes = ['street_address', 'route', 'premise', 'subpremise'];
-        } else if (options.includedPrimaryTypes && options.includedPrimaryTypes.length) {
+        // Everything in South Africa: street addresses AND businesses,
+        // shops, malls, dealerships, schools ("CMH Nissan Pinetown").
+        // Results lean toward KZN (50 km around Durban) without excluding
+        // anywhere else. Callers can still pass their own includedPrimaryTypes.
+        const acOptions = {
+            componentRestrictions: { country: 'za' },
+            locationBias: { center: { lat: -29.8587, lng: 31.0218 }, radius: 50000 },
+        };
+        if (options && options.includedPrimaryTypes && options.includedPrimaryTypes.length) {
             acOptions.includedPrimaryTypes = options.includedPrimaryTypes;
         }
         const autocompleteEl = new google.maps.places.PlaceAutocompleteElement(acOptions);
@@ -258,12 +257,17 @@ const GoogleMaps = (function () {
 
         autocompleteEl.addEventListener('gmp-select', async function (event) {
             const place = event.placePrediction.toPlace();
-            await place.fetchFields({ fields: ['formattedAddress', 'location'] });
-            showInInput(place.formattedAddress);
+            await place.fetchFields({ fields: ['displayName', 'formattedAddress', 'location'] });
+            // For a business, keep its name in front of the street address
+            // so the driver knows exactly where to go.
+            let label = place.formattedAddress || '';
+            const name = place.displayName || '';
+            if (name && label.toLowerCase().indexOf(name.toLowerCase()) === -1) label = name + ', ' + label;
+            showInInput(label);
             onPlace({
                 lat: place.location ? place.location.lat() : null,
                 lng: place.location ? place.location.lng() : null,
-                formattedAddress: place.formattedAddress,
+                formattedAddress: label,
             });
         });
 

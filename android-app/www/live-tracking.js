@@ -6,22 +6,102 @@ let routeLine = null;
 let currentJob = null;
 let currentUser = null;
 let lastRouteAt = 0;
+let lastRouteLeg = '';
+let tripLine = null;          // pickup -> drop-off on real roads (grey)
+let tripLineFor = '';
+let nearbyMarkers = [];       // online drivers shown while we look for one
+let assignedDriverPos = null; // driver's last known spot before they open navigation
+let driverShownAt = null;     // [lat, lng] the marker is currently drawn at
 
-// Real route from the driver's live position to whichever leg is active —
-// replaces the old straight pickup-to-dropoff line, refreshed every ~20s
-// like the driver's own navigation map.
-function refreshRoute(job) {
-    const destLat = job.status === 'to_pickup' ? job.pickup_lat : job.dropoff_lat;
-    const destLng = job.status === 'to_pickup' ? job.pickup_lng : job.dropoff_lng;
-    if (!destLat || !destLng) return;
+// Where the driver is right now: their live trip position if their phone is
+// sending it, otherwise the last spot their app reported while online.
+function driverPosition(job) {
+    if (job.driver_lat && job.driver_lng) return [job.driver_lat, job.driver_lng];
+    return assignedDriverPos;
+}
+
+// Glide the driver marker to its new spot instead of jumping.
+function glideDriver(to) {
+    if (!driverShownAt) { driverShownAt = to; driverMarker.setLatLng(to); return; }
+    const from = driverShownAt.slice();
+    driverShownAt = to;
+    const start = performance.now(), ms = 1500;
+    function step(now) {
+        const t = Math.min(1, (now - start) / ms), e = t * (2 - t);
+        driverMarker.setLatLng([from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]);
+        if (t < 1 && driverShownAt === to) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+// The whole trip on real roads, drawn once (grey). Straight line only if
+// Google can't give a route.
+function drawTripLine(job) {
+    if (!job.pickup_lat || !job.dropoff_lat) return;
+    const key = [job.pickup_lat, job.pickup_lng, job.dropoff_lat, job.dropoff_lng].join(',');
+    if (tripLineFor === key) return;
+    tripLineFor = key;
+    const straight = [[job.pickup_lat, job.pickup_lng], [job.dropoff_lat, job.dropoff_lng]];
+    if (tripLine) tripLine.remove();
+    tripLine = GoogleMaps.createPolyline(map, straight, '#9AA4B2', 3);
+    GoogleMaps.computeRouteDetails(job.pickup_lat, job.pickup_lng, job.dropoff_lat, job.dropoff_lng).then(function (details) {
+        if (details && details.path && details.path.length && tripLineFor === key) tripLine.setLatLngs(details.path);
+    });
+}
+
+// The driver's own road route to their next stop (green), refreshed every ~20s.
+function refreshRoute(job, from) {
+    const toPickup = job.status !== 'to_dropoff';
+    const destLat = toPickup ? job.pickup_lat : job.dropoff_lat;
+    const destLng = toPickup ? job.pickup_lng : job.dropoff_lng;
+    if (!destLat || !destLng || !from) return;
+    const leg = job.status;
     const now = Date.now();
-    if (now - lastRouteAt < 20000) return;
+    if (leg === lastRouteLeg && now - lastRouteAt < 20000) return;
     lastRouteAt = now;
-    GoogleMaps.computeRouteDetails(job.driver_lat, job.driver_lng, destLat, destLng).then(function (details) {
+    lastRouteLeg = leg;
+    GoogleMaps.computeRouteDetails(from[0], from[1], destLat, destLng).then(function (details) {
         if (!details) return;
         if (routeLine) routeLine.remove();
-        routeLine = GoogleMaps.createPolyline(map, details.path, '#3E8BFF', 4);
+        routeLine = GoogleMaps.createPolyline(map, details.path, '#12B76A', 5);
+        const eta = Math.max(1, Math.round(details.durationSeconds / 60)) + ' min';
+        if (!job.eta_seconds) {
+            document.getElementById('etaText').textContent = eta;
+            document.getElementById('etaText2').textContent = eta;
+        }
     });
+}
+
+function clearNearby() {
+    nearbyMarkers.forEach(function (m) { m.remove(); });
+    nearbyMarkers = [];
+}
+
+// While no driver has taken the order, show online drivers near the pickup.
+async function showNearbyDrivers(job) {
+    if (!job.pickup_lat || !job.pickup_lng) return;
+    const since = new Date(Date.now() - 15 * 60000).toISOString();
+    const { data } = await supabase.from('profiles').select('id, last_lat, last_lng')
+        .eq('role', 'driver').eq('is_online', true).gte('last_seen_at', since)
+        .not('last_lat', 'is', null).limit(30);
+    clearNearby();
+    let count = 0;
+    (data || []).forEach(function (d) {
+        if (haversineKm(job.pickup_lat, job.pickup_lng, d.last_lat, d.last_lng) > 25) return;
+        count++;
+        nearbyMarkers.push(GoogleMaps.createMarker(map, [d.last_lat, d.last_lng], 'dot:#12B76A', { title: 'Driver nearby' }));
+    });
+    const note = document.getElementById('trackNote');
+    note.textContent = count
+        ? 'Finding your driver… ' + count + ' driver' + (count === 1 ? '' : 's') + ' online nearby.'
+        : 'Finding your driver… we\u2019ll show them here the moment they accept.';
+    note.classList.remove('hidden');
+}
+
+async function loadAssignedDriverPos(job) {
+    if (!job.driver_id || (job.driver_lat && job.driver_lng)) { assignedDriverPos = null; return; }
+    const { data } = await supabase.from('profiles').select('last_lat, last_lng').eq('id', job.driver_id).single();
+    assignedDriverPos = data && data.last_lat && data.last_lng ? [data.last_lat, data.last_lng] : null;
 }
 
 const STATUS_LABELS = {
@@ -135,7 +215,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         const pts = [];
         if (currentJob.pickup_lat && currentJob.pickup_lng) pts.push([currentJob.pickup_lat, currentJob.pickup_lng]);
         if (currentJob.dropoff_lat && currentJob.dropoff_lng) pts.push([currentJob.dropoff_lat, currentJob.dropoff_lng]);
-        if (currentJob.driver_lat && currentJob.driver_lng) pts.push([currentJob.driver_lat, currentJob.driver_lng]);
+        const dp = driverPosition(currentJob);
+        if (dp) pts.push(dp);
         programmaticMapChange = true;
         GoogleMaps.fitBounds(map, pts);
         setTimeout(function () { programmaticMapChange = false; }, 300);
@@ -154,6 +235,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         document.getElementById('feeText').textContent = job.quote ? 'R' + Number(job.quote).toFixed(2) : '—';
 
         await initMap();
+        drawTripLine(job);
         if (job.pickup_lat && job.pickup_lng) {
             const pos = [job.pickup_lat, job.pickup_lng];
             if (!pickupMarker) pickupMarker = GoogleMaps.createMarker(map, pos, 'package', { title: 'Pickup' }).bindPopup('Pickup');
@@ -164,20 +246,25 @@ document.addEventListener('DOMContentLoaded', async function () {
             if (!dropoffMarker) dropoffMarker = GoogleMaps.createMarker(map, pos, 'flag', { title: 'Drop-off' }).bindPopup('Drop-off');
             else dropoffMarker.setLatLng(pos);
         }
-        if (job.driver_lat && job.driver_lng) {
-            document.getElementById('trackNote').classList.add('hidden');
-            const pos = [job.driver_lat, job.driver_lng];
-            if (!driverMarker) driverMarker = GoogleMaps.createMarker(map, pos, 'truck', { title: 'Driver' });
-            else driverMarker.setLatLng(pos);
-            refreshRoute(job);
+        const note = document.getElementById('trackNote');
+        if (job.status === 'pending' && !job.driver_id) {
+            await showNearbyDrivers(job);
         } else {
-            document.getElementById('trackNote').classList.remove('hidden');
-            // No live driver position yet — show the plain pickup→dropoff line
-            // as a placeholder only, not a substitute for the real route.
-            if (job.pickup_lat && job.dropoff_lat) {
-                const line = [[job.pickup_lat, job.pickup_lng], [job.dropoff_lat, job.dropoff_lng]];
-                if (!routeLine) routeLine = GoogleMaps.createPolyline(map, line, '#3E8BFF', 3);
-                else routeLine.setLatLngs(line);
+            clearNearby();
+            await loadAssignedDriverPos(job);
+            const pos = driverPosition(job);
+            if (pos) {
+                if (!driverMarker) { driverMarker = GoogleMaps.createMarker(map, pos, 'truck', { title: 'Your driver' }); driverShownAt = pos; }
+                else glideDriver(pos);
+                const live = !!(job.driver_lat && job.driver_lng);
+                note.textContent = live
+                    ? (job.status === 'to_dropoff' ? 'Your driver has your parcel and is on the way.' : 'Your driver is on the way to the pickup.')
+                    : 'Driver assigned. Live tracking starts when they set off.';
+                note.classList.remove('hidden');
+                refreshRoute(job, pos);
+            } else {
+                note.textContent = 'Driver assigned. Their live location will appear as soon as they set off.';
+                note.classList.remove('hidden');
             }
         }
         recenterMap();
@@ -257,6 +344,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 
     await loadJob();
+
+    // Safety net if a realtime update is missed (phones sleeping, weak
+    // signal): re-check the order every 15 s while it's active.
+    setInterval(function () {
+        if (document.hidden || !currentJob || !ACTIVE_STATUSES.includes(currentJob.status)) return;
+        loadJob();
+    }, 15000);
 
     if (jobIdParam) {
         supabase

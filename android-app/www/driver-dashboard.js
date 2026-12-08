@@ -147,6 +147,7 @@ function beginPresence() {
     if (!navigator.geolocation) return;
     presenceWatchId = navigator.geolocation.watchPosition(
         async function (pos) {
+            if (watchId === null) lastPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
             await supabase.from('profiles').update({
                 last_lat: pos.coords.latitude,
                 last_lng: pos.coords.longitude,
@@ -379,12 +380,20 @@ function showJobError(id, message) {
     el.classList.remove('hidden');
 }
 
+// The customer sees the driver on their map straight away: start the trip
+// from the driver's latest known position (navigation then keeps it live).
+function startPositionFields() {
+    const p = lastPos || (currentProfile && currentProfile.last_lat && currentProfile.last_lng
+        ? { lat: currentProfile.last_lat, lng: currentProfile.last_lng } : null);
+    return p ? { driver_lat: p.lat, driver_lng: p.lng } : {};
+}
+
 async function acceptJob(jobId) {
     if (currentProfile.verification_status !== 'approved') {
         alert('Your documents must be approved before you can accept jobs. Go to "Complete now" above.');
         return;
     }
-    const { error } = await supabase.from('jobs').update({ status: 'to_pickup', to_pickup_at: new Date().toISOString() }).eq('id', jobId);
+    const { error } = await supabase.from('jobs').update(Object.assign({ status: 'to_pickup', to_pickup_at: new Date().toISOString() }, startPositionFields())).eq('id', jobId);
     if (error) { alert('Failed to accept job: ' + error.message); return; }
     window.location.href = 'driver-navigation.html?job=' + jobId;
 }
@@ -398,7 +407,7 @@ async function claimJob(jobId) {
     if (hasActive) { alert('You already have an active delivery. Complete it before accepting another job.'); return; }
 
     const { data, error } = await supabase.from('jobs')
-        .update({ driver_id: currentUser.id, status: 'to_pickup', assigned_at: new Date().toISOString(), to_pickup_at: new Date().toISOString() })
+        .update(Object.assign({ driver_id: currentUser.id, status: 'to_pickup', assigned_at: new Date().toISOString(), to_pickup_at: new Date().toISOString() }, startPositionFields()))
         .eq('id', jobId).eq('status', 'pending').is('driver_id', null).select();
 
     if (error) { alert('Failed to accept job: ' + error.message); return; }
