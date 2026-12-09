@@ -33,18 +33,41 @@ async function loadDriverShare() {
 // Vehicle-class / driver / campaign overrides on top of DRIVER_SHARE, set
 // from the admin Commissions page. Loaded once per page via
 // loadCommissionRules(); driverEarningForJob()/platformFeeForJob() apply
-// the most specific active rule (driver > vehicle class > campaign > default).
+// the most specific active rule (driver > new driver > vehicle class > campaign > default).
 let COMMISSION_RULES = [];
+// New-driver campaign (admin Settings > Drivers). Off while days is 0.
+let NEW_DRIVER_CAMPAIGN = { days: 0, share: 0.9 };
+const DRIVER_JOINED = {};
 
 async function loadCommissionRules() {
-    const { data } = await supabase.from('commission_rules').select('*').eq('active', true);
-    COMMISSION_RULES = data || [];
+    const [rules, campaign] = await Promise.all([
+        supabase.from('commission_rules').select('*').eq('active', true),
+        supabase.from('settings').select('key, value').in('key', ['new_driver_share_days', 'new_driver_share']),
+    ]);
+    COMMISSION_RULES = rules.data || [];
+    (campaign.data || []).forEach(function (s) {
+        if (s.key === 'new_driver_share_days') NEW_DRIVER_CAMPAIGN.days = parseInt(s.value, 10) || 0;
+        if (s.key === 'new_driver_share') NEW_DRIVER_CAMPAIGN.share = parseFloat(s.value) || 0.9;
+    });
+    if (NEW_DRIVER_CAMPAIGN.days > 0) {
+        // Admins see every driver; a driver sees only themself.
+        const { data } = await supabase.from('profiles').select('id, created_at').eq('role', 'driver');
+        (data || []).forEach(function (d) { DRIVER_JOINED[d.id] = d.created_at; });
+    }
+}
+
+function isNewDriverJob(job) {
+    if (!NEW_DRIVER_CAMPAIGN.days || !job.driver_id || !DRIVER_JOINED[job.driver_id]) return false;
+    const joined = new Date(DRIVER_JOINED[job.driver_id]);
+    const when = job.created_at ? new Date(job.created_at) : new Date();
+    return when - joined < NEW_DRIVER_CAMPAIGN.days * 86400000;
 }
 
 function effectiveDriverShare(job) {
     if (!job) return DRIVER_SHARE;
     const driverRule = COMMISSION_RULES.find(function (r) { return r.rule_type === 'driver' && r.driver_id === job.driver_id; });
     if (driverRule) return driverRule.driver_share;
+    if (isNewDriverJob(job)) return NEW_DRIVER_CAMPAIGN.share;
     const vehicleRule = COMMISSION_RULES.find(function (r) { return r.rule_type === 'vehicle_class' && r.vehicle_class === job.vehicle; });
     if (vehicleRule) return vehicleRule.driver_share;
     const jobDate = job.created_at ? new Date(job.created_at) : null;
@@ -94,6 +117,54 @@ async function confirmJobCode(kind, jobId, code) {
         wrong_status: 'This job is not at the ' + kind + ' step any more. Refresh the page.',
         not_your_job: 'This job is not assigned to you.',
     }[data] || 'Could not confirm the code.';
+}
+
+// Drivers claim an open job through the database, which checks they're
+// approved, online, free and in the right vehicle, and that nobody else
+// got there first. Returns null on success or a message to show.
+async function claimOpenJob(jobId) {
+    const { data, error } = await supabase.rpc('claim_job', { p_job: jobId });
+    if (error) return 'Failed to accept job: ' + error.message;
+    if (data === 'ok') return null;
+    return {
+        taken: 'This job was just claimed by another driver.',
+        busy: 'You already have an active delivery. Complete it before accepting another job.',
+        offline: 'Go Online from the Dashboard before accepting jobs.',
+        not_approved: 'Your documents must be approved before you can accept jobs.',
+        not_active: 'Your account is paused. Contact support.',
+        wrong_vehicle: 'This job needs a different vehicle.',
+        not_driver: 'Only drivers can accept jobs.',
+    }[data] || 'Could not accept this job.';
+}
+
+// Chat photos and voice notes are private. Messages store "sb:<bucket>/<path>"
+// (older ones stored a 7-day signed link); this makes a fresh 1-hour link
+// for every [data-media] element inside root.
+const CHAT_MEDIA_CACHE = {};
+function chatMediaLocation(url) {
+    if (!url) return null;
+    if (url.indexOf('sb:') === 0) {
+        const rest = url.slice(3); const i = rest.indexOf('/');
+        return { bucket: rest.slice(0, i), path: rest.slice(i + 1) };
+    }
+    const m = url.match(/\/storage\/v1\/object\/sign\/([^/]+)\/([^?]+)/);
+    return m ? { bucket: m[1], path: decodeURIComponent(m[2]) } : null;
+}
+async function hydrateChatMedia(root) {
+    const els = Array.prototype.slice.call((root || document).querySelectorAll('[data-media]'));
+    for (const el of els) {
+        const url = el.getAttribute('data-media');
+        const loc = chatMediaLocation(url);
+        if (!loc) { if (url) el.src = url; continue; }
+        const key = loc.bucket + '/' + loc.path;
+        const cached = CHAT_MEDIA_CACHE[key];
+        if (cached && cached.until > Date.now()) { el.src = cached.url; continue; }
+        const { data } = await supabase.storage.from(loc.bucket).createSignedUrl(loc.path, 3600);
+        if (data && data.signedUrl) {
+            CHAT_MEDIA_CACHE[key] = { url: data.signedUrl, until: Date.now() + 50 * 60000 };
+            el.src = data.signedUrl;
+        }
+    }
 }
 
 function mapsDirectionsUrl(lat, lng) {

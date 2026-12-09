@@ -12,13 +12,13 @@ async function loadHomeStoreProducts() {
         if (typeof supabase !== 'undefined') {
             var res = await EQStore.withTimeout(supabase
                 .from('products')
-                .select('*, profiles:supplier_id(full_name)')
+                .select('*')
                 .eq('approval_status', 'approved')
                 .eq('active', true)
                 .gt('stock_count', 0)
                 .order('created_at', { ascending: false })
                 .limit(10), 5000);
-            if (!res.error && res.data) products = res.data;
+            if (!res.error && res.data) products = await EQStore.attachShopNames(res.data);
         }
     } catch (e) { /* fall back to demo */ }
 

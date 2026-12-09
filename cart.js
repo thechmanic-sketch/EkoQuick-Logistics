@@ -119,7 +119,7 @@ async function checkout() {
             var items = bySupplier[supplierId];
             var subtotal = items.reduce(function (sum, it) { return sum + (it.products.price * it.qty); }, 0);
 
-            var { data: supplierDetails } = await supabase.from('supplier_details').select('*').eq('id', supplierId).single();
+            var { data: supplierDetails } = await supabase.from('shops').select('*').eq('id', supplierId).maybeSingle();
             var pickupAddress = supplierDetails ? supplierDetails.pickup_address : '';
             var pickupCoords = supplierDetails && supplierDetails.pickup_lat
                 ? { lat: supplierDetails.pickup_lat, lng: supplierDetails.pickup_lng }

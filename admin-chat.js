@@ -279,8 +279,8 @@ function appendMessageToView(m, skipCheck) {
     if (m.deleted_for_everyone) return;
 
     let body = '';
-    if (m.message_type === 'image') body = '<img src="' + escapeHtml(m.image_url) + '" style="max-width:200px; border-radius:8px;">';
-    else if (m.message_type === 'voice') body = '<audio controls src="' + escapeHtml(m.voice_url) + '" style="height:32px;"></audio>';
+    if (m.message_type === 'image') body = '<img alt="Photo" data-media="' + escapeHtml(m.image_url || '') + '" style="max-width:200px; border-radius:8px;">';
+    else if (m.message_type === 'voice') body = '<audio controls data-media="' + escapeHtml(m.voice_url || '') + '" style="height:32px;"></audio>';
     else if (m.message_type === 'location') body = '<span class="eq-i" data-icon="pin" aria-hidden="true"></span> Shared location (' + m.location_lat + ', ' + m.location_lng + ')';
     else body = highlightFlagged(m.message || '');
 
@@ -291,6 +291,7 @@ function appendMessageToView(m, skipCheck) {
         (m.message_type === 'text' && !m.deleted ? '<span data-action="delete" data-id="' + m.id + '">Delete</span>' : '') +
         '</div></div>';
     area.appendChild(div);
+    hydrateChatMedia(div);
     area.scrollTop = area.scrollHeight;
 
     const delBtn = div.querySelector('[data-action="delete"]');

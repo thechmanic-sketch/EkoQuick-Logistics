@@ -35,12 +35,25 @@
         return 'Store';
     }
 
+    // Business names come from the public shops view (approved stores only).
+    async function attachShopNames(products) {
+        const ids = [...new Set((products || []).map(function (p) { return p.supplier_id; }).filter(Boolean))];
+        if (!ids.length || typeof supabase === "undefined") return products;
+        try {
+            const res = await supabase.from("shops").select("id, business_name").in("id", ids);
+            const names = {};
+            (res.data || []).forEach(function (s) { names[s.id] = s.business_name; });
+            products.forEach(function (p) { p.shop_name = names[p.supplier_id] || null; });
+        } catch (e) { /* names are optional */ }
+        return products;
+    }
+
     function normalize(p) {
         if (p.isDemo || String(p.id).indexOf('demo-') === 0) return Object.assign({ isDemo: true }, p);
         return {
             id: p.id, isDemo: false, raw: p,
             title: p.title, price: Number(p.price), description: p.description || '',
-            supplier: (p.profiles && p.profiles.full_name) || 'EkoQuick Supplier',
+            supplier: p.shop_name || 'EkoQuick partner store',
             area: 'Durban', eta: null, category: guessCategory(p), rating: null,
             photo_url: photoFor(p.photo_url),
         };
@@ -55,7 +68,7 @@
     var catalogue = {}; // id -> normalized product (everything rendered so far)
 
     function cardHTML(p) {
-        var eta = p.eta ? '<span class="eq-eta"><i></i>' + p.eta + ' min</span>' : '<span class="eq-eta"><i></i>Same hour</span>';
+        var eta = p.eta ? '<span class="eq-eta"><i></i>' + p.eta + ' min</span>' : '<span class="eq-eta"><i></i>Same day</span>';
         var rating = p.rating ? '<span class="eq-rating">★ ' + p.rating.toFixed(1) + '</span>' : '';
         return '<article class="eq-card" data-id="' + esc(p.id) + '">' +
             '<button class="eq-card-media" type="button" data-action="view" aria-label="Quick view ' + esc(p.title) + '">' +
@@ -168,7 +181,7 @@
                 '<div><span>EkoQuick platform fee</span><span>' + money(PLATFORM_FEE) + '</span></div>' +
                 '<div class="eq-total"><span>Total</span><span>' + money(total) + '</span></div>' +
             '</div>' +
-            '<p class="eq-note">' + ic('bolt', 15) + ' Same price as in store. A driver is assigned the second you pay.</p>' +
+            '<p class="eq-note">' + ic('bolt', 15) + ' Same price as in store. Follow your driver live from the shop to your door.</p>' +
             '<button type="button" class="eq-cta" id="eqCheckout">Pay &amp; send driver →</button>' +
             '<p class="eq-demo-flag">Demo store — no payment is taken.</p>';
     }
@@ -216,7 +229,7 @@
                 '<span class="eq-pin eq-pin-a">' + ic('store', 18) + '</span><span class="eq-pin eq-pin-b">' + ic('home', 18) + '</span><span class="eq-rider" id="eqRider">' + ic('scooter', 20) + '</span>' +
             '</div>' +
             '<ol class="eq-steps" id="eqSteps">' + ['Paid', 'Driver assigned', 'Picked up', 'On the way', 'Delivered'].map(function (l, i) { return '<li' + (i ? '' : ' class="on"') + '><i class="eq-step-dot"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></i>' + l + '</li>'; }).join('') + '</ol>' +
-            '<div class="eq-driver"><div class="eq-avatar">S</div><div><b>Sipho M.</b><span>Bike · ★ 4.9 · 1,284 deliveries</span></div><div class="eq-count"><b id="eqCount">' + eta + '</b><span>min</span></div></div>' +
+            '<div class="eq-driver"><div class="eq-avatar">' + ic('scooter', 18) + '</div><div><b>Your driver</b><span>Example only</span></div><div class="eq-count"><b id="eqCount">' + eta + '</b><span>min</span></div></div>' +
             '<p class="eq-demo-flag">Demo tracking — the real app follows your driver on Google Maps.</p>';
         document.getElementById('eqModal').hidden = false; document.body.classList.add('eq-overlay-open');
 
@@ -226,7 +239,7 @@
         var stage = 0, t = 0, ticks = 60;
         var copy = [
             ['Payment received', 'Finding the nearest driver…'],
-            ['Sipho is on the way to ' + first.supplier, 'Driver assigned in 4 seconds'],
+            ['Your driver is on the way to ' + first.supplier, 'Driver assigned'],
             ['Picked up at ' + first.supplier, 'Your order is in the box'],
             ['On the way to you', 'Riding through Durban now'],
             ['Delivered', 'Enjoy! Rate your driver in the app.'],
@@ -288,5 +301,5 @@
         ]);
     }
 
-    window.EQStore = { withTimeout: withTimeout, render: render, normalize: normalize, openCart: openCart, toast: toast, money: money, esc: esc, updateBadge: updateBadge };
+    window.EQStore = { attachShopNames: attachShopNames, withTimeout: withTimeout, render: render, normalize: normalize, openCart: openCart, toast: toast, money: money, esc: esc, updateBadge: updateBadge };
 })();

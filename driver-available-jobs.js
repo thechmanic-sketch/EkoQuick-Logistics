@@ -60,9 +60,11 @@ document.addEventListener('DOMContentLoaded', async function () {
     await loadAll();
 
     supabase.channel('driver-available-jobs-' + currentUser.id)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs', filter: 'status=eq.pending' }, loadAll)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs', filter: 'driver_id=eq.' + currentUser.id }, loadAll)
         .subscribe();
+
+    // Open jobs aren't delivered by realtime to drivers, so poll for them.
+    setInterval(function () { if (!document.hidden) loadAll(); }, 20000);
 });
 
 async function loadAll() {
@@ -72,9 +74,7 @@ async function loadAll() {
 
     let pending = [];
     if (currentProfile.is_online) {
-        const { data } = await supabase.from('jobs').select('*')
-            .eq('status', 'pending').is('driver_id', null).eq('vehicle', currentProfile.vehicle_class)
-            .order('created_at', { ascending: false });
+        const { data } = await supabase.rpc('open_jobs');
         pending = (data || []).filter(function (j) { return !j.scheduled_at || new Date(j.scheduled_at) <= new Date(); });
 
         const maxRadius = parseFloat(appSetting('driver_max_radius_km', '0')) || 0;
@@ -211,12 +211,8 @@ async function claimJob(jobId) {
     if (!currentProfile.is_online) { alert('Go Online from the Dashboard before accepting jobs.'); return; }
     if (hasActiveDelivery) { alert('You already have an active delivery. Complete it before accepting another job.'); return; }
 
-    const { data, error } = await supabase.from('jobs')
-        .update({ driver_id: currentUser.id, status: 'to_pickup', assigned_at: new Date().toISOString(), to_pickup_at: new Date().toISOString() })
-        .eq('id', jobId).eq('status', 'pending').is('driver_id', null).select();
-
-    if (error) { alert('Failed to accept job: ' + error.message); return; }
-    if (!data || !data.length) { alert('This job was just claimed by another driver.'); loadAll(); return; }
+    const problem = await claimOpenJob(jobId);
+    if (problem) { alert(problem); loadAll(); return; }
 
     window.location.href = 'driver-navigation.html?job=' + jobId;
 }

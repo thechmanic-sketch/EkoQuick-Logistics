@@ -341,6 +341,7 @@ function renderMessages() {
 
     messages.forEach(function (m) {
         if (m.deleted_for_everyone) return;
+        if (m.hidden_for && m.hidden_for.indexOf(currentUser.id) >= 0) return;
         if (q && m.message && !m.message.toLowerCase().includes(q)) return;
 
         const dateLabel = formatDateLabel(m.created_at);
@@ -356,9 +357,9 @@ function renderMessages() {
         let body = '';
 
         if (m.message_type === 'image') {
-            body = '<img class="msg-img" src="' + escapeHtml(m.image_url) + '" data-action="view-image">';
+            body = '<img class="msg-img" alt="Photo" data-media="' + escapeHtml(m.image_url || '') + '" data-action="view-image">';
         } else if (m.message_type === 'voice') {
-            body = '<div class="voice-player"><audio controls src="' + escapeHtml(m.voice_url) + '" style="max-width:180px; height:32px;"></audio><span>' + Math.round(m.voice_duration_seconds || 0) + 's</span></div>';
+            body = '<div class="voice-player"><audio controls data-media="' + escapeHtml(m.voice_url || '') + '" style="max-width:180px; height:32px;"></audio><span>' + Math.round(m.voice_duration_seconds || 0) + 's</span></div>';
         } else if (m.message_type === 'location') {
             body = '<div class="location-card"><span class="eq-i" data-icon="pin" aria-hidden="true"></span> Shared location<div class="mini-loc-map" id="locmap-' + m.id + '" data-lat="' + m.location_lat + '" data-lng="' + m.location_lng + '"></div></div>';
         } else {
@@ -391,6 +392,7 @@ function renderMessages() {
     });
 
     area.innerHTML = html.join('');
+    hydrateChatMedia(area);
     wireMessageActions();
     renderPinnedBar();
 
@@ -469,6 +471,7 @@ async function handleMessageAction(action, msg) {
             renderMessages();
         }
     } else if (action === 'delete-me') {
+        await supabase.rpc('hide_message_for_me', { p_message: msg.id });
         messages = messages.filter(function (m) { return m.id !== msg.id; });
         renderMessages();
     } else if (action === 'delete-everyone') {
@@ -477,7 +480,7 @@ async function handleMessageAction(action, msg) {
         msg.deleted_for_everyone = true;
         renderMessages();
     } else if (action === 'pin') {
-        await supabase.from('chat_messages').update({ pinned: !msg.pinned }).eq('id', msg.id);
+        await supabase.rpc('toggle_message_pin', { p_message: msg.id });
         msg.pinned = !msg.pinned;
         renderMessages();
     } else if (action === 'copy') {
@@ -511,8 +514,9 @@ async function handleImageUpload() {
     const path = room.id + '/' + Date.now() + '.jpg';
     const { error } = await supabase.storage.from('chat-images').upload(path, compressed);
     if (error) { alert('Upload failed: ' + error.message); return; }
-    const { data: signed } = await supabase.storage.from('chat-images').createSignedUrl(path, 60 * 60 * 24 * 7);
-    await sendMessage(null, { message_type: 'image', image_url: signed ? signed.signedUrl : null });
+    // Store where the photo lives, not a link that expires; a fresh link is
+    // made each time the chat is opened.
+    await sendMessage(null, { message_type: 'image', image_url: 'sb:chat-images/' + path });
     document.getElementById('imageFileInput').value = '';
 }
 
@@ -567,8 +571,7 @@ function stopRecording() {
         const path = room.id + '/' + Date.now() + '.webm';
         const { error } = await supabase.storage.from('chat-voice').upload(path, blob);
         if (error) { alert('Upload failed: ' + error.message); return; }
-        const { data: signed } = await supabase.storage.from('chat-voice').createSignedUrl(path, 60 * 60 * 24 * 7);
-        await sendMessage(null, { message_type: 'voice', voice_url: signed ? signed.signedUrl : null, voice_duration_seconds: durationSec });
+        await sendMessage(null, { message_type: 'voice', voice_url: 'sb:chat-voice/' + path, voice_duration_seconds: durationSec });
     };
     recorder.stop();
 }
@@ -578,7 +581,8 @@ async function setTyping(isTyping) {
 }
 
 async function markRoomRead() {
-    await supabase.from('chat_messages').update({ read_at: new Date().toISOString() }).eq('room_id', room.id).is('read_at', null).neq('sender_id', currentUser.id);
+    // Done by the database: the receiver may not edit the sender's message.
+    await supabase.rpc('mark_room_read', { p_room: room.id });
 }
 
 function subscribeRealtime() {
