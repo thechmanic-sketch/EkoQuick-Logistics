@@ -110,12 +110,12 @@ document.addEventListener('DOMContentLoaded', async function () {
         })
         .subscribe();
 
-    if (profile.is_online) {
-        supabase
-            .channel('driver-available-' + currentUser.id)
-            .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs', filter: 'status=eq.pending' }, loadJobs)
-            .subscribe();
-    }
+    // Open jobs aren't visible to drivers through realtime (they aren't the
+    // driver yet), so check for new ones every 20 seconds while online.
+    setInterval(function () {
+        const busy = (allJobs || []).some(function (j) { return j.status === "to_pickup" || j.status === "to_dropoff"; });
+        if (currentProfile && currentProfile.is_online && !busy && !document.hidden) loadJobs();
+    }, 20000);
 });
 
 async function toggleOnline() {
@@ -170,10 +170,10 @@ async function loadJobs() {
 
     let availablePending = [];
     if (currentProfile.is_online) {
-        const { data: pendingJobs } = await supabase.from('jobs').select('*')
-            .eq('status', 'pending').is('driver_id', null).eq('vehicle', currentProfile.vehicle_class)
-            .order('created_at', { ascending: false }).limit(5);
-        availablePending = pendingJobs || [];
+        // Open jobs come from open_jobs(): only for approved, online drivers,
+        // and without the sender's/receiver's names and phone numbers.
+        const { data: pendingJobs } = await supabase.rpc('open_jobs');
+        availablePending = (pendingJobs || []).slice(0, 5);
     }
 
     destroyAllJobMaps();
@@ -406,12 +406,9 @@ async function claimJob(jobId) {
     const hasActive = allJobs.some(function (j) { return j.status === 'to_pickup' || j.status === 'to_dropoff'; });
     if (hasActive) { alert('You already have an active delivery. Complete it before accepting another job.'); return; }
 
-    const { data, error } = await supabase.from('jobs')
-        .update(Object.assign({ driver_id: currentUser.id, status: 'to_pickup', assigned_at: new Date().toISOString(), to_pickup_at: new Date().toISOString() }, startPositionFields()))
-        .eq('id', jobId).eq('status', 'pending').is('driver_id', null).select();
-
-    if (error) { alert('Failed to accept job: ' + error.message); return; }
-    if (!data || !data.length) { alert('This job was just claimed by another driver.'); loadJobs(); return; }
+    const problem = await claimOpenJob(jobId);
+    if (problem) { alert(problem); loadJobs(); return; }
+    await supabase.from('jobs').update(startPositionFields()).eq('id', jobId);
 
     window.location.href = 'driver-navigation.html?job=' + jobId;
 }

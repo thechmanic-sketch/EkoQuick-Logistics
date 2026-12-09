@@ -62,10 +62,14 @@ function setBusy(button, busyText, originalText) {
     button.textContent = busyText || originalText;
 }
 
-async function loginWithUsername(username, password) {
-    var { data: email, error } = await supabase.rpc('get_email_by_username', { uname: username });
-    if (error || !email) return { error: { message: 'Invalid username or password' } };
-    return supabase.auth.signInWithPassword({ email: email, password: password });
+// Log in with email. (Usernames used to be looked up to an email by a
+// public database function, which let anyone find any user's email.)
+async function loginWithUsername(email, password) {
+    email = (email || '').trim();
+    if (email.indexOf('@') < 0) return { error: { message: 'Please log in with the email address you signed up with.' } };
+    var result = await supabase.auth.signInWithPassword({ email: email, password: password });
+    if (result.error) return { error: { message: 'Invalid email or password' } };
+    return result;
 }
 
 function wireCustomerLogin() {
@@ -294,15 +298,11 @@ function wireForgotPassword() {
     form.addEventListener('submit', async function (e) {
         e.preventDefault();
         var username = fieldValue('username');
-        if (!username) { showFormError(form, 'Please enter your username'); return; }
+        if (!username || username.indexOf('@') < 0) { showFormError(form, 'Please enter the email address you signed up with'); return; }
 
         setBusy(btn, 'Sending...');
         try {
-            var { data: email, error } = await supabase.rpc('get_email_by_username', { uname: username });
-            if (error || !email) {
-                showFormError(form, 'No account found for that username');
-                return;
-            }
+            var email = username.trim();
             var { error: resetError } = await supabase.auth.resetPasswordForEmail(email, {
                 redirectTo: window.location.origin + window.location.pathname.replace('forgot-password.html', 'reset-password.html'),
             });

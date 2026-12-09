@@ -105,6 +105,8 @@ function populateGeneralFields() {
     document.getElementById('driverMaxActiveJobs').value = appSetting('driver_max_active_jobs', '1');
     document.getElementById('driverMinRating').value = appSetting('driver_min_rating', '0');
     document.getElementById('driverMaxRadius').value = appSetting('driver_max_radius_km', '0');
+    document.getElementById('newDriverDays').value = appSetting('new_driver_share_days', '0');
+    document.getElementById('newDriverCommission').value = Math.round((1 - (parseFloat(appSetting('new_driver_share', '0.90')) || 0.9)) * 100);
 
     document.getElementById('customerRegistrationEnabled').checked = appSetting('customer_registration_enabled', 'true') === 'true';
     document.getElementById('customerPhoneVerification').checked = appSetting('customer_phone_verification', 'false') === 'true';
@@ -190,6 +192,9 @@ async function saveDrivers() {
     await saveSetting('driver_max_active_jobs', parseInt(document.getElementById('driverMaxActiveJobs').value, 10) || 1);
     await saveSetting('driver_min_rating', parseFloat(document.getElementById('driverMinRating').value) || 0);
     await saveSetting('driver_max_radius_km', parseFloat(document.getElementById('driverMaxRadius').value) || 0);
+    await saveSetting('new_driver_share_days', Math.max(0, parseInt(document.getElementById('newDriverDays').value, 10) || 0));
+    const newPct = Math.min(50, Math.max(0, parseFloat(document.getElementById('newDriverCommission').value)));
+    await saveSetting('new_driver_share', isNaN(newPct) ? '0.90' : (1 - newPct / 100).toFixed(2));
     await logAudit('Updated driver settings', 'Settings');
     showMsg('driversMsg', 'success', 'Driver settings saved — Dispatch and auto-assign will use these limits immediately.');
     loadAppSettings();

@@ -102,9 +102,19 @@ let lastLoadOk = null;
 let lastSyncAt = null;
 
 async function loadDashboard() {
-    const { data: jobs, error: jobsError } = await supabase.from('jobs').select('*').order('created_at', { ascending: false });
-    const { data: drivers, error: driversError } = await supabase.from('profiles').select('*').eq('role', 'driver');
-    const { data: customers } = await supabase.from('profiles').select('id').eq('role', 'customer');
+    // Run the three queries at the same time, and only load jobs from the
+    // last 45 days plus anything still open (the dashboard never shows more).
+    const since = new Date(Date.now() - 45 * 86400000).toISOString();
+    const [jobsRes, driversRes, customersRes] = await Promise.all([
+        supabase.from('jobs').select('*')
+            .or('created_at.gte.' + since + ',status.in.(pending,offered,to_pickup,to_dropoff)')
+            .order('created_at', { ascending: false }).limit(2000),
+        supabase.from('profiles').select('*').eq('role', 'driver'),
+        supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'customer'),
+    ]);
+    const jobs = jobsRes.data, jobsError = jobsRes.error;
+    const drivers = driversRes.data, driversError = driversRes.error;
+    const customerTotal = customersRes.count || 0;
 
     lastLoadOk = !jobsError && !driversError;
     lastSyncAt = new Date();
@@ -113,7 +123,7 @@ async function loadDashboard() {
 
     await autoAssignPending(jobs || [], drivers || []);
 
-    renderKpis(jobs || [], drivers || [], (customers || []).length);
+    renderKpis(jobs || [], drivers || [], customerTotal);
     renderActivityFeed(jobs || [], drivers || []);
     renderCharts(jobs || []);
     renderRecentOrders(jobs || [], drivers || []);
@@ -145,7 +155,8 @@ function renderKpis(jobs, drivers, customerCount) {
     const deliveredToday = jobs.filter(function (j) { return j.delivered_at && new Date(j.delivered_at) >= todayStart; });
     const cancelledToday = jobs.filter(function (j) { return (j.cancelled_at && new Date(j.cancelled_at) >= todayStart) || (j.status === 'cancelled' && !j.cancelled_at && new Date(j.created_at) >= todayStart); });
 
-    const deliveredAll = jobs.filter(function (j) { return j.status === 'delivered' && j.delivered_at; });
+    const deliveredAll = jobs.filter(function (j) { return j.status === 'delivered'; })
+        .map(function (j) { return j.delivered_at ? j : Object.assign({}, j, { delivered_at: j.to_dropoff_at || j.created_at }); });
     const revToday = deliveredAll.filter(function (j) { return new Date(j.delivered_at) >= todayStart; }).reduce(function (s, j) { return s + (Number(j.quote) || 0); }, 0);
     const revWeek = deliveredAll.filter(function (j) { return new Date(j.delivered_at) >= weekStart; }).reduce(function (s, j) { return s + (Number(j.quote) || 0); }, 0);
     const revMonth = deliveredAll.filter(function (j) { return new Date(j.delivered_at) >= monthStart; }).reduce(function (s, j) { return s + (Number(j.quote) || 0); }, 0);
@@ -158,11 +169,16 @@ function renderKpis(jobs, drivers, customerCount) {
     const rated = jobs.filter(function (j) { return j.rating; });
     const avgRating = rated.length ? (rated.reduce(function (s, j) { return s + j.rating; }, 0) / rated.length).toFixed(1) + ' ★' : 'No ratings yet';
 
-    const withDuration = deliveredAll.filter(function (j) { return j.created_at && j.delivered_at; });
+    // Typical delivery time: from the driver accepting to delivery (the
+    // median, ignoring anything over 24 hours, which is test data or a
+    // scheduled job, not a real trip).
+    const durations = deliveredAll.map(function (j) {
+        const start = j.to_pickup_at || j.assigned_at;
+        return start && j.delivered_at ? new Date(j.delivered_at) - new Date(start) : null;
+    }).filter(function (ms) { return ms !== null && ms > 0 && ms < 86400000; }).sort(function (a, b) { return a - b; });
     let avgDeliveryLabel = '—';
-    if (withDuration.length) {
-        const avgMs = withDuration.reduce(function (s, j) { return s + (new Date(j.delivered_at) - new Date(j.created_at)); }, 0) / withDuration.length;
-        const mins = Math.round(avgMs / 60000);
+    if (durations.length) {
+        const mins = Math.round(durations[Math.floor(durations.length / 2)] / 60000);
         avgDeliveryLabel = mins >= 60 ? Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : mins + ' mins';
     }
 
@@ -180,7 +196,7 @@ function renderKpis(jobs, drivers, customerCount) {
         kpiCard('Drivers Offline', offline.length) +
         kpiCard('Average Rating', avgRating) +
         kpiCard('Total Customers', customerCount) +
-        kpiCard('Average Delivery Time', avgDeliveryLabel);
+        kpiCard('Typical Delivery Time', avgDeliveryLabel, 'Accepted → delivered');
 }
 
 function renderActivityFeed(jobs, drivers) {
@@ -243,8 +259,8 @@ function renderCharts(jobs) {
             else if (j.status === 'cancelled') ordersByDay[createdDay].cancelled += 1;
             else ordersByDay[createdDay].pending += 1;
         }
-        if (j.status === 'delivered' && j.delivered_at) {
-            const d = j.delivered_at.slice(0, 10);
+        if (j.status === 'delivered') {
+            const d = (j.delivered_at || j.to_dropoff_at || j.created_at || '').slice(0, 10);
             if (revenueByDay[d] !== undefined) revenueByDay[d] += Number(j.quote) || 0;
         }
     });
@@ -257,7 +273,7 @@ function renderCharts(jobs) {
     revenueChart = new Chart(document.getElementById('revenueChart'), {
         type: 'line',
         data: { labels: labels, datasets: [{ label: 'Revenue', data: days.map(function (d) { return revenueByDay[d]; }), borderColor: '#12B76A', backgroundColor: 'rgba(18,183,106,0.15)', fill: true, tension: 0.3, pointRadius: 0 }] },
-        options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: chartTextColor, maxTicksLimit: 8 }, grid: { color: gridColor } }, y: { ticks: { color: chartTextColor }, grid: { color: gridColor } } } },
+        options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: chartTextColor, maxTicksLimit: 8 }, grid: { color: gridColor } }, y: { beginAtZero: true, suggestedMax: 100, ticks: { color: chartTextColor, callback: function (v) { return 'R' + v; } }, grid: { color: gridColor } } } },
     });
 
     if (ordersChart) ordersChart.destroy();

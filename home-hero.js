@@ -52,13 +52,13 @@
         if (phase === name) return;
         phase = name;
         if (name === 'ride') {
-            if (driverTitle) driverTitle.innerHTML = 'Sipho is <span class="eq-hl" id="eqHeroMin">9</span> min away';
+            if (driverTitle) driverTitle.innerHTML = 'Your driver is <span class="eq-hl" id="eqHeroMin">9</span> min away';
             mins = document.getElementById('eqHeroMin');
             if (orderSub) orderSub.textContent = 'Picked up at Sole Store';
             if (orderCard) orderCard.classList.remove('done');
             rider.style.opacity = 1;
         } else if (name === 'arrived') {
-            if (driverTitle) driverTitle.textContent = 'Sipho has arrived';
+            if (driverTitle) driverTitle.textContent = 'Your driver has arrived';
             if (orderSub) orderSub.textContent = 'Delivered to Berea · 7 min';
             if (orderCard) orderCard.classList.add('done');
             if (window.EQMotion) {
